@@ -15,12 +15,13 @@
 <meta name="theme-color" content="#f6f7f9">
 <title>Αντιεπιληπτικά: παιδιατρικές δόσεις</title>
 <style>
-  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --mute:#5b6475; --line:#d9dde4; --acc:#1f5fbf; --warn:#a4461a; --bad:#b3261e; --ok:#2e7d32; color-scheme: light; }
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --mute:#5b6475; --line:#d9dde4; --acc:#1f5fbf; --warn:#a4461a; --bad:#b3261e; --ok:#2e7d32; --soft:#eef3fb; color-scheme: light; }
   * { box-sizing:border-box; }
   body { margin:0; font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
   main { max-width:640px; margin:0 auto; padding:12px 14px 40px; }
   h1 { font-size:1.9rem; font-weight:700; letter-spacing:-.01em; margin:32px 4px 6px; line-height:1.2; }
-  h2 { font-size:1.15rem; margin:0 0 6px; }
+  h2 { font-size:1.15rem; margin:0 0 10px; }
+  h3 { font-size:.95rem; margin:16px 0 6px; color:var(--mute); font-weight:600; }
   .tag { color:var(--mute); font-size:1.05rem; margin:0 4px 28px; }
   .foot { font-size:.8rem; color:var(--mute); margin:4px 4px 0; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
@@ -30,22 +31,27 @@
   .seg { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
   .seg button { flex:1; padding:10px 4px; font-size:.98rem; border:0; background:transparent; color:var(--ink); }
   .seg button[aria-pressed="true"] { background:var(--acc); color:#fff; }
-  .chk { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.95rem; }
+  .seg button:disabled { color:#b9bfca; }
+  .chk { display:flex; flex-wrap:wrap; gap:6px 14px; }
   .chk label { display:flex; align-items:center; gap:6px; margin:0; color:var(--ink); font-size:.95rem; }
   .chk input { width:auto; }
-  details summary { cursor:pointer; color:var(--acc); margin-top:12px; }
-  details + details { margin-top:4px; }
-  .card > details:first-child summary { margin-top:0; }
-  table { width:100%; border-collapse:collapse; font-size:.92rem; margin-top:8px; }
-  th, td { border-top:1px solid var(--line); padding:7px 4px; text-align:left; vertical-align:top; }
-  th { color:var(--mute); font-weight:600; font-size:.82rem; }
-  td.n { white-space:nowrap; }
-  .big { font-size:1.25rem; font-weight:650; }
+  details summary { cursor:pointer; color:var(--acc); margin-top:12px; font-weight:600; }
+  /* φάσεις δόσης: τίτλος σε όλο το πλάτος, από κάτω δύο στήλες */
+  .ph { border-top:1px solid var(--line); padding:10px 0; }
+  .ph.tgt { background:var(--soft); border:1px solid #c9d8f0; border-radius:10px; padding:10px 12px; margin-bottom:8px; }
+  .phl { font-weight:600; }
+  .phl small { font-weight:400; color:var(--mute); }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px; }
+  .k { font-size:.78rem; color:var(--mute); text-transform:none; }
+  .v { font-size:1.2rem; font-weight:650; line-height:1.25; }
+  .s { font-size:.88rem; color:var(--mute); }
   .note { font-size:.85rem; color:var(--mute); }
   .warn { color:var(--warn); font-weight:600; }
   .bad { color:var(--bad); font-weight:600; }
+  .okc { color:var(--ok); font-weight:600; }
   .err { color:var(--bad); font-weight:600; }
-  ul.w { padding-left:18px; margin:6px 0 0; font-size:.88rem; } ul.w li { margin-bottom:4px; }
+  .dur { margin:8px 0 0; font-size:.92rem; }
+  ul.w { padding-left:18px; margin:6px 0 0; font-size:.88rem; } ul.w li { margin-bottom:5px; }
   ol { padding-left:20px; font-size:.85rem; } li { margin-bottom:4px; }
   a { color:var(--acc); word-break:break-word; }
   .hidden { display:none; }
@@ -82,13 +88,24 @@
     </div>
 
     <div id="optVpa" class="hidden">
+      <label for="vpaForm">Μορφή</label>
+      <select id="vpaForm">
+        <option value="sol">Πόσιμο διάλυμα 200 mg/ml</option>
+        <option value="gr">Γαστροανθεκτικά δισκία 200 / 500 mg</option>
+        <option value="chr">Chrono δισκία παρατεταμένης αποδέσμευσης 500 mg</option>
+        <option value="sph">Chronosphere κοκκία 100 / 250 / 1000 mg</option>
+      </select>
+      <label>Λήψεις την ημέρα</label>
+      <div class="seg" id="vpaFreqSeg">
+        <button type="button" data-v="1" aria-pressed="false">×1</button>
+        <button type="button" data-v="2" aria-pressed="true">×2</button>
+        <button type="button" data-v="3" aria-pressed="false">×3</button>
+      </div>
       <label>Παίρνει ήδη άλλο αντιεπιληπτικό;</label>
       <div class="seg" id="vpaCoSeg">
         <button type="button" data-v="0" aria-pressed="true">Όχι</button>
         <button type="button" data-v="1" aria-pressed="false">Ναι</button>
       </div>
-      <label for="vpaConc">Πόσιμο διάλυμα (mg/ml)</label>
-      <input type="number" id="vpaConc" min="1" max="500" step="0.01" inputmode="decimal" value="200">
     </div>
 
     <div id="optLtg" class="hidden">
@@ -99,6 +116,11 @@
         <option value="none">Χωρίς valproate και χωρίς επαγωγέα (π.χ. LEV, OXC, TPM, LCM)</option>
         <option value="mono">Μονοθεραπεία</option>
       </select>
+      <label>Λήψεις την ημέρα στη συντήρηση</label>
+      <div class="seg" id="ltgFreqSeg">
+        <button type="button" data-v="1" aria-pressed="false">×1</button>
+        <button type="button" data-v="2" aria-pressed="true">×2</button>
+      </div>
       <label>Διαθέσιμα δισκία (mg)</label>
       <div class="chk" id="ltgTabs">
         <label><input type="checkbox" value="2"> 2*</label>
@@ -108,8 +130,11 @@
         <label><input type="checkbox" value="100" checked> 100</label>
         <label><input type="checkbox" value="200" checked> 200</label>
       </div>
-      <p class="note">Στην Ελλάδα (e-prescription, 12/2026): 5 mg μασώμενα/διασπειρόμενα, 25/50/100/200 mg δισκία. *Τα 2 mg δεν κυκλοφορούν. Οι δόσεις στρογγυλοποιούνται προς τα κάτω σε ολόκληρα δισκία.</p>
+      <p class="note">Στην Ελλάδα: 5 mg μασώμενα/διασπειρόμενα, 25/50/100/200 mg δισκία. *Τα 2 mg δεν κυκλοφορούν.</p>
     </div>
+
+    <label for="tgt" id="tgtLabel">Δόση-στόχος (mg/kg/ημέρα), προαιρετικά</label>
+    <input type="number" id="tgt" min="0" max="4000" step="0.1" inputmode="decimal" placeholder="π.χ. 24">
   </form>
 
   <section class="card" id="out" aria-live="polite">
@@ -118,83 +143,97 @@
 
   <section class="card">
     <details><summary>Μέθοδος</summary>
-    <p class="note">Όλοι οι αριθμοί προέρχονται από την ενότητα 4.2 (και 4.3–4.5 για τις προειδοποιήσεις) της Περίληψης Χαρακτηριστικών Προϊόντος του πρωτότυπου σκευάσματος. Η σελίδα κάνει μόνο αριθμητική: mg/kg × βάρος.</p>
-    <p class="note"><strong>Levetiracetam:</strong> 1 έως &lt;6 μηνών 7 mg/kg ×2 με αύξηση 7 mg/kg ×2 ανά 2 εβδομάδες έως 21 mg/kg ×2. Από 6 μηνών και &lt;50 kg 10 mg/kg ×2, αύξηση 10 mg/kg ×2 ανά 2 εβδομάδες έως 30 mg/kg ×2. Από 50 kg όπως στους ενήλικες. Τα ml αφορούν διάλυμα 100 mg/ml και στρογγυλοποιούνται στη διαβάθμιση της σύριγγας που προβλέπει το SmPC για την ηλικία (1 ml ανά 0,05 ml, 5 ml ανά 0,1 ml, 10 ml ανά 0,25 ml). Σε νεφρική ανεπάρκεια εμφανίζεται το εύρος του πίνακα του SmPC. Για παιδιά &lt;50 kg το SmPC εκτιμά το CLcr με τον τύπο Schwartz: ύψος (cm) × ks / κρεατινίνη (mg/dl), με ks 0,45 για τελειόμηνα βρέφη έως 1 έτους, 0,55 για παιδιά &lt;13 ετών και έφηβα κορίτσια, 0,7 για έφηβα αγόρια.</p>
-    <p class="note"><strong>Valproate:</strong> έναρξη 10–15 mg/kg/ημέρα, συντήρηση 20 mg/kg/ημέρα (&lt;20 kg) ή 20–30 mg/kg/ημέρα (&gt;20 kg), σε τουλάχιστον 2 δόσεις. Το SmPC δεν ορίζει μέγεθος βήματος, μόνο ρυθμό (ανά 3–5 ημέρες), οπότε η σελίδα δεν προτείνει ενδιάμεσα βήματα.</p>
-    <p class="note"><strong>Lamotrigine:</strong> 2–12 ετών κατά τον Πίνακα 2 (mg/kg/ημέρα), από 13 ετών κατά τον Πίνακα 1 (σταθερές δόσεις). Η υπολογισμένη δόση στρογγυλοποιείται προς τα κάτω στον πλησιέστερο συνδυασμό ολόκληρων δισκίων από όσα έχεις επιλέξει. Σε δύο δόσεις, κάθε δόση στρογγυλοποιείται χωριστά. Όταν η αλληλεπίδραση με συγχορηγούμενο φάρμακο δεν είναι γνωστή, το SmPC συστήνει το σχήμα «με valproate».</p>
+    <p class="note">Όλοι οι αριθμοί προέρχονται από τις ενότητες 4.2, 4.4 και 4.8 της Περίληψης Χαρακτηριστικών Προϊόντος (SmPC) του πρωτότυπου σκευάσματος. Η σελίδα κάνει μόνο αριθμητική: mg/kg × βάρος, και διαίρεση στις λήψεις της ημέρας. Η «ανά λήψη» δόση είναι η ημερήσια διά τον αριθμό λήψεων.</p>
+    <p class="note"><strong>Levetiracetam:</strong> 1 έως &lt;6 μηνών 7 mg/kg ×2, αύξηση 7 mg/kg ×2 ανά 2 εβδομάδες, έως 21 mg/kg ×2. Από 6 μηνών και &lt;50 kg 10 mg/kg ×2, αύξηση 10 mg/kg ×2 ανά 2 εβδομάδες, έως 30 mg/kg ×2. Από 50 kg όπως οι ενήλικες. Τα ml αφορούν διάλυμα 100 mg/ml και στρογγυλοποιούνται στη διαβάθμιση της σύριγγας που προβλέπει το SmPC για την ηλικία: 1 ml ανά 0,05 ml, 5 ml ανά 0,1 ml, 10 ml ανά 0,25 ml. Για παιδιά &lt;50 kg το SmPC εκτιμά το CLcr με τον τύπο Schwartz: ύψος (cm) × ks / κρεατινίνη (mg/dl), με ks 0,45 για τελειόμηνα βρέφη έως 1 έτους, 0,55 για παιδιά &lt;13 ετών και έφηβα κορίτσια, 0,7 για έφηβα αγόρια.</p>
+    <p class="note"><strong>Valproate:</strong> έναρξη 10–15 mg/kg/ημέρα, συντήρηση 20 mg/kg/ημέρα (&lt;20 kg) ή 20–30 mg/kg/ημέρα (&gt;20 kg). Οι συμβατικές μορφές χορηγούνται σε τουλάχιστον 2 λήψεις, οι Chrono και Chronosphere σε 1 ή 2. Για δισκία και φακελάκια εμφανίζεται ο πλησιέστερος συνδυασμός ολόκληρων μονάδων και η mg/kg που αντιστοιχεί. Το SmPC δεν ορίζει μέγεθος βήματος στα παιδιά, μόνο ρυθμό (ανά 3–5 ημέρες).</p>
+    <p class="note"><strong>Lamotrigine:</strong> 2–12 ετών κατά τον Πίνακα 2 (mg/kg/ημέρα), από 13 ετών κατά τον Πίνακα 1 (σταθερές δόσεις). Η δόση στρογγυλοποιείται προς τα κάτω σε ολόκληρα δισκία, χωριστά για κάθε λήψη. Το πρόγραμμα αύξησης προς τη δόση-στόχο χρησιμοποιεί το μέγιστο βήμα του SmPC ανά 2 εβδομάδες. Το SmPC επιτρέπει και ανά 1 εβδομάδα.</p>
+    <p class="note"><strong>Παρακολούθηση:</strong> όπου το SmPC δεν ορίζει συχνότητα, η σελίδα το λέει ρητά και δεν προσθέτει δική της.</p>
     </details>
     <details><summary>Βιβλιογραφία</summary>
     <ol>
-      <li>European Medicines Agency. Keppra (levetiracetam): EPAR, Πληροφορίες προϊόντος, Παράρτημα Ι (επικαιροποιημένο κείμενο, πρόσβαση 18/12/2026). <a href="https://www.ema.europa.eu/el/documents/product-information/keppra-epar-product-information_el.pdf" rel="noreferrer">ema.europa.eu</a></li>
-      <li>Sanofi-Aventis ΑΕΒΕ. Depakine 200 mg και 500 mg γαστροανθεκτικά δισκία, 200 mg/ml πόσιμο διάλυμα: Περίληψη Χαρακτηριστικών Προϊόντος (ελληνικό κείμενο· το ίδιο αρχείο περιέχει το Depakine Chrono με αναθεώρηση 25/04/2024). <a href="https://grhst.solutions.iqvia.com/assets/Sanofi/Depakine/2502/SPC.pdf" rel="noreferrer">SPC.pdf</a></li>
+      <li>European Medicines Agency. Keppra (levetiracetam): EPAR, Πληροφορίες προϊόντος, Παράρτημα Ι (πρόσβαση 18/12/2026). <a href="https://www.ema.europa.eu/el/documents/product-information/keppra-epar-product-information_el.pdf" rel="noreferrer">ema.europa.eu</a></li>
+      <li>Sanofi-Aventis ΑΕΒΕ. Depakine (γαστροανθεκτικά δισκία, πόσιμο διάλυμα), Depakine Chrono, Depakine Chrono (Sphere): Περιλήψεις Χαρακτηριστικών Προϊόντος, ελληνικό κείμενο (αναθεώρηση 25/04/2024). <a href="https://grhst.solutions.iqvia.com/assets/Sanofi/Depakine/2502/SPC.pdf" rel="noreferrer">SPC.pdf</a></li>
       <li>Health Products Regulatory Authority (Ιρλανδία). Lamictal chewable/dispersible tablets: Summary of Product Characteristics, 15/07/2025. <a href="https://assets.hpra.ie/products/Human/24575/Licence_PA1077-061-008_15072025115959.pdf" rel="noreferrer">hpra.ie</a></li>
-      <li>electronic medicines compendium (ΗΒ). Lamictal: Summary of Product Characteristics, αναθεώρηση 05/11/2025 (διασταύρωση του Πίνακα 2). <a href="https://www.medicines.org.uk/emc/medicine/4228/spc" rel="noreferrer">medicines.org.uk</a></li>
+      <li>electronic medicines compendium (ΗΒ). Lamictal: Summary of Product Characteristics, αναθεώρηση 05/11/2025. <a href="https://www.medicines.org.uk/emc/medicine/4228/spc" rel="noreferrer">medicines.org.uk</a></li>
+      <li>Μορφές και περιεκτικότητες στην Ελλάδα: Σύστημα Ηλεκτρονικής Συνταγογράφησης, 18/12/2026.</li>
     </ol>
     <p class="note">Το SmPC του Lamictal είναι εναρμονισμένο στην ΕΕ (παραπομπή άρθρου 30). Πριν από κλινική χρήση αξίζει διασταύρωση με το ελληνικό κείμενο του ΕΟΦ.</p>
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 1.2, 18/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 1.3, 18/12/2026.</p>
 </main>
 
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const state = { drug: "lev", vpaCo: 0 };
+const state = { drug: "lev", vpaCo: 0, vpaFreq: 2, ltgFreq: 2 };
 
 function fmt(x, d) {
   if (d === undefined) d = 1;
   return Number(x).toLocaleString("el-GR", { maximumFractionDigits: d, minimumFractionDigits: 0 });
 }
-function roundTo(x, step) { return Math.round(x / step) * step; }
+function roundTo(x, step) { return Math.round(x / step + 1e-9) * step; }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function num(id) { const v = String($(id).value).trim().replace(",", "."); return v === "" ? null : Number(v); }
 
+function setSeg(id, v) {
+  for (const x of $(id).querySelectorAll("button")) x.setAttribute("aria-pressed", x.dataset.v === String(v) ? "true" : "false");
+}
 function segInit(id, key) {
-  const seg = $(id);
-  seg.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    for (const x of seg.querySelectorAll("button")) x.setAttribute("aria-pressed", x === b ? "true" : "false");
+  $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
     state[key] = key === "drug" ? b.dataset.v : Number(b.dataset.v);
+    setSeg(id, b.dataset.v);
     render();
   });
 }
 
-/* Μέγιστο άθροισμα ολόκληρων δισκίων ≤ target, με τα λιγότερα δισκία. */
-function tabletCombo(target, strengths) {
-  const T = Math.floor(target + 1e-9);
-  if (T <= 0 || !strengths.length) return null;
-  const best = new Array(T + 1).fill(Infinity), from = new Array(T + 1).fill(-1);
+/* Συνδυασμός ολόκληρων μονάδων. mode "down": μέγιστο ≤ στόχου. mode "near": πλησιέστερο. */
+function combo(target, strengths, mode) {
+  if (!strengths.length || !(target > 0)) return null;
+  const maxS = Math.max.apply(null, strengths);
+  const L = mode === "down" ? Math.floor(target + 1e-9) : Math.ceil(target + maxS);
+  if (L <= 0) return null;
+  const best = new Array(L + 1).fill(Infinity), from = new Array(L + 1).fill(-1);
   best[0] = 0;
-  for (let v = 1; v <= T; v++) for (const s of strengths) {
-    if (s <= v && best[v - s] + 1 < best[v]) { best[v] = best[v - s] + 1; from[v] = s; }
+  for (let v = 1; v <= L; v++) for (const s of strengths) if (s <= v && best[v - s] + 1 < best[v]) { best[v] = best[v - s] + 1; from[v] = s; }
+  let pick = -1;
+  if (mode === "down") { for (let v = L; v > 0; v--) if (best[v] < Infinity) { pick = v; break; } }
+  else {
+    let bd = Infinity;
+    for (let v = 1; v <= L; v++) if (best[v] < Infinity) { const d = Math.abs(v - target); if (d < bd - 1e-9) { bd = d; pick = v; } }
   }
-  let v = T; while (v > 0 && best[v] === Infinity) v--;
-  if (v === 0) return null;
-  const parts = {}; let t = v;
+  if (pick <= 0) return null;
+  const parts = {}; let t = pick;
   while (t > 0) { const s = from[t]; parts[s] = (parts[s] || 0) + 1; t -= s; }
-  const text = Object.keys(parts).map(Number).sort((a, b) => b - a).map(s => parts[s] + "×" + s).join(" + ");
-  return { sum: v, text: text };
+  const text = Object.keys(parts).map(Number).sort((a, b) => b - a).map(s => parts[s] + "×" + fmt(s) + " mg").join(" + ");
+  return { sum: pick, text: text };
 }
+
+/* Μία φάση: τίτλος, και από κάτω δύο στήλες (ανά λήψη / ημερήσια). */
+function phase(title, sub, freq, perV, perS, dayV, daySub, cls) {
+  return '<div class="ph' + (cls ? " " + cls : "") + '"><div class="phl">' + title + (sub ? " <small>" + sub + "</small>" : "") + "</div>" +
+    '<div class="cols"><div><div class="k">Ανά λήψη' + (freq ? ", " + freq : "") + '</div><div class="v">' + perV + "</div>" + (perS ? '<div class="s">' + perS + "</div>" : "") + "</div>" +
+    '<div><div class="k">Ημερήσια δόση</div><div class="v">' + dayV + "</div>" + (daySub ? '<div class="s">' + daySub + "</div>" : "") + "</div></div></div>";
+}
+function det(title, items, open) {
+  return "<details" + (open ? " open" : "") + "><summary>" + title + '</summary><ul class="w">' + items.map(i => "<li>" + i + "</li>").join("") + "</ul></details>";
+}
+function detP(title, text) { return "<details><summary>" + title + '</summary><p class="note">' + text + "</p></details>"; }
+function freqTxt(n) { return n === 1 ? "×1 την ημέρα" : "×" + n + " την ημέρα"; }
 
 function readInputs() {
   const ay = $("ay").value.trim(), am = $("am").value.trim(), w = $("w").value.trim();
-  if (ay === "" && am === "") return { err: null, empty: true };
-  if (w === "") return { err: null, empty: true };
+  if ((ay === "" && am === "") || w === "") return { empty: true };
   const y = Number(ay || 0), m = Number(am || 0), kg = Number(w.replace(",", "."));
   if (!Number.isInteger(y) || y < 0 || y > 17) return { err: "Τα έτη πρέπει να είναι 0–17." };
   if (!Number.isInteger(m) || m < 0 || m > 11) return { err: "Οι μήνες πρέπει να είναι 0–11." };
   if (!(kg >= 2 && kg <= 150)) return { err: "Το βάρος πρέπει να είναι 2–150 kg." };
-  return { ageM: y * 12 + m, ageY: y + m / 12, y: y, w: kg };
+  return { ageM: y * 12 + m, y: y, w: kg, tgt: num("tgt") };
 }
 
-function adultNote(text, title) {
-  return '<details><summary>' + (title || "Ενήλικες") + '</summary><p class="note">' + text + "</p></details>";
-}
-function warnList(items) {
-  return '<details open><summary>Προσοχή</summary><ul class="w">' + items.map(i => "<li>" + i + "</li>").join("") + "</ul></details>";
-}
-
-/* ---------------- Levetiracetam (Keppra, EMA SmPC) ---------------- */
+/* ======================= Levetiracetam ======================= */
 const LEV_RENAL = {
   inf:   [[7, 21, 2], [7, 14, 2], [3.5, 10.5, 2], [3.5, 7, 2], [7, 14, 1]],
   child: [[10, 30, 2], [10, 20, 2], [5, 15, 2], [5, 10, 2], [10, 20, 1]],
@@ -202,49 +241,74 @@ const LEV_RENAL = {
 };
 const RENAL_NAMES = ["Φυσιολογική", "Ήπια ανεπάρκεια", "Μέτρια ανεπάρκεια", "Σοβαρή ανεπάρκεια", "Τελικό στάδιο, αιμοκάθαρση"];
 
+function levTarget(p) { return p.w >= 50 ? "mg/ημέρα" : "mg/kg/ημέρα"; }
+
 function lev(p) {
   const renal = Number($("renal").value);
   let h = "<h2>Levetiracetam</h2>";
-  if (p.ageM < 1) {
-    return h + '<p class="err">Το SmPC δεν καλύπτει ηλικία κάτω του 1 μηνός (νεογνά).</p>';
-  }
-  const adult = p.w >= 50;
-  const infant = p.ageM < 6;
+  if (p.ageM < 1) return h + '<p class="err">Το SmPC δεν καλύπτει ηλικία κάτω του 1 μηνός (νεογνά).</p>';
+  const adult = p.w >= 50, infant = !adult && p.ageM < 6;
   const step = p.ageM < 6 ? 0.05 : (p.ageM < 48 ? 0.1 : 0.25);
   const syr = p.ageM < 6 ? "σύριγγα 1 ml" : (p.ageM < 48 ? "σύριγγα 5 ml" : "σύριγγα 10 ml");
-  const ml = mg => fmt(roundTo(mg / 100, step), 2) + " ml";
+  /* ml στρογγυλεμένα στη διαβάθμιση της σύριγγας· αν αλλάζει η δόση, δείχνει και τα mg που αντιστοιχούν */
+  const ml = mg => { const v = roundTo(mg / 100, step); return fmt(v, 2) + " ml" + (Math.abs(v * 100 - mg) > 0.5 ? " (= " + fmt(v * 100, 0) + " mg)" : ""); };
+  const mlr = (a, b) => (Math.abs(a - b) < 1e-9 ? ml(a) : ml(a) + " έως " + ml(b));
+  const mgr = (a, b) => (Math.abs(a - b) < 1e-9 ? fmt(a, 0) : fmt(a, 0) + "–" + fmt(b, 0)) + " mg";
 
   if (adult) {
-    h += '<p class="note">Βάρος ≥ 50 kg: δόση όπως στους ενήλικες.</p>';
+    h += '<p class="note">Βάρος ≥ 50 kg: δόση όπως στους ενήλικες. Δισκία 250, 500, 750, 1000 mg ή διάλυμα 100 mg/ml.</p>';
+    if (p.tgt) {
+      const per = p.tgt / 2;
+      let chk = p.tgt < 1000 ? '<span class="warn">Κάτω από τη συνήθη δόση έναρξης (1000 mg/ημέρα)</span>' : p.tgt > 3000 ? '<span class="bad">Πάνω από το μέγιστο του SmPC (3000 mg/ημέρα)</span>' : '<span class="okc">Εντός ορίων SmPC</span>';
+      const fast = 1 + 2 * Math.max(0, Math.ceil((per - 500) / 500 - 1e-9)), slow = 1 + 4 * Math.max(0, Math.ceil((per - 500) / 250 - 1e-9));
+      h += phase("Δόση-στόχος", fmt(p.tgt, 0) + " mg/ημέρα", "×2", fmt(per, 0) + " mg", ml(per), fmt(p.tgt, 0) + " mg", chk, "tgt");
+      if (per > 500 && p.tgt <= 3000) h += '<p class="dur">Ο στόχος επιτυγχάνεται από την <strong>εβδομάδα ' + fast + "</strong> (βήματα 500 mg ×2 ανά 2 εβδ.) έως την <strong>εβδομάδα " + slow + "</strong> (βήματα 250 mg ×2 ανά 4 εβδ.).</p>";
+    }
     if (renal === 0) {
-      h += "<table><tr><th>Φάση</th><th>Ανά δόση, ×2/ημέρα</th></tr>" +
-        '<tr><td>Έναρξη (από την 1η ημέρα)</td><td class="n big">500 mg</td></tr>' +
-        "<tr><td>Ηπιότερη έναρξη</td><td class=\"n\">250 mg, μετά 2 εβδ. 500 mg</td></tr>" +
-        "<tr><td>Αυξήσεις</td><td>250 ή 500 mg ×2 ανά 2–4 εβδ.</td></tr>" +
-        '<tr><td>Μέγιστο</td><td class="n">1500 mg</td></tr></table>';
+      h += "<h3>Σχήμα SmPC</h3>";
+      h += phase("Έναρξη", "από την 1η ημέρα", "×2", "500 mg", ml(500), "1000 mg", "ή ηπιότερα 250 mg ×2 για 2 εβδ.");
+      h += phase("Αυξήσεις", "ανά 2–4 εβδομάδες", "×2", "+250 ή +500 mg", "", "+500 ή +1000 mg", "");
+      h += phase("Μέγιστο", "", "×2", "1500 mg", ml(1500), "3000 mg", "");
+      h += '<p class="dur">Τιτλοποίηση έως το μέγιστο: περίπου 4–8 εβδομάδες με βήματα 500 mg ×2.</p>';
     } else {
       const r = LEV_RENAL.adult[renal];
-      h += "<p><strong>" + RENAL_NAMES[renal] + ":</strong> " + fmt(r[0]) + "–" + fmt(r[1]) + " mg " + (r[2] === 2 ? "×2/ημέρα" : "×1/ημέρα") + "</p>";
-      if (renal >= 1) h += '<p class="note">Σε νεφρική ανεπάρκεια το SmPC δίνει εύρος, όχι σχήμα τιτλοποίησης.</p>';
+      h += "<h3>" + RENAL_NAMES[renal] + "</h3>";
+      h += phase("Εύρος SmPC", "", freqTxt(r[2]), mgr(r[0], r[1]), mlr(r[0], r[1]), mgr(r[0] * r[2], r[1] * r[2]), "Το SmPC δίνει εύρος, όχι σχήμα τιτλοποίησης.");
       if (renal === 4) h += '<p class="note">Δόση φόρτισης 750 mg την 1η ημέρα. Μετά από κάθε αιμοκάθαρση συμπληρωματική δόση 250–500 mg.</p>';
     }
-    h += '<p class="note">Δισκία 250, 500, 750, 1000 mg.</p>';
   } else {
     const s = infant ? 7 : 10, mx = infant ? 21 : 30;
+    if (p.tgt) {
+      const perKg = p.tgt / 2, per = perKg * p.w;
+      const lo = renal === 0 ? s : (infant ? LEV_RENAL.inf : LEV_RENAL.child)[renal][0];
+      const hi = renal === 0 ? mx : (infant ? LEV_RENAL.inf : LEV_RENAL.child)[renal][1];
+      const fr = renal === 4 ? 1 : 2;
+      const perR = p.tgt * p.w / fr;
+      let chk;
+      if (p.tgt / fr > hi + 1e-9) chk = '<span class="bad">Πάνω από το μέγιστο του SmPC (' + fmt(hi * fr) + " mg/kg/ημέρα)</span>";
+      else if (p.tgt / fr < lo - 1e-9) chk = '<span class="warn">Κάτω από το κατώτερο όριο του SmPC (' + fmt(lo * fr) + " mg/kg/ημέρα)</span>";
+      else chk = '<span class="okc">Εντός ορίων SmPC (' + fmt(lo * fr) + "–" + fmt(hi * fr) + " mg/kg/ημέρα)</span>";
+      h += phase("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", freqTxt(fr), fmt(perR, 0) + " mg", ml(perR) + " · " + fmt(p.tgt / fr) + " mg/kg", fmt(p.tgt * p.w, 0) + " mg", chk, "tgt");
+      if (renal === 0 && perKg > s && perKg <= mx + 1e-9) {
+        const n = Math.ceil((perKg - s) / s - 1e-9);
+        h += '<p class="dur">Με αυξήσεις ' + s + " mg/kg ×2 ανά 2 εβδομάδες, ο στόχος επιτυγχάνεται από την <strong>εβδομάδα " + (1 + 2 * n) + "</strong> (" + (n === 1 ? "1 βήμα" : n + " βήματα") + " μετά την έναρξη).</p>";
+      } else if (renal === 0 && perKg <= s) {
+        h += '<p class="dur">Ο στόχος είναι ίσος ή μικρότερος από τη δόση έναρξης του SmPC, οπότε δεν χρειάζεται τιτλοποίηση.</p>';
+      }
+    }
     if (renal === 0) {
-      h += "<table><tr><th>Εβδομάδες</th><th>mg/kg ×2</th><th>Ανά δόση, ×2/ημέρα</th></tr>";
-      const lab = ["1–2 (έναρξη)", "3–4", "από 5η (μέγιστο)"];
+      h += "<h3>Σχήμα SmPC</h3>";
+      const lab = ["Εβδομάδες 1–2", "Εβδομάδες 3–4", "Από την 5η εβδομάδα"];
+      const sub = ["έναρξη", "", "μέγιστο"];
       for (let k = 1; k <= 3; k++) {
         const mgkg = s * k, mg = mgkg * p.w;
-        h += "<tr><td>" + lab[k - 1] + '</td><td class="n">' + fmt(mgkg) + '</td><td class="n"><span class="big">' + fmt(mg, 0) + " mg</span><br>" + ml(mg) + "</td></tr>";
+        h += phase(lab[k - 1], (sub[k - 1] ? sub[k - 1] + " · " : "") + fmt(mgkg * 2) + " mg/kg/ημέρα", "×2", fmt(mg, 0) + " mg", ml(mg), fmt(mg * 2, 0) + " mg", "");
       }
-      h += "</table>";
-      h += '<p class="note">Αύξηση μόνο αν χρειάζεται: η χαμηλότερη αποτελεσματική δόση. Διάλυμα 100 mg/ml, ' + syr + ".</p>";
+      h += '<p class="dur">Τιτλοποίηση έως το μέγιστο: <strong>4 εβδομάδες</strong> (αυξήσεις ανά 2 εβδομάδες, μόνο αν χρειάζεται). Διάλυμα 100 mg/ml, ' + syr + ".</p>";
     } else {
       const r = (infant ? LEV_RENAL.inf : LEV_RENAL.child)[renal];
-      h += "<p><strong>" + RENAL_NAMES[renal] + ":</strong> " + fmt(r[0]) + "–" + fmt(r[1]) + " mg/kg " + (r[2] === 2 ? "×2/ημέρα" : "×1/ημέρα") + "</p>";
-      h += '<p class="big">' + fmt(r[0] * p.w, 0) + "–" + fmt(r[1] * p.w, 0) + " mg ανά δόση</p>";
-      h += '<p class="note">' + ml(r[0] * p.w) + " έως " + ml(r[1] * p.w) + " (100 mg/ml, " + syr + "). Το SmPC δίνει εύρος, όχι σχήμα τιτλοποίησης.</p>";
+      h += "<h3>" + RENAL_NAMES[renal] + "</h3>";
+      h += phase("Εύρος SmPC", fmt(r[0] * r[2]) + "–" + fmt(r[1] * r[2]) + " mg/kg/ημέρα", freqTxt(r[2]), mgr(r[0] * p.w, r[1] * p.w), mlr(r[0] * p.w, r[1] * p.w), mgr(r[0] * p.w * r[2], r[1] * p.w * r[2]), "Το SmPC δίνει εύρος, όχι σχήμα τιτλοποίησης.");
       if (renal === 4) {
         const load = infant ? 10.5 : 15, sup = infant ? [3.5, 7] : [5, 10];
         h += '<p class="note">Δόση φόρτισης ' + fmt(load) + " mg/kg (" + fmt(load * p.w, 0) + " mg) την 1η ημέρα. Μετά από κάθε αιμοκάθαρση " + fmt(sup[0]) + "–" + fmt(sup[1]) + " mg/kg (" + fmt(sup[0] * p.w, 0) + "–" + fmt(sup[1] * p.w, 0) + " mg).</p>";
@@ -253,48 +317,111 @@ function lev(p) {
     if (p.ageM < 72 || p.w < 25) h += '<p class="note">Κάτω των 6 ετών ή κάτω των 25 kg προτιμάται το πόσιμο διάλυμα.</p>';
     else h += '<p class="note">Δισκία (250, 500, 750, 1000 mg) μόνο αν η δόση βγαίνει σε πολλαπλάσια των 250 mg· αλλιώς διάλυμα.</p>';
   }
+
+  h += det("Ανεπιθύμητες ενέργειες", [
+    "Συχνότερες: ρινοφαρυγγίτιδα, υπνηλία, κεφαλαλγία, κόπωση, ζάλη.",
+    "Παιδιά 4–16 ετών, συχνότερα από τους ενήλικες: έμετος (11%), επιθετικότητα (8%), διαταραχή συμπεριφοράς (6%), λήθαργος, διέγερση, μεταπτώσεις διάθεσης.",
+    "Βρέφη και παιδιά 1 μηνός–4 ετών: ευερεθιστότητα (12%), διαταραχή συντονισμού (3%).",
+    "Σπάνιες αλλά σοβαρές: ψυχωσικά συμπτώματα, αυτοκτονικός ιδεασμός, κυτταροπενίες (συνήθως στην αρχή της θεραπείας), οξεία νεφρική βλάβη, παράταση QT, παράδοξη επιδείνωση κρίσεων (κυρίως τον 1ο μήνα ή μετά από αύξηση δόσης· π.χ. σε μεταλλάξεις SCN8A)."
+  ]);
+  h += det("Τι παρακολουθώ", [
+    "<strong>Δεν απαιτείται τακτικός εργαστηριακός έλεγχος</strong> κατά το SmPC.",
+    "<strong>Γενική αίματος</strong> μόνο αν εμφανιστεί σημαντική αδυναμία, πυρετός, υποτροπιάζουσες λοιμώξεις ή διαταραχή πήξης.",
+    "<strong>Νεφρική λειτουργία</strong> όταν υπάρχει νεφρική νόσος, για προσαρμογή της δόσης. Σε σοβαρή ηπατική ανεπάρκεια εκτίμηση νεφρικής λειτουργίας πριν από την επιλογή δόσης.",
+    "<strong>Συμπεριφορά, διάθεση, αυτοκτονικός ιδεασμός:</strong> σε κάθε επαφή, ενημέρωση γονέων. Το SmPC δεν ορίζει συχνότητα.",
+    "<strong>ΗΚΓ</strong> με προσοχή σε παράταση QTc, φάρμακα που την επηρεάζουν, καρδιοπάθεια ή ηλεκτρολυτικές διαταραχές."
+  ]);
   const w = [];
   if (p.ageM < 192) w.push("Ένδειξη SmPC κάτω των 16 ετών: συμπληρωματική θεραπεία εστιακών κρίσεων από 1 μηνός, και μυοκλονικών κρίσεων (ΝΜΕ) και πρωτοπαθώς γενικευμένων τονικοκλονικών από 12 ετών. Η μονοθεραπεία κάτω των 16 ετών δεν έχει μελετηθεί (off-label).");
-  w.push("Διακοπή σταδιακά: μείωση έως " + (infant ? "7 mg/kg ×2" : (adult ? "500 mg ×2" : "10 mg/kg ×2")) + " ανά " + (adult ? "2–4" : "2") + " εβδομάδες.");
+  w.push("Διακοπή σταδιακά: μείωση έως " + (adult ? "500 mg ×2 ανά 2–4" : (infant ? "7 mg/kg ×2 ανά 2" : "10 mg/kg ×2 ανά 2")) + " εβδομάδες.");
   w.push("Σοβαρή ηπατική ανεπάρκεια με CLcr &lt; 60 ml/min/1,73 m²: μείωση της δόσης συντήρησης κατά 50%.");
   w.push("Η ενδοφλέβια μορφή δίνεται στην ίδια ημερήσια δόση, χωρίς τιτλοποίηση στη μετάβαση από/προς τα από του στόματος.");
-  h += warnList(w);
-  h += adultNote("Ισχύει για ενήλικες και για εφήβους 12–17 ετών με βάρος ≥ 50 kg. Έναρξη 500 mg ×2 (ή 250 mg ×2 για 2 εβδομάδες), αυξήσεις 250–500 mg ×2 ανά 2–4 εβδομάδες, μέγιστο 1500 mg ×2. Μονοθεραπεία εστιακών κρίσεων από 16 ετών.", "Ενήλικες και έφηβοι ≥ 50 kg");
+  h += det("Προσοχή", w);
+  h += detP("Ενήλικες και έφηβοι ≥ 50 kg", "Έναρξη 500 mg ×2 (ή 250 mg ×2 για 2 εβδομάδες), αυξήσεις 250–500 mg ×2 ανά 2–4 εβδομάδες, μέγιστο 1500 mg ×2. Μονοθεραπεία εστιακών κρίσεων από 16 ετών.");
   return h;
 }
 
-/* ---------------- Valproate (Depakine, ελληνικό SmPC) ---------------- */
+/* ======================= Valproate ======================= */
+const VPA_FORMS = {
+  sol: { name: "Πόσιμο διάλυμα 200 mg/ml", conc: 200, units: null, freqs: [2, 3] },
+  gr:  { name: "Γαστροανθεκτικά δισκία", units: [200, 500], freqs: [2, 3] },
+  chr: { name: "Depakine Chrono 500 mg", units: [500], freqs: [1, 2] },
+  sph: { name: "Depakine Chronosphere", units: [100, 250, 1000], freqs: [1, 2] }
+};
+
 function vpa(p) {
-  const conc = Number(String($("vpaConc").value).replace(",", "."));
-  let h = "<h2>Valproate (βαλπροϊκό νάτριο)</h2>";
-  const st = [10 * p.w, 15 * p.w];
-  const mt = p.w < 20 ? [20 * p.w, 20 * p.w] : [20 * p.w, 30 * p.w];
-  const ml = mg => (conc > 0 ? fmt(roundTo(mg / conc, 0.05), 2) + " ml" : "");
-  const rng = (a, b, f) => (Math.abs(a - b) < 1e-9 ? fmt(f(a), 0) : fmt(f(a), 0) + "–" + fmt(f(b), 0));
-  const rngMl = (a, b) => (conc > 0 ? (Math.abs(a - b) < 1e-9 ? ml(a) : ml(a) + " έως " + ml(b)) : "");
+  const F = VPA_FORMS[$("vpaForm").value];
+  if (F.freqs.indexOf(state.vpaFreq) < 0) { state.vpaFreq = 2; setSeg("vpaFreqSeg", 2); }
+  for (const b of $("vpaFreqSeg").querySelectorAll("button")) b.disabled = F.freqs.indexOf(Number(b.dataset.v)) < 0;
+  const n = state.vpaFreq;
+  let h = "<h2>Valproate · " + F.name + "</h2>";
 
-  h += "<table><tr><th>Φάση</th><th>mg/kg/ημέρα</th><th>mg/ημέρα<br>(ανά δόση ×2)</th></tr>";
-  h += '<tr><td>Έναρξη</td><td class="n">10–15</td><td class="n"><span class="big">' + rng(st[0], st[1], x => x) + "</span><br>(" + rng(st[0] / 2, st[1] / 2, x => x) + " mg ×2)<br>" + rngMl(st[0] / 2, st[1] / 2) + "</td></tr>";
-  h += '<tr><td>Συνήθης συντήρηση</td><td class="n">' + (p.w < 20 ? "20" : "20–30") + '</td><td class="n"><span class="big">' + rng(mt[0], mt[1], x => x) + "</span><br>(" + rng(mt[0] / 2, mt[1] / 2, x => x) + " mg ×2)<br>" + rngMl(mt[0] / 2, mt[1] / 2) + "</td></tr>";
-  h += '<tr><td>Στενή παρακολούθηση πάνω από</td><td class="n">50</td><td class="n">' + fmt(50 * p.w, 0) + "</td></tr>";
-  h += '<tr><td>Χωρίς δεδομένα ασφάλειας πάνω από</td><td class="n">60</td><td class="n">' + fmt(60 * p.w, 0) + "</td></tr></table>";
-  h += '<p class="note">' + (state.vpaCo
-    ? "Αντικατάσταση άλλου αντιεπιληπτικού: σταδιακή αύξηση ώστε η βέλτιστη δόση να επιτευχθεί σε περίπου 2 εβδομάδες, με σταδιακή μείωση του άλλου."
-    : "Χωρίς άλλο αντιεπιληπτικό: αυξήσεις ανά 3–5 ημέρες, ώστε η βέλτιστη δόση να επιτευχθεί σε περίπου 1 εβδομάδα.") +
-    " Τα ml αφορούν διάλυμα " + fmt(conc, 2) + " mg/ml" + (p.ageM < 132 ? ", που είναι η καταλληλότερη μορφή κάτω των 11 ετών" : "") + ". Δισκία γαστροανθεκτικά 200 και 500 mg, να μη μασώνται.</p>";
+  /* ανά λήψη για δόση mg/kg/ημέρα */
+  function per(mgkgDay) {
+    const exact = mgkgDay * p.w / n;
+    if (F.conc) return { v: fmt(exact, 0) + " mg", s: fmt(exact / F.conc, 2) + " ml", day: exact * n };
+    const c = combo(exact, F.units, "near");
+    if (!c) return { v: "—", s: "υπολογ. " + fmt(exact, 0) + " mg", day: 0 };
+    return { v: fmt(c.sum, 0) + " mg", s: c.text + " · υπολογ. " + fmt(exact, 0) + " mg", day: c.sum * n };
+  }
+  function dayCell(o, mgkgDay) {
+    if (F.conc) return [fmt(mgkgDay * p.w, 0) + " mg", ""];
+    return [fmt(o.day, 0) + " mg", "= " + fmt(o.day / p.w, 1) + " mg/kg/ημέρα"];
+  }
+  function row(title, sub, mgkg, cls, extra) {
+    const o = per(mgkg), d = dayCell(o, mgkg);
+    return phase(title, sub, freqTxt(n), o.v, o.s, d[0], (extra ? extra + (d[1] ? "<br>" : "") : "") + d[1], cls);
+  }
 
+  if (p.tgt) {
+    let chk;
+    if (p.tgt > 60) chk = '<span class="bad">Πάνω από 60 mg/kg/ημέρα: δεν υπάρχουν δεδομένα ασφάλειας</span>';
+    else if (p.tgt > 50) chk = '<span class="bad">Πάνω από 50 mg/kg/ημέρα: στενή παρακολούθηση</span>';
+    else if (p.tgt > (p.w < 20 ? 20 : 30)) chk = '<span class="warn">Πάνω από τη συνήθη δόση συντήρησης</span>';
+    else if (p.tgt < 10) chk = '<span class="warn">Κάτω από τη δόση έναρξης του SmPC</span>';
+    else chk = '<span class="okc">Εντός συνήθους εύρους</span>';
+    h += row("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", p.tgt, "tgt", chk);
+  }
+  h += "<h3>Σχήμα SmPC</h3>";
+  h += row("Έναρξη", "10 mg/kg/ημέρα", 10);
+  h += row("Έναρξη, ανώτερο", "15 mg/kg/ημέρα", 15);
+  if (p.w < 20) h += row("Συνήθης συντήρηση", "20 mg/kg/ημέρα (παιδί &lt; 20 kg)", 20);
+  else { h += row("Συνήθης συντήρηση", "20 mg/kg/ημέρα", 20); h += row("Συνήθης συντήρηση, ανώτερη", "30 mg/kg/ημέρα", 30); }
+  h += '<p class="note">Στενή παρακολούθηση πάνω από 50 mg/kg/ημέρα (' + fmt(50 * p.w, 0) + " mg). Δεν υπάρχουν δεδομένα ασφάλειας πάνω από 60 mg/kg/ημέρα (" + fmt(60 * p.w, 0) + " mg).</p>";
+  h += '<p class="dur">Διάρκεια τιτλοποίησης: ' + (state.vpaCo
+    ? "<strong>περίπου 2 εβδομάδες</strong> όταν αντικαθιστά άλλο αντιεπιληπτικό, που μειώνεται σταδιακά."
+    : "<strong>περίπου 1 εβδομάδα</strong>, με αυξήσεις ανά 3–5 ημέρες.") + " Το SmPC δεν ορίζει μέγεθος βήματος στα παιδιά.</p>";
+  if (F.conc) h += '<p class="note">' + (p.ageM < 132 ? "Το διάλυμα είναι η καταλληλότερη μορφή κάτω των 11 ετών. " : "") + "Φιάλη 40 ml με δοσιμετρικό.</p>";
+  else if ($("vpaForm").value === "sph") h += '<p class="note">Τα κοκκία δίνονται σε κρύα μαλακή τροφή ή χυμό, όχι σε ζεστό φαγητό ή μπιμπερό, και δεν μασώνται. Τα φακελάκια των 100 mg προορίζονται για βρέφη και παιδιά.</p>';
+  else h += '<p class="note">Τα δισκία δεν μασώνται και δεν θρυμματίζονται.</p>';
+
+  h += det("Ανεπιθύμητες ενέργειες", [
+    "Πολύ συχνές: ναυτία, τρόμος.",
+    "Συχνές: έμετος, υπερπλασία ούλων, αύξηση βάρους, αλωπεκία, υπνηλία, θρομβοπενία, αναιμία, υπονατριαιμία, αύξηση ηπατικών ενζύμων, απώλεια ακοής, ακράτεια ούρων. Στα παιδιά κυρίως: επιθετικότητα, διέγερση, διαταραχή προσοχής.",
+    "Σοβαρές: ηπατοτοξικότητα (μεγαλύτερος κίνδυνος κάτω των 3 ετών, τους πρώτους 6 μήνες, κυρίως εβδ. 2–12), παγκρεατίτιδα (μεγαλύτερος κίνδυνος στα μικρά παιδιά), υπεραμμωνιαιμική εγκεφαλοπάθεια, πανκυτταροπενία, διαταραχές πήξης, υποκαρνιτιναιμία.",
+    "Μακροχρόνια: οστεοπενία, σύνδρομο πολυκυστικών ωοθηκών, διαταραχές εμμήνου ρύσης. Τερατογόνο και νευροαναπτυξιακός κίνδυνος για το έμβρυο."
+  ]);
+  h += det("Τι παρακολουθώ", [
+    "<strong>Ηπατική λειτουργία, με χρόνο προθρομβίνης:</strong> πριν από την έναρξη και περιοδικά τους πρώτους 6 μήνες, ιδίως σε ασθενείς υψηλού κινδύνου. Ξανά όταν προστίθεται ή αυξάνεται φάρμακο που επηρεάζει το ήπαρ. Το SmPC δεν ορίζει ακριβή συχνότητα. Διακοπή αν ο PT είναι παρατεταμένος μαζί με πτώση ινωδογόνου ή παραγόντων πήξης, ή με αύξηση χολερυθρίνης και τρανσαμινασών.",
+    "<strong>Γενική αίματος με αιμοπετάλια, χρόνο ροής και πήξη:</strong> πριν από την έναρξη, πριν από χειρουργείο, και αν εμφανιστούν αυτόματες εκχυμώσεις ή αιμορραγία.",
+    "<strong>Αμμωνία:</strong> αν εμφανιστούν αταξία, διαταραχή συνείδησης ή έμετοι. Μεταβολικός έλεγχος πριν από την έναρξη αν υπάρχει υποψία διαταραχής του κύκλου της ουρίας.",
+    "<strong>Παγκρεατίτιδα:</strong> σε οξύ κοιλιακό άλγος, άμεση εκτίμηση.",
+    "<strong>Καρνιτίνη:</strong> σε ομάδες κινδύνου (κάτω των 10 ετών, μεταβολικά ή μιτοχονδριακά νοσήματα, πολυθεραπεία, πτωχή διατροφή).",
+    "<strong>Βάρος</strong> από την έναρξη.",
+    "<strong>Επίπεδα</strong> (συνήθως 40–100 mg/L) μόνο σε ανεπαρκή έλεγχο κρίσεων ή υποψία τοξικότητας.",
+    "<strong>Ενημέρωση γονέων</strong> για πρώιμα σημεία ηπατοτοξικότητας: αιφνίδια αδυναμία, ανορεξία, λήθαργος, οίδημα, επίμονοι έμετοι, κοιλιακό άλγος, επανεμφάνιση κρίσεων."
+  ]);
   const w = [];
   if (p.ageM < 36) w.push('<span class="bad">Κάτω των 3 ετών:</span> ο κίνδυνος σοβαρής ηπατοτοξικότητας είναι μεγαλύτερος, ιδίως με πολυθεραπεία, βαριά επιληψία, εγκεφαλική βλάβη ή μεταβολικό νόσημα. Το SmPC συστήνει μονοθεραπεία και αποφυγή σαλικυλικών.');
   w.push("Αντένδειξη: μιτοχονδριακά νοσήματα από μεταλλάξεις POLG (π.χ. Alpers-Huttenlocher), και παιδιά &lt; 2 ετών με υποψία τέτοιου νοσήματος· διαταραχές κύκλου ουρίας· αδιόρθωτη πρωτοπαθής συστηματική ανεπάρκεια καρνιτίνης· οξεία ή χρόνια ηπατίτιδα.");
   w.push("Κορίτσια: έναρξη και παρακολούθηση από ειδικό, μόνο αν άλλες θεραπείες είναι αναποτελεσματικές ή μη ανεκτές, με Πρόγραμμα Πρόληψης Κύησης και επανεκτίμηση σε κάθε αξιολόγηση. Αγόρια: έναρξη και παρακολούθηση από ειδικό (κίνδυνος για τη γονιμότητα).");
-  w.push("Ηπατικές εξετάσεις πριν από την έναρξη. Επίπεδα (συνήθως 40–100 mg/L) μόνο όταν ο έλεγχος δεν είναι επαρκής ή υπάρχει υποψία τοξικότητας· η δόση ρυθμίζεται κυρίως κλινικά.");
   w.push("Αναστέλλει τον μεταβολισμό της lamotrigine: μείωσε τη δόση της και πρόσεχε για εξάνθημα.");
-  h += warnList(w);
-  h += adultNote("Συνήθης δόση 20–30 mg/kg/ημέρα σε τουλάχιστον 2 δόσεις, με την ίδια έναρξη 10–15 mg/kg/ημέρα. Κατά προτίμηση μονοθεραπεία, στη χαμηλότερη αποτελεσματική δόση, αν γίνεται σε μορφή παρατεταμένης αποδέσμευσης.");
+  h += det("Προσοχή", w);
+  h += detP("Ενήλικες", "Συνήθης δόση 20–30 mg/kg/ημέρα, με την ίδια έναρξη 10–15 mg/kg/ημέρα. Αυξήσεις κατά 200 mg ανά 3–5 ημέρες. Κατά προτίμηση μονοθεραπεία, στη χαμηλότερη αποτελεσματική δόση, αν γίνεται σε μορφή παρατεταμένης αποδέσμευσης.");
   return h;
 }
 
-/* ---------------- Lamotrigine (Lamictal, εναρμονισμένο SmPC) ---------------- */
+/* ======================= Lamotrigine ======================= */
 const LTG_PED = {
   vpa:  { w12: 0.15, w34: 0.3, div12: 1, div34: 1, inc: 0.3, mt: [1, 5], max: 200 },
   ind:  { w12: 0.6, w34: 1.2, div12: 2, div34: 2, inc: 1.2, mt: [5, 15], max: 400 },
@@ -302,58 +429,100 @@ const LTG_PED = {
   mono: { w12: 0.3, w34: 0.6, div12: 1, div34: 1, inc: 0.6, mt: [1, 15], max: 200 }
 };
 const LTG_AD = {
-  vpa:  { w12: "25 mg κάθε 2η ημέρα", w34: "25 mg ×1", inc: "25–50 mg", mt: "100–200 mg/ημέρα (×1 ή ×2)", ext: "" },
-  ind:  { w12: "50 mg ×1", w34: "50 mg ×2 (100 mg/ημέρα)", inc: "έως 100 mg", mt: "200–400 mg/ημέρα (×2)", ext: "Ορισμένοι χρειάστηκαν 700 mg/ημέρα." },
-  none: { w12: "25 mg ×1", w34: "50 mg ×1", inc: "50–100 mg", mt: "100–200 mg/ημέρα (×1 ή ×2)", ext: "" },
-  mono: { w12: "25 mg ×1", w34: "50 mg ×1", inc: "50–100 mg", mt: "100–200 mg/ημέρα (×1 ή ×2)", ext: "Ορισμένοι χρειάστηκαν 500 mg/ημέρα." }
+  vpa:  { w12: 12.5, w34: 25, d12: 1, d34: 1, inc: 50, incTxt: "25–50 mg", mt: [100, 200], ext: 0 },
+  ind:  { w12: 50, w34: 100, d12: 1, d34: 2, inc: 100, incTxt: "έως 100 mg", mt: [200, 400], ext: 700 },
+  none: { w12: 25, w34: 50, d12: 1, d34: 1, inc: 100, incTxt: "50–100 mg", mt: [100, 200], ext: 0 },
+  mono: { w12: 25, w34: 50, d12: 1, d34: 1, inc: 100, incTxt: "50–100 mg", mt: [100, 200], ext: 500 }
 };
 const LTG_REG_NAME = { vpa: "με valproate", ind: "χωρίς valproate, με επαγωγέα", none: "χωρίς valproate και χωρίς επαγωγέα", mono: "μονοθεραπεία" };
 
-function ltgCell(daily, div, strengths, isVpaStart) {
-  if (isVpaStart && daily < 1) return '<span class="err">Να μη χορηγηθεί</span><br><span class="note">υπολογ. ' + fmt(daily, 2) + " mg/ημέρα &lt; 1 mg</span>";
-  if (isVpaStart && daily < 2) {
-    return '<span class="big">2 mg κάθε 2η ημέρα</span><br><span class="note">υπολογ. ' + fmt(daily, 2) + " mg/ημέρα" + (strengths.indexOf(2) < 0 ? '</span><br><span class="warn">Χρειάζεται δισκίο 2 mg' : "") + "</span>";
-  }
-  const per = daily / div;
-  const c = tabletCombo(per, strengths);
-  if (!c) return '<span class="err">Δεν επιτυγχάνεται με ολόκληρα δισκία</span><br><span class="note">υπολογ. ' + fmt(per, 2) + " mg ανά δόση</span>";
-  return '<span class="big">' + fmt(c.sum) + " mg ×" + div + "</span><br><span class=\"note\">" + c.text + " mg · υπολογ. " + fmt(per, 2) + " mg</span>";
+/* Δόση lamotrigine με ολόκληρα δισκία: επιστρέφει {per, perS, day, daySub} */
+function ltgDose(daily, div, strengths, vpaStart) {
+  if (vpaStart && daily < 1) return { per: '<span class="err">Να μη χορηγηθεί</span>', perS: "υπολογ. " + fmt(daily, 2) + " mg/ημέρα (&lt; 1 mg)", day: "—", daySub: "", freq: "" };
+  if (vpaStart && daily < 2) return { per: "2 mg", perS: (strengths.indexOf(2) < 0 ? '<span class="warn">Χρειάζεται δισκίο 2 mg (δεν κυκλοφορεί στην Ελλάδα)</span>' : "υπολογ. " + fmt(daily, 2) + " mg/ημέρα"), day: "1 mg κατά μέσο όρο", daySub: "", freq: "κάθε 2η ημέρα" };
+  const exact = daily / div, c = combo(exact, strengths, "down");
+  if (!c) return { per: '<span class="err">Δεν βγαίνει με ολόκληρα δισκία</span>', perS: "υπολογ. " + fmt(exact, 2) + " mg", day: "—", daySub: "", freq: freqTxt(div) };
+  return { per: fmt(c.sum) + " mg", perS: c.text + " · υπολογ. " + fmt(exact, 1) + " mg", day: fmt(c.sum * div) + " mg", daySub: "", freq: freqTxt(div), sum: c.sum * div };
 }
 
 function ltg(p) {
-  const reg = $("ltgReg").value;
+  const reg = $("ltgReg").value, nf = state.ltgFreq;
   const strengths = Array.from(document.querySelectorAll("#ltgTabs input:checked")).map(x => Number(x.value)).sort((a, b) => a - b);
   let h = "<h2>Lamotrigine · " + LTG_REG_NAME[reg] + "</h2>";
-  if (p.ageM < 24) {
-    return h + '<p class="err">Κάτω των 2 ετών το SmPC δεν συστήνει lamotrigine (περιορισμένα δεδομένα 1–24 μηνών, κανένα κάτω του 1 μηνός).</p>';
+  if (p.ageM < 24) return h + '<p class="err">Κάτω των 2 ετών το SmPC δεν συστήνει lamotrigine (περιορισμένα δεδομένα 1–24 μηνών, κανένα κάτω του 1 μηνός).</p>';
+  const ped = p.y < 13;
+  const r = ped ? LTG_PED[reg] : LTG_AD[reg];
+  const d12 = ped ? r.w12 * p.w : r.w12, d34 = ped ? r.w34 * p.w : r.w34;
+  const div12 = ped ? r.div12 : r.d12, div34 = ped ? r.div34 : r.d34;
+  const inc = ped ? r.inc * p.w : r.inc;
+  const mtLo = ped ? Math.min(r.mt[0] * p.w, r.max) : r.mt[0], mtHi = ped ? Math.min(r.mt[1] * p.w, r.max) : r.mt[1];
+  const cap = ped ? r.max : (r.ext || r.mt[1]);
+  if (!ped) h += '<p class="note">13 ετών και άνω: σταθερές δόσεις (Πίνακας 1 του SmPC).</p>';
+  else if (reg === "mono") h += '<p class="note">Κάτω των 13 ετών η μονοθεραπεία έχει ένδειξη μόνο για τυπικές αφαιρέσεις.</p>';
+
+  /* Δόση-στόχος */
+  let tgtDay = null;
+  if (p.tgt) {
+    tgtDay = ped ? p.tgt * p.w : p.tgt;
+    const x = ltgDose(tgtDay, nf, strengths, false);
+    let chk;
+    if (tgtDay > cap + 1e-9) chk = '<span class="bad">Πάνω από το μέγιστο του SmPC (' + fmt(cap) + " mg/ημέρα)</span>";
+    else if (tgtDay > mtHi + 1e-9) chk = '<span class="warn">Πάνω από τη συνήθη συντήρηση</span>';
+    else if (tgtDay < mtLo - 1e-9) chk = '<span class="warn">Κάτω από τη συνήθη συντήρηση</span>';
+    else chk = '<span class="okc">Εντός συνήθους συντήρησης</span>';
+    h += phase("Δόση-στόχος", ped ? fmt(p.tgt, 2) + " mg/kg/ημέρα" : fmt(p.tgt) + " mg/ημέρα", x.freq, x.per, x.perS, x.day, (ped && x.sum ? "= " + fmt(x.sum / p.w, 2) + " mg/kg/ημέρα<br>" : "") + chk, "tgt");
   }
-  if (p.y >= 13) {
-    const a = LTG_AD[reg];
-    h += '<p class="note">13 ετών και άνω: σταθερές δόσεις (Πίνακας 1 του SmPC).</p>';
-    h += "<table><tr><th>Εβδομάδες</th><th>Δόση</th></tr>" +
-      '<tr><td>1–2</td><td class="big">' + a.w12 + "</td></tr>" +
-      '<tr><td>3–4</td><td class="big">' + a.w34 + "</td></tr>" +
-      "<tr><td>Μετά</td><td>αύξηση " + a.inc + " ανά 1–2 εβδ.</td></tr>" +
-      "<tr><td>Συντήρηση</td><td>" + a.mt + (a.ext ? '<br><span class="note">' + a.ext + "</span>" : "") + "</td></tr></table>";
-  } else {
-    if (reg === "mono") h += '<p class="note">Κάτω των 13 ετών η μονοθεραπεία έχει ένδειξη μόνο για τυπικές αφαιρέσεις.</p>';
-    const r = LTG_PED[reg];
-    const d12 = r.w12 * p.w, d34 = r.w34 * p.w;
-    h += "<table><tr><th>Εβδομάδες</th><th>mg/kg/ημέρα</th><th>Δόση</th></tr>";
-    h += '<tr><td>1–2</td><td class="n">' + fmt(r.w12, 2) + "</td><td>" + ltgCell(d12, r.div12, strengths, reg === "vpa") + "</td></tr>";
-    h += '<tr><td>3–4</td><td class="n">' + fmt(r.w34, 2) + "</td><td>" + ltgCell(d34, r.div34, strengths, false) + "</td></tr>";
-    h += '<tr><td>Μετά</td><td class="n">+≤ ' + fmt(r.inc, 2) + "</td><td>αύξηση έως " + fmt(r.inc * p.w, 1) + " mg/ημέρα ανά 1–2 εβδ.</td></tr>";
-    const lo = Math.min(r.mt[0] * p.w, r.max), hi = Math.min(r.mt[1] * p.w, r.max);
-    h += '<tr><td>Συντήρηση</td><td class="n">' + r.mt[0] + "–" + r.mt[1] + '</td><td><span class="big">' + fmt(lo, 0) + "–" + fmt(hi, 0) + " mg/ημέρα</span><br><span class=\"note\">×1 ή ×2 · μέγιστο " + r.max + " mg/ημέρα</span></td></tr></table>";
-    h += '<p class="note">' + (strengths.length && strengths[0] >= 5 && (r.w12 * p.w) / r.div12 < 5 ? '<span class="warn">Με μικρότερο δισκίο τα 5 mg, η δόση έναρξης του SmPC δεν βγαίνει για αυτό το βάρος.</span> ' : '') + 'Παρακολούθησε το βάρος και αναπροσάρμοζε τη δόση. Στις ηλικίες 2–6 ετών συνήθως χρειάζεται το ανώτερο όριο συντήρησης.' + (r.div12 === 2 ? " Με επαγωγέα οι εβδομάδες 1–4 δίνονται σε 2 δόσεις." : "") + "</p>";
+
+  h += "<h3>Σχήμα SmPC</h3>";
+  let a;
+  if (!ped && reg === "vpa") a = { per: "25 mg", perS: "", day: "12,5 mg κατά μέσο όρο", daySub: "", freq: "κάθε 2η ημέρα" };
+  else a = ltgDose(d12, div12, strengths, ped && reg === "vpa");
+  h += phase("Εβδομάδες 1–2", ped ? fmt(r.w12, 2) + " mg/kg/ημέρα" : "", a.freq, a.per, a.perS, a.day, "");
+  const b = ltgDose(d34, div34, strengths, false);
+  h += phase("Εβδομάδες 3–4", ped ? fmt(r.w34, 2) + " mg/kg/ημέρα" : "", b.freq, b.per, b.perS, b.day, "");
+
+  /* Πρόγραμμα αύξησης προς τον στόχο (ή προς το κατώτερο όριο συντήρησης), ανά 2 εβδομάδες */
+  const goal = tgtDay ? Math.min(tgtDay, cap) : mtLo;
+  let cur = d34, week = 5, rows = 0, html = "";
+  while (cur < goal - 1e-9 && rows < 30) {
+    cur = Math.min(cur + inc, goal);
+    const x = ltgDose(cur, nf, strengths, false);
+    if (rows < 12) html += phase("Εβδομάδα " + week, "υπολογ. " + fmt(cur, 1) + " mg/ημέρα", x.freq, x.per, x.perS, x.day, "");
+    week += 2; rows++;
   }
-  const w = [];
-  w.push('<span class="bad">Κίνδυνος σοβαρού εξανθήματος:</span> μην ξεπερνάς τη δόση έναρξης και τον ρυθμό αύξησης. Ο κίνδυνος είναι μεγαλύτερος στα παιδιά και με συγχορήγηση valproate.');
-  w.push("Επανέναρξη μετά από διακοπή: αν έχουν περάσει περισσότεροι από 5 χρόνοι ημιζωής, ξανά τιτλοποίηση από την αρχή. Όχι επανέναρξη αν η διακοπή έγινε λόγω εξανθήματος, εκτός αν το όφελος υπερτερεί σαφώς.");
-  w.push("Το valproate διπλασιάζει περίπου τον χρόνο ημιζωής. Οι CBZ, PHT, PB, πριμιδόνη, ριφαμπικίνη, λοπιναβίρη/ριτοναβίρη και τα οιστρογονούχα αντισυλληπτικά μειώνουν τα επίπεδα. Οι LEV, OXC, TPM, LCM, ZNS, GBP, PGB, περαμπανέλη δεν τα επηρεάζουν σημαντικά.");
-  w.push("Αν η αλληλεπίδραση ενός συγχορηγούμενου φαρμάκου δεν είναι γνωστή, χρησιμοποίησε το σχήμα «με valproate».");
-  h += warnList(w);
-  h += adultNote("Ίδιο σχήμα με τους εφήβους από 13 ετών (Πίνακας 1 του SmPC): μονοθεραπεία 25 mg ×1 για 2 εβδ., 50 mg ×1 για 2 εβδ., συντήρηση 100–200 mg/ημέρα. Με valproate 25 mg κάθε 2η ημέρα, 25 mg ×1, συντήρηση 100–200 mg/ημέρα. Με επαγωγέα 50 mg ×1, 50 mg ×2, συντήρηση 200–400 mg/ημέρα.");
+  if (rows) {
+    if (rows > 12) html += '<p class="note">… και ακόμη ' + (rows - 12) + " βήματα με τον ίδιο ρυθμό.</p>";
+    h += "<h3>Αυξήσεις προς " + (tgtDay ? "τον στόχο" : "το κατώτερο όριο συντήρησης") + "</h3>" + html;
+  }
+  const reach = rows ? 5 + 2 * (rows - 1) : (goal <= d34 + 1e-9 ? 3 : 5);
+  const reachFast = rows ? 5 + (rows - 1) : reach;
+  h += '<p class="dur">Αύξηση έως ' + (ped ? fmt(r.inc, 2) + " mg/kg/ημέρα (" + fmt(inc, 1) + " mg)" : r.incTxt) + " ανά 1–2 εβδομάδες. " +
+    (rows ? "Ο " + (tgtDay ? "στόχος" : "κατώτερος στόχος συντήρησης") + " επιτυγχάνεται από την <strong>εβδομάδα " + reachFast + "</strong> (αυξήσεις κάθε εβδομάδα) έως την <strong>εβδομάδα " + reach + "</strong> (κάθε 2 εβδομάδες)." : "Ο στόχος επιτυγχάνεται ήδη στις εβδομάδες 1–4.") + "</p>";
+  h += phase("Συνήθης συντήρηση", ped ? r.mt[0] + "–" + r.mt[1] + " mg/kg/ημέρα" : "", freqTxt(nf) + " (ή ×1)",
+    fmt(mtLo / nf, 0) + "–" + fmt(mtHi / nf, 0) + " mg", "", fmt(mtLo, 0) + "–" + fmt(mtHi, 0) + " mg", "μέγιστο " + fmt(cap) + " mg/ημέρα" + (!ped && r.ext ? " (σε ορισμένους ασθενείς)" : ""));
+  if (ped) h += '<p class="note">Παρακολούθησε το βάρος και αναπροσάρμοζε τη δόση. Στις ηλικίες 2–6 ετών συνήθως χρειάζεται το ανώτερο όριο συντήρησης. Όταν η δόση δεν βγαίνει με ολόκληρα δισκία, στρογγυλοποιείται προς τα κάτω.</p>';
+
+  h += det("Ανεπιθύμητες ενέργειες", [
+    "Πολύ συχνές: κεφαλαλγία, εξάνθημα.",
+    "Συχνές: υπνηλία, ζάλη, τρόμος, αϋπνία, επιθετικότητα, ευερεθιστότητα, ναυτία, έμετος, διάρροια, κόπωση.",
+    "<strong>Σοβαρό εξάνθημα</strong> (SJS, TEN, DRESS), συνήθως τις πρώτες 8 εβδομάδες. Στα παιδιά είναι συχνότερο: εξάνθημα που οδηγεί σε νοσηλεία σε 1/300 έως 1/100. Κίνδυνος αυξάνεται με υψηλή δόση έναρξης, γρήγορη αύξηση και συγχορήγηση valproate.",
+    "Σπάνιες αλλά σοβαρές: αιμοφαγοκυτταρική λεμφοϊστιοκυττάρωση (HLH, συνήθως στις πρώτες 4 εβδομάδες), άσηπτη μηνιγγίτιδα, κυτταροπενίες, ηπατική δυσλειτουργία (συνήθως μέσα σε αντίδραση υπερευαισθησίας), Brugada-τύπου ΗΚΓ, επιδείνωση μυοκλονικών κρίσεων."
+  ]);
+  h += det("Τι παρακολουθώ", [
+    "<strong>Δεν απαιτείται τακτικός εργαστηριακός έλεγχος</strong> κατά το SmPC.",
+    "<strong>Δέρμα τις πρώτες 8 εβδομάδες:</strong> κάθε εξάνθημα εκτιμάται άμεσα, και η lamotrigine διακόπτεται εκτός αν είναι σαφώς άσχετο. Στα παιδιά, εξάνθημα με πυρετό μπορεί να μοιάζει με λοίμωξη.",
+    "<strong>Πυρετός, λεμφαδενοπάθεια, οίδημα προσώπου</strong>, ακόμη και χωρίς εξάνθημα: άμεση εκτίμηση για DRESS ή HLH (γενική αίματος, ηπατικά, φερριτίνη, τριγλυκερίδια, πήξη).",
+    "<strong>ΗΚΓ και καρδιολόγος πριν από την έναρξη</strong> σε σημαντική δομική ή λειτουργική καρδιοπάθεια, Brugada ή άλλη διαυλοπάθεια.",
+    "<strong>Βάρος</strong> για αναπροσαρμογή της δόσης. <strong>Διάθεση και αυτοκτονικός ιδεασμός</strong> σε κάθε επαφή. Το SmPC δεν ορίζει συχνότητα.",
+    "Στις έφηβες: τα οιστρογονούχα αντισυλληπτικά διπλασιάζουν περίπου την κάθαρση."
+  ]);
+  h += det("Προσοχή", [
+    "Επανέναρξη μετά από διακοπή: αν έχουν περάσει περισσότεροι από 5 χρόνοι ημιζωής, νέα τιτλοποίηση από την αρχή. Όχι επανέναρξη μετά από SJS, TEN, DRESS ή άσηπτη μηνιγγίτιδα από lamotrigine.",
+    "Διακοπή σταδιακά σε 2 εβδομάδες, εκτός αν υπάρχει εξάνθημα.",
+    "Το valproate διπλασιάζει περίπου τον χρόνο ημιζωής. Οι CBZ, PHT, PB, πριμιδόνη, ριφαμπικίνη και λοπιναβίρη/ριτοναβίρη μειώνουν τα επίπεδα. Οι LEV, OXC, TPM, LCM, ZNS, GBP, PGB και περαμπανέλη δεν τα επηρεάζουν σημαντικά.",
+    "Αν η αλληλεπίδραση ενός συγχορηγούμενου φαρμάκου δεν είναι γνωστή, χρησιμοποίησε το σχήμα «με valproate»."
+  ]);
+  h += detP("Ενήλικες", "Ίδιο σχήμα με τους εφήβους από 13 ετών (Πίνακας 1 του SmPC): μονοθεραπεία 25 mg ×1 για 2 εβδ., 50 mg ×1 για 2 εβδ., συντήρηση 100–200 mg/ημέρα. Με valproate 25 mg κάθε 2η ημέρα, 25 mg ×1, συντήρηση 100–200 mg/ημέρα. Με επαγωγέα 50 mg ×1, 50 mg ×2, συντήρηση 200–400 mg/ημέρα.");
   return h;
 }
 
@@ -361,16 +530,25 @@ function render() {
   $("optLev").classList.toggle("hidden", state.drug !== "lev");
   $("optVpa").classList.toggle("hidden", state.drug !== "vpa");
   $("optLtg").classList.toggle("hidden", state.drug !== "ltg");
-  const p = readInputs();
-  const out = $("out");
+  const p = readInputs(), out = $("out");
+  /* μονάδα της δόσης-στόχου */
+  let unit = "mg/kg/ημέρα";
+  if (!p.empty && !p.err) {
+    if (state.drug === "lev" && p.w >= 50) unit = "mg/ημέρα";
+    if (state.drug === "ltg" && p.y >= 13) unit = "mg/ημέρα";
+  }
+  $("tgtLabel").textContent = "Δόση-στόχος (" + unit + "), προαιρετικά";
   if (p.empty) { out.innerHTML = '<p class="note">Συμπλήρωσε ηλικία και βάρος.</p>'; return; }
   if (p.err) { out.innerHTML = '<p class="err">' + esc(p.err) + "</p>"; return; }
+  if (p.tgt !== null && !(p.tgt > 0 && p.tgt < 5000)) { out.innerHTML = '<p class="err">Η δόση-στόχος πρέπει να είναι θετικός αριθμός.</p>'; return; }
   out.innerHTML = state.drug === "lev" ? lev(p) : state.drug === "vpa" ? vpa(p) : ltg(p);
 }
 
 segInit("drugSeg", "drug");
 segInit("vpaCoSeg", "vpaCo");
-for (const id of ["ay", "am", "w", "renal", "vpaConc", "ltgReg"]) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); }
+segInit("vpaFreqSeg", "vpaFreq");
+segInit("ltgFreqSeg", "ltgFreq");
+for (const id of ["ay", "am", "w", "renal", "vpaForm", "ltgReg", "tgt"]) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); }
 $("ltgTabs").addEventListener("change", render);
 render();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
