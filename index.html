@@ -52,8 +52,8 @@
   .v { font-size:1.3rem; font-weight:700; line-height:1.3; }
   .v .ml { color:var(--acc); }
   #sheet { display:none; }
-  @page { size:A4; margin:16mm 15mm; }
-  @media print { body { background:#fff; } main { max-width:none; padding:0; } main > *:not(#sheet) { display:none !important; } #sheet { display:block; font-size:12.5pt; line-height:1.5; color:#000; }
+  @page { size:A4; margin:0; }
+  @media print { body { background:#fff; } main { max-width:none; padding:0; } main > *:not(#sheet) { display:none !important; } #sheet { display:block; font-size:12.5pt; line-height:1.5; color:#000; padding:16mm 16mm; }
     #sheet table { width:100%; border-collapse:collapse; margin:14px 0 18px; } #sheet td, #sheet th { border:1px solid #888; padding:12px 14px; text-align:left; vertical-align:top; } #sheet th { background:#eef3fb; font-size:11.5pt; }
     #sheet td strong { font-size:14pt; } #sheet h2 { font-size:18pt; margin:0 0 12px; } #sheet h3 { font-size:13pt; color:#000; margin:18px 0 4px; } #sheet ul { margin:4px 0 0 0; padding-left:20px; } #sheet li { margin-bottom:4px; } #sheet .big { font-size:13.5pt; } #sheet .s { color:#444; font-size:11pt; } }
   .btn { display:block; width:100%; padding:12px; font-size:1rem; border:0; border-radius:8px; background:var(--acc); color:#fff; margin-top:12px; }
@@ -92,6 +92,8 @@
   #out h3 { text-transform:uppercase; letter-spacing:.04em; font-size:.8rem; }
   details summary { padding:4px 0; }
   .ph { border-top-color:#e6eaf0; }
+  .prl input, .chk input { min-height:0; width:18px; height:18px; flex:none; }
+  .prl label { align-items:center; font-size:.95rem; }
   details.minor summary { font-size:.9rem; font-weight:500; color:var(--mute); margin-top:12px; }
   details.minor[open] summary { color:var(--acc); }
 </style>
@@ -231,9 +233,10 @@
     <details id="prDet"><summary>Εκτύπωση για τους γονείς</summary>
       <div class="prl" id="prRows"></div>
       <label for="prStart">Ημερομηνία έναρξης (προαιρετικά)</label>
-      <input type="date" id="prStart">
+      <input type="text" id="prStart" inputmode="numeric" placeholder="ΗΗ/ΜΜ/ΕΕΕΕ" maxlength="10" autocomplete="off">
       <label for="prNote">Σημειώσεις για τους γονείς (προαιρετικά)</label>
       <textarea id="prNote" rows="3" placeholder="π.χ. Αν η κρίση κρατήσει πάνω από 5 λεπτά…"></textarea>
+      <p class="err" id="prMsg" role="alert"></p>
       <button type="button" class="btn" id="pdfBtn">PDF: αποθήκευση, εκτύπωση ή αποστολή</button>
       <button type="button" class="btn" id="prBtn" style="background:#fff;color:var(--acc);border:1px solid var(--acc)">Εκτύπωση από τον υπολογιστή</button>
       <p class="note">Το φύλλο έχει κενό για το όνομα, που γράφεται με το χέρι. Τίποτα δεν αποθηκεύεται.</p>
@@ -274,7 +277,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.6, 18/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.7, 19/12/2026.</p>
 </main>
 
 <script>
@@ -1231,7 +1234,9 @@ function prDefault(r, all) {
   if (tg && tg.dayMg) return r.tgt || (T.test(r.t) && r.dayMg !== null && r.dayMg < tg.dayMg - 0.5);
   const titr = all.some(x => /^(Εβδομάδ|Ημέρα|Από την)/.test(x.t));
   if (titr) return /^(Εβδομάδ|Ημέρα|Από την)/.test(r.t);
-  return r.tgt || /^Έναρξη$/.test(r.t);
+  if (all.some(x => x.tgt)) return r.tgt;
+  if (all.some(x => /^Έναρξη/.test(x.t))) return /^Έναρξη$/.test(r.t);
+  return r === all.find(x => !/ανώτερ|Εύρος|Μέγιστο/.test(x.t));
 }
 function prList() {
   const rows = phRows();
@@ -1255,10 +1260,17 @@ function timesTxt(r) {
 }
 function doPrint(noPrint) {
   const rows = phRows(), pick = new Set(Array.from(document.querySelectorAll("#prRows input:checked")).map(x => Number(x.dataset.i)));
-  const sv = $("prStart").value, start = sv ? new Date(sv + "T12:00:00") : null, d = state.drug;
+  const dm = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec($("prStart").value.trim()), d = state.drug;
+  const start = dm ? new Date(Number(dm[3]), Number(dm[2]) - 1, Number(dm[1]), 12) : null;
+  if (start && (start.getDate() !== Number(dm[1]) || start.getMonth() !== Number(dm[2]) - 1)) { $("prMsg").textContent = "Μη έγκυρη ημερομηνία. Γράψε ΗΗ/ΜΜ/ΕΕΕΕ."; return false; }
+  if (!$("prStart").value.trim() || start) $("prMsg").textContent = ""; else { $("prMsg").textContent = "Γράψε την ημερομηνία ως ΗΗ/ΜΜ/ΕΕΕΕ."; return false; }
   const drugName = $("drug").selectedOptions[0].textContent;
   const S = d === "res" ? null : (d === "pb" ? { label: "Gardenal δισκία 100 mg" } : supplyForm(d));
+  const sel0 = rows.filter(r => pick.has(r.i));
+  const pbOdd = d === "pb" && sel0.some(r => { const q = /([\d.,]+) mg/.exec(r.pl[0] || ""); return q && Number(q[1].replace(",", ".")) % 50 !== 0; });
+  if (pbOdd) S.label = "";
   const sel = rows.filter(r => pick.has(r.i) && !r.tgt).concat(rows.filter(r => pick.has(r.i) && r.tgt));
+  if (!sel.length) { $("prMsg").textContent = "Τσέκαρε τουλάχιστον μία δόση για το φύλλο."; return false; }
   /* ημέρα έναρξης κάθε γραμμής */
   sel.forEach((r, k) => {
     r.off = offFor(r.t);
@@ -1287,6 +1299,7 @@ function doPrint(noPrint) {
     });
     h += "</table>";
   }
+  if (pbOdd) h += "<p><strong>Η δόση αυτή δεν βγαίνει από δισκίο Gardenal 100 mg.</strong> Ο γιατρός θα σας πει πώς θα τη δίνετε.</p>";
   const note = $("prNote").value.trim();
   if (note) h += "<p>" + esc(note).replace(/\n/g, "<br>") + "</p>";
   const P = PARENT[d];
@@ -1299,6 +1312,7 @@ function doPrint(noPrint) {
   h += '<p style="margin-top:32px">Γιατρός: ______________________________ &nbsp;&nbsp; Τηλέφωνο: ________________</p>';
   $("sheet").innerHTML = h;
   if (noPrint !== true) window.print();
+  return true;
 }
 
 /* ---------- PDF χωρίς βιβλιοθήκη: το φύλλο σχεδιάζεται σε canvas (A4) και μπαίνει ως εικόνα σε PDF ---------- */
@@ -1393,7 +1407,7 @@ function sheetToPdf() {
   return new Blob(parts, { type: "application/pdf" });
 }
 async function doPdf() {
-  doPrint(true);
+  if (!doPrint(true)) return;
   const blob = sheetToPdf(), name = "odigies-" + ddmmyyyy(new Date()).replace(/\//g, "-") + ".pdf";
   const file = new File([blob], name, { type: "application/pdf" });
   if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
