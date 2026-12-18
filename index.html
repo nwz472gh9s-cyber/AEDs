@@ -66,6 +66,8 @@
   .okc { color:var(--ok); font-weight:600; }
   .err { color:var(--bad); font-weight:600; }
   .dur { margin:8px 0 0; font-size:.92rem; }
+  .sum { background:#f6f8fb; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:6px 0 12px; font-size:.92rem; }
+  .sum p { margin:4px 0; } .sum b { color:#1e3a8a; }
   ul.w { padding-left:18px; margin:6px 0 0; font-size:.88rem; } ul.w li { margin-bottom:5px; }
   ol { padding-left:20px; font-size:.85rem; } li { margin-bottom:4px; }
   a { color:var(--acc); word-break:break-word; }
@@ -307,6 +309,7 @@
       <li>European Medicines Agency. Briviact (brivaracetam): EPAR, Product Information. (πρόσβαση 19/12/2026). <a href="https://www.ema.europa.eu/en/documents/product-information/briviact-epar-product-information_en.pdf" rel="noreferrer">ema.europa.eu</a></li>
       <li>European Medicines Agency. Zonegran (zonisamide): EPAR, Product Information. (πρόσβαση 19/12/2026). <a href="https://www.ema.europa.eu/en/documents/product-information/zonegran-epar-product-information_en.pdf" rel="noreferrer">ema.europa.eu</a></li>
       <li>European Medicines Agency. Ontozry (cenobamate): EPAR, Product Information. (πρόσβαση 19/12/2026). <a href="https://www.ema.europa.eu/en/documents/product-information/ontozry-epar-product-information_en.pdf" rel="noreferrer">ema.europa.eu</a></li>
+      <li>Makridis KL, Bast T, Prager C, et al. Real-world experience treating pediatric epilepsy patients with cenobamate. Front Neurol 2022;13:950171. doi:10.3389/fneur.2022.950171</li>
       <li>Pellock JM, Nordli DR, Sankar R, Wheless JW (επιμ.). Pellock’s Pediatric Epilepsy: Diagnosis and Therapy, 4η έκδ. Demos Medical, 2017. ISBN 9781620700730 (κεφ. 50 clobazam, 52 ethosuximide, 63 sulthiame, 66 valproate, σύνδρομο West σ. 444).</li>
       <li>Lux AL, et al. The United Kingdom Infantile Spasms Study comparing vigabatrin with prednisolone or tetracosactide at 14 days. Lancet 2004;364:1773–8. PMID 15541450</li>
       <li>European Medicines Agency. Buccolam (midazolam): EPAR, Product Information. <a href="https://www.ema.europa.eu/en/documents/product-information/buccolam-epar-product-information_en.pdf" rel="noreferrer">ema.europa.eu</a></li>
@@ -317,7 +320,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.6, 19/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.7, 19/12/2026.</p>
 </main>
 
 <script>
@@ -1331,7 +1334,7 @@ GEN.stp = {
   forms: { sach: { label: "Φακελάκια κόνεως 250 / 500 mg", units: [250, 500], mode: "near" },
            cap: { label: "Καψάκια 250 / 500 mg (δεν ανοίγονται)", units: [250, 500], mode: "near", noSplit: true } },
   freqs: [2, 3],
-  range(p) { return { unit: "mg/kg", lo: 50, hi: 50, max: null, step: "βλ. σχήμα κατά ηλικία" }; },
+  range(p) { return { unit: "mg/kg", lo: 50, hi: 50, max: null, step: "βλ. σχήμα κατά ηλικία", maxNote: "δεν υπάρχουν δεδομένα ασφάλειας πάνω από 50 mg/kg/ημέρα (SmPC 4.4)" }; },
   render(p, F, n) {
     let h = "<h2>Stiripentol · Dravet (με clobazam και valproate)</h2>";
     if (p.ageM < 36) h += '<p class="warn">Κάτω των 3 ετών: απόφαση κατά περίπτωση, μόνο με επιβεβαιωμένη διάγνωση Dravet. Λίγα δεδομένα κάτω των 12 μηνών (SmPC).</p>';
@@ -1480,6 +1483,10 @@ GEN.cnb = {
   forms: { tab: { label: "Δισκία 12,5 / 25 / 50 / 100 / 150 / 200 mg", units: [12.5, 25, 50, 100, 150, 200], mode: "near" } },
   freqs: [1], tgtMg() { return true; },
   range() { return { unit: "mg", lo: 200, hi: 200, max: 400, step: "+50 mg ανά 2 εβδομάδες πάνω από 200" }; },
+  summary(p) {
+    let h = "<p><strong>Ενήλικες (SmPC)</strong></p><p>Τιτλοποίηση: 12,5 → 25 → 50 → 100 → 150 → 200 mg ×1, κάθε 2 εβδομάδες· μετά +50 mg ανά 2 εβδομάδες αν χρειάζεται.</p><p>Θεραπευτική δόση: <b>200 mg/ημέρα</b>. Μέγιστη δόση: <b>400 mg/ημέρα</b>.</p>";
+    if (p.ageM < 216) h += "<p><strong>Παιδιά, εκτός ένδειξης (Makridis 2022, 16 ασθενείς 12–17 ετών, αναδρομική)</strong></p><p>Έναρξη συνήθως 12,5 mg ×1 (6,25–25 mg· μέσος όρος 0,22 mg/kg/ημέρα = " + fmt(0.22 * p.w, 1) + " mg). Αυξήσεις 0,47 ± 0,27 mg/kg/ημέρα κάθε 2 εβδομάδες (≈ " + fmt(0.47 * p.w, 0) + " mg). Τελική δόση κατά μέσο όρο 3,1 mg/kg/ημέρα (εύρος 0,89–7) = <b>≈ " + fmt(3.1 * p.w, 0) + " mg/ημέρα</b> για " + fmt(p.w) + " kg, σύνολο 50–400 mg/ημέρα. Δεν υπάρχει εγκεκριμένο παιδιατρικό μέγιστο· στη μελέτη κανείς δεν ξεπέρασε τα 400 mg/ημέρα.</p>" + (p.ageM < 144 || p.w < 32 ? '<p class="warn">Η μελέτη περιέλαβε μόνο παιδιά 12–17 ετών και 32–107 kg· για αυτό το παιδί δεν υπάρχουν δεδομένα.</p>' : "");
+    return h; },
   render(p, F) {
     let h = "<h2>Cenobamate · εστιακές κρίσεις</h2>";
     if (p.ageM < 216) h += '<p class="bad">' + offTag + ": το SmPC αφορά μόνο ενήλικες. Ασφάλεια και αποτελεσματικότητα κάτω των 18 ετών δεν έχουν τεκμηριωθεί. Το σχήμα είναι των ενηλίκων.</p>";
@@ -1527,6 +1534,9 @@ GEN.hor = {
   forms: { sol: { label: "Πρεδνιζολόνη σιρόπι 10 mg/ml (Sirodrol, Predneau, φιάλη 30 ml)", liq: true, conc: 10, step: 0.1 } },
   freqs: [1], noTarget: true,
   range() { return null; },
+  summary(p) { return $("gReg").value === "pred"
+      ? "<p>Τιτλοποίηση: σταθερή δόση, χωρίς ανοδική τιτλοποίηση. 10 mg ×4 (<b>40 mg/ημέρα</b>) ημέρες 1–7· αν συνεχίζουν οι σπασμοί, 20 mg ×3 (<b>60 mg/ημέρα</b>) ημέρες 8–14· μετά σταδιακή διακοπή (UKISS).</p><p>Μέγιστη δόση στο σχήμα: <b>60 mg/ημέρα</b>, ανεξάρτητα από το βάρος.</p>"
+      : "<p>Τιτλοποίηση: σταθερή δόση. 0,5 mg ενδομυϊκά ανά δεύτερη ημέρα για 14 ημέρες (UKISS), μετά σταδιακή διακοπή.</p>"; },
   render(p, F) {
     const pr = $("gReg").value === "pred";
     let h = "<h2>Βρεφικοί σπασμοί · " + (pr ? "πρεδνιζολόνη" : "tetracosactide depot") + "</h2>";
@@ -1917,6 +1927,32 @@ function rangeCore(d, p) {
   return null;
 }
 
+
+/* ---------- Σύνοψη για το συγκεκριμένο παιδί: τιτλοποίηση, θεραπευτικό εύρος, μέγιστο ---------- */
+function drugSummary(d, p) {
+  if (d === "res") return "";
+  const D = GEN[d];
+  if (D && D.summary) return '<div class="sum">' + D.summary(p) + "</div>";
+  const r = D ? D.range(p) : rangeCore(d, p);
+  if (!r) return "";
+  const kg = r.unit === "mg/kg", w = p.w, cap = r.maxMg || Infinity;
+  const mg = v => fmt(Math.min(kg ? v * w : v, cap), 0);
+  const u = kg ? " mg/kg/ημέρα" : " mg/ημέρα";
+  let t = "";
+  if (TITR) {
+    const T = TITR, step = num("tStep") || T.step, every = Math.max(1, Math.round(num("tEvery") || T.every));
+    const tu = T.kg ? " mg/kg/ημέρα" : " mg/ημέρα", tm = v => T.kg ? " (" + fmt(Math.min(v * w, T.cap || Infinity), 0) + " mg)" : "";
+    if (!(T.goal > T.start + 1e-9)) t = "δόση έναρξης " + fmt(T.start, 2) + tu + tm(T.start) + " ίση με τον στόχο, χωρίς αυξήσεις. Αν χρειαστεί αύξηση: " + fmt(step, 2) + tu + tm(step) + " κάθε " + (every % 7 === 0 ? (every / 7 === 1 ? "εβδομάδα" : every / 7 + " εβδομάδες") : every + " ημέρες") + ".";
+    else t = "έναρξη " + fmt(T.start, 2) + tu + tm(T.start) + ", αύξηση κατά " + fmt(step, 2) + tu + tm(step) + " κάθε " + (every % 7 === 0 ? (every / 7 === 1 ? "εβδομάδα" : every / 7 + " εβδομάδες") : every + " ημέρες") + ", έως " + fmt(T.goal, 2) + tu + tm(T.goal) + ".";
+  } else if (r.step && r.step !== "—") t = r.step.charAt(0).toUpperCase() + r.step.slice(1).replace(/\.$/, "") + ". Αναλυτικά στο σχήμα παρακάτω.";
+  else t = "Αναλυτικά στο σχήμα παρακάτω.";
+  const rng = r.lo != null ? fmt(r.lo, 2) + (r.hi != null && r.hi !== r.lo ? "–" + fmt(r.hi, 2) : "") + u + (kg ? " = <b>" + mg(r.lo) + (r.hi != null && r.hi !== r.lo ? "–" + mg(r.hi) : "") + " mg/ημέρα</b>" : "") : "—";
+  let mx;
+  if (r.max != null) mx = (kg ? fmt(r.max, 2) + u + " = " : "") + "<b>" + mg(r.max) + " mg/ημέρα</b>" + (r.maxMg && kg && r.max * w > r.maxMg ? " (απόλυτο όριο " + fmt(r.maxMg, 0) + " mg/ημέρα)" : "");
+  else if (r.maxMg) mx = (kg && r.hi != null && r.hi * w < r.maxMg ? "ανώτερο της συνήθους δόσης <b>" + mg(r.hi) + " mg/ημέρα</b> (" + fmt(r.hi, 2) + u + ")· " : "") + "απόλυτο όριο <b>" + fmt(r.maxMg, 0) + " mg/ημέρα</b>";
+  else mx = "η πηγή δεν ορίζει μέγιστο· ανώτερο της συνήθους δόσης " + (r.hi != null ? "<b>" + mg(r.hi) + " mg/ημέρα</b>" : "—");
+  return '<div class="sum"><p><strong>Για ' + fmt(w) + ' kg</strong></p><p>Τιτλοποίηση: ' + t + "</p><p>Θεραπευτική δόση: " + rng + "</p><p>Μέγιστη δόση: " + mx + (r.maxNote ? ". " + r.maxNote.charAt(0).toUpperCase() + r.maxNote.slice(1) : "") + ".</p></div>";
+}
 /* ---------- Έλεγχος τρέχουσας δόσης ---------- */
 function liquidConc(d) {
   if (d === "lev") return $("levForm").value === "tab" ? null : 100;
@@ -2015,8 +2051,10 @@ function render() {
   if (p.tgt !== null && !(p.tgt > 0 && p.tgt < 5000)) { out.innerHTML = '<p class="err">Η δόση-στόχος πρέπει να είναι θετικός αριθμός.</p>'; return; }
   const D = GEN[state.drug];
   TITR = null;
-  if (D) { const F0 = curForm(state.drug); out.innerHTML = D.render(p, F0, state.gFreq, $("gRenal").checked).replace("</h2>", "</h2>" + (F0 && state.drug !== "res" ? '<p class="note"><strong>' + F0.label + "</strong></p>" : "")); }
-  else out.innerHTML = state.drug === "lev" ? lev(p) : state.drug === "vpa" ? vpa(p) : ltg(p);
+  let html, lab = "";
+  if (D) { const F0 = curForm(state.drug); html = D.render(p, F0, state.gFreq, $("gRenal").checked); lab = F0 && state.drug !== "res" ? '<p class="note"><strong>' + F0.label + "</strong></p>" : ""; }
+  else html = state.drug === "lev" ? lev(p) : state.drug === "vpa" ? vpa(p) : ltg(p);
+  out.innerHTML = html.replace("</h2>", "</h2>" + lab + drugSummary(state.drug, p));
   $("titrBox").classList.toggle("hidden", !TITR);
   after();
 }
