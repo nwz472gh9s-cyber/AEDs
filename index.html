@@ -42,8 +42,14 @@
   .phl { font-weight:600; }
   .phl small { font-weight:400; color:var(--mute); }
   .cols { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px; }
-  .k { font-size:.78rem; color:var(--mute); text-transform:none; }
-  .v { font-size:1.2rem; font-weight:650; line-height:1.25; }
+  .k { font-size:.9rem; font-weight:600; color:var(--mute); margin-bottom:2px; }
+  .ph .cols > div { border-radius:10px; padding:8px 10px; }
+  .ph .cols > div:first-child { background:#e8f0fc; border:1px solid #c9d8f0; }
+  .ph .cols > div:last-child { background:#f6f7f9; border:1px solid var(--line); }
+  .ph.tgt .cols > div:first-child { background:#fff; border-color:var(--acc); }
+  .ph.tgt .cols > div:last-child { background:#fff; }
+  .phl { font-size:1.05rem; } .phl small { font-size:.95rem; }
+  .v { font-size:1.3rem; font-weight:700; line-height:1.3; }
   .v .ml { color:var(--acc); }
   #sheet { display:none; }
   @media print { body { background:#fff; } main > *:not(#sheet) { display:none !important; } #sheet { display:block; font-size:12pt; } #sheet table { width:100%; border-collapse:collapse; } #sheet td, #sheet th { border:1px solid #999; padding:6px; text-align:left; vertical-align:top; } #sheet h2 { font-size:16pt; } }
@@ -238,7 +244,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.0, 18/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.1, 18/12/2026.</p>
 </main>
 
 <script>
@@ -301,9 +307,10 @@ function phase(title, sub, freq, perV, perS, dayV, daySub, cls) {
       dayV += '<div class="ml">' + fmt(d, 2) + " ml</div>" + (extra ? '<div class="s">' + extra + "</div>" : "");
     }
   }
+  if (fn) { const x = " ×" + fn[1]; perV = perV.replace(/^([\d.,]+ mg)/, "$1" + x).replace(/(<div class="ml">[\d.,]+ ml)<\/div>/, "$1" + x + "</div>"); }
   return '<div class="ph' + (cls ? " " + cls : "") + '"><div class="phl">' + title + (sub ? " <small>" + sub + "</small>" : "") + "</div>" +
-    '<div class="cols"><div><div class="k">Ανά λήψη' + (freq ? ", " + freq : "") + '</div><div class="v">' + perV + "</div>" + (perS ? '<div class="s">' + perS + "</div>" : "") + "</div>" +
-    '<div><div class="k">' + (freq === "εφάπαξ" ? "Ποσότητα" : "Ημερήσια δόση") + '</div><div class="v">' + dayV + "</div>" + (daySub ? '<div class="s">' + daySub + "</div>" : "") + "</div></div></div>";
+    '<div class="cols"><div><div class="k">' + (fn ? "Κάθε λήψη" : "Ανά λήψη" + (freq ? ", " + freq : "")) + '</div><div class="v">' + perV + "</div>" + (perS ? '<div class="s">' + perS + "</div>" : "") + "</div>" +
+    '<div><div class="k">' + (freq === "εφάπαξ" ? "Ποσότητα" : "Σύνολο ημέρας") + '</div><div class="v">' + dayV + "</div>" + (daySub ? '<div class="s">' + daySub + "</div>" : "") + "</div></div></div>";
 }
 function det(title, items, open) {
   return "<details" + (open ? " open" : "") + "><summary>" + title + '</summary><ul class="w">' + items.map(i => "<li>" + i + "</li>").join("") + "</ul></details>";
@@ -1110,9 +1117,10 @@ function phRows() {
     const t = el.querySelector(".phl").childNodes[0].textContent.trim();
     const sub = el.querySelector(".phl small") ? el.querySelector(".phl small").textContent : "";
     const cols = el.querySelectorAll(".cols > div");
-    const pl = cols[0] ? cols[0].querySelector(".v").innerText.split(/\n+/) : [];
+    const pl = cols[0] ? cols[0].querySelector(".v").innerText.split(/\n+/).map(x => x.replace(/ ×\d$/, "")) : [];
     const perV = pl.join(" = ");
-    const freq = cols[0] ? cols[0].querySelector(".k").textContent.replace(/^Ανά λήψη,?\s*/, "") : "";
+    const ft = cols[0] ? cols[0].querySelector(".k").textContent : "", fx = /×(\d)/.exec(cols[0] ? cols[0].querySelector(".v").textContent : "");
+    const freq = ft === "Κάθε λήψη" && fx ? "×" + fx[1] : ft.replace(/^Ανά λήψη,?\s*/, "");
     const dl = cols[1] ? cols[1].querySelector(".v").innerText.split(/\n+/) : [];
     const dayV = dl.join(" = ");
     const perS = cols[0] && cols[0].querySelector(".s") ? cols[0].querySelector(".s").textContent : "";
