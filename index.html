@@ -209,6 +209,15 @@
       <details class="minor" id="gRenalBox"><summary>Νεφρική λειτουργία</summary><div class="chk" style="margin-top:8px"><label><input type="checkbox" id="gRenal"> <span id="gRenalLabel">Νεφρική ανεπάρκεια</span></label></div></details>
     </div>
 
+    <div id="titrBox" class="hidden">
+      <label>Τιτλοποίηση: αύξηση κατά</label>
+      <div class="row">
+        <div><input type="number" id="tStep" min="0" step="0.05" inputmode="decimal"><small id="tUnit"></small></div>
+        <div><input type="number" id="tEvery" min="1" step="1" inputmode="numeric"><small>κάθε τόσες ημέρες</small></div>
+      </div>
+      <p class="note" id="tSrc"></p>
+    </div>
+
     <div id="chkBox" class="hidden">
       <div class="row">
         <div><label for="curMg">Τρέχουσα δόση: mg ανά λήψη</label><input type="number" id="curMg" min="0" step="0.1" inputmode="decimal" placeholder="π.χ. 250"></div>
@@ -287,7 +296,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.2, 19/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.3, 19/12/2026.</p>
 </main>
 
 <script>
@@ -553,10 +562,11 @@ function vpa(p) {
     SUP = { mg: p.tgt * p.w / n, n: n }; h += row("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", p.tgt, "tgt", chk);
   }
   h += "<h3>Σχήμα SmPC</h3>";
-  h += row("Έναρξη", "10 mg/kg/ημέρα", 10);
-  h += row("Έναρξη, ανώτερο", "15 mg/kg/ημέρα", 15);
-  if (p.w < 20) h += row("Συνήθης συντήρηση", "20 mg/kg/ημέρα (παιδί &lt; 20 kg)", 20);
-  else { h += row("Συνήθης συντήρηση", "20 mg/kg/ημέρα", 20); h += row("Συνήθης συντήρηση, ανώτερη", "30 mg/kg/ημέρα", 30); }
+  {
+    const o = { kg: true, w: p.w, start: 10, step: 5, every: 4, goal: p.tgt && p.tgt >= 10 ? p.tgt : 20, n: n, row: (t, s, mg) => row(t, s, mg / p.w),
+      src: "SmPC: έναρξη 10–15 mg/kg/ημέρα, συνήθης συντήρηση 20 mg/kg/ημέρα (&lt; 20 kg) ή 20–30 (&gt; 20 kg), τιτλοποίηση περίπου 1 εβδομάδα με αυξήσεις ανά 3–5 ημέρες. Το βήμα (5 mg/kg/ημέρα) είναι προεπιλογή της σελίδας· το SmPC δεν το ορίζει (Pellock 2017, κεφ. 66: +5–10 mg/kg/ημέρα την εβδομάδα)." + (p.tgt ? "" : " Χωρίς δόση-στόχο το σχήμα φτάνει στα 20 mg/kg/ημέρα.") };
+    titrDefaults(o); h += titrRows(o);
+  }
   h += '<p class="note">Στενή παρακολούθηση πάνω από 50 mg/kg/ημέρα (' + fmt(50 * p.w, 0) + " mg). Δεν υπάρχουν δεδομένα ασφάλειας πάνω από 60 mg/kg/ημέρα (" + fmt(60 * p.w, 0) + " mg).</p>";
   h += '<p class="dur">Διάρκεια τιτλοποίησης: ' + (state.vpaCo
     ? "<strong>περίπου 2 εβδομάδες</strong> όταν αντικαθιστά άλλο αντιεπιληπτικό, που μειώνεται σταδιακά."
@@ -718,6 +728,37 @@ function doseRow(title, sub, daily, n, F, w, cls, extra) {
   if (extra) ds = extra + (ds ? "<br>" + ds : "");
   return phase(title, sub, freqTxt(n), pv, ps, dv, ds, cls);
 }
+/* Τιτλοποίηση: γραμμές ανά βήμα, από την έναρξη έως τον στόχο.
+   o = { kg: true αν οι τιμές είναι mg/kg/ημέρα, start, step, every (ημέρες), goal, cap (mg/ημέρα), n, n1 (λήψεις 1ου βήματος), row(title, sub, mgDay, n) } */
+function titrDefaults(o) {
+  TITR = o;
+  $("tUnit").textContent = o.kg ? "mg/kg/ημέρα" : "mg/ημέρα";
+  $("tStep").placeholder = fmt(o.step, 2); $("tEvery").placeholder = String(o.every);
+  $("tSrc").innerHTML = o.src || "";
+}
+function titrRows(o) {
+  const step = num("tStep") || o.step, every = Math.max(1, Math.round(num("tEvery") || o.every));
+  const vals = []; let v = o.start;
+  if (!(o.goal > o.start + 1e-9)) vals.push(o.start);
+  else { while (v < o.goal - 1e-9 && vals.length < 14) { vals.push(v); v = Math.min(v + step, o.goal); } vals.push(o.goal); }
+  const wk = every % 7 === 0;
+  let h = "";
+  vals.forEach((x, k) => {
+    const d0 = k * every, last = k === vals.length - 1;
+    let t;
+    if (last && k > 0) t = wk ? "Από την " + (d0 / 7 + 1) + "η εβδομάδα" : "Από την " + (d0 + 1) + "η ημέρα";
+    else if (last) t = "Έναρξη";
+    else if (wk) t = every === 7 ? "Εβδομάδα " + (d0 / 7 + 1) : "Εβδομάδες " + (d0 / 7 + 1) + "–" + ((d0 + every) / 7);
+    else t = every === 1 ? (d0 + 1) + "η ημέρα" : "Ημέρες " + (d0 + 1) + "–" + (d0 + every);
+    const mg = Math.min(o.kg ? x * o.w : x, o.cap || Infinity);
+    const sub = (k === 0 ? "έναρξη · " : "") + (last && k > 0 ? "στόχος · " : "") + fmt(x, 2) + (o.kg ? " mg/kg/ημέρα" : " mg/ημέρα");
+    h += o.row(t + (k === 0 && o.t1 ? o.t1 : ""), sub, mg, k === 0 && o.n1 ? o.n1 : o.n);
+  });
+  const nSteps = vals.length - 1;
+  h += '<p class="dur">' + (nSteps > 0 ? "Ο στόχος επιτυγχάνεται σε <strong>" + (nSteps * every) + " ημέρες</strong> (" + nSteps + (nSteps === 1 ? " αύξηση" : " αυξήσεις") + " κατά " + fmt(step, 2) + (o.kg ? " mg/kg/ημέρα" : " mg/ημέρα") + " κάθε " + every + " ημέρες)." : (o.eqNote || "Ο στόχος είναι ίσος με τη δόση έναρξης.")) + " Βήμα και διάστημα αλλάζουν στη φόρμα.</p>";
+  return h;
+}
+let TITR = null;
 function chkRange(val, lo, hi, max, unit) {
   if (max != null && val > max + 1e-9) return '<span class="bad">Πάνω από το μέγιστο του SmPC (' + fmt(max, 2) + " " + unit + ")</span>";
   if (hi != null && val > hi + 1e-9) return '<span class="warn">Πάνω από τη συνήθη δόση συντήρησης</span>';
@@ -794,19 +835,14 @@ GEN.tpm = {
     if (p.tgt) { const r = this.range(p); h += doseRow("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", p.tgt * p.w * f, 2, F, p.w, "tgt", chkRange(p.tgt, r.lo, r.hi, r.max, "mg/kg/ημέρα")); }
     h += "<h3>Σχήμα SmPC</h3>";
     if (reg === "mono") {
-      h += doseRow("Εβδομάδα 1, το βράδυ", "0,5 mg/kg", 0.5 * p.w * f, 1, F, p.w);
-      h += doseRow("Εβδομάδα 1, το βράδυ", "1 mg/kg (ανώτερο)", 1 * p.w * f, 1, F, p.w);
-      h += doseRow("Αρχικός στόχος", "100 mg/ημέρα (≈ 2 mg/kg/ημέρα)", 100 * f, 2, F, p.w);
-      const goal = p.tgt || 2, fast = 1 + Math.max(0, Math.ceil((goal - 1) / 1 - 1e-9)), slow = 1 + 2 * Math.max(0, Math.ceil((goal - 0.5) / 0.5 - 1e-9));
-      h += '<p class="dur">Αυξήσεις 0,5–1 mg/kg/ημέρα ανά 1–2 εβδομάδες, σε 2 δόσεις. Ο ' + (p.tgt ? "στόχος" : "αρχικός στόχος") + " επιτυγχάνεται από την <strong>εβδομάδα " + (fast + 1) + "</strong> (βήμα 1 mg/kg κάθε εβδομάδα) έως την <strong>εβδομάδα " + (slow + 1) + "</strong> (βήμα 0,5 mg/kg κάθε 2 εβδομάδες).</p>";
+      const o = { kg: true, w: p.w, start: 0.5 * f, step: 0.5 * f, every: 7, goal: (p.tgt || 2) * f, cap: 500, n: 2, n1: 1, t1: ", το βράδυ", row: (t, s, mg, k) => doseRow(t, s, mg, k, F, p.w),
+        src: "Προεπιλογή από το SmPC: έναρξη 0,5–1 mg/kg το βράδυ, αυξήσεις 0,5–1 mg/kg/ημέρα ανά 1–2 εβδομάδες, αρχικός στόχος περίπου 2 mg/kg/ημέρα (100 mg)." };
+      titrDefaults(o); h += titrRows(o);
     } else {
       const s1 = Math.min(1 * p.w, 25), s3 = Math.min(3 * p.w, 25);
-      h += doseRow("Εβδομάδα 1, το βράδυ", "1–3 mg/kg/ημέρα, έως 25 mg", s1 * f, 1, F, p.w, "", s3 > s1 + 0.5 ? "έως " + fmt(s3 * f, 0) + " mg" : "");
-      h += doseRow("Συνήθης συντήρηση", "5 mg/kg/ημέρα", 5 * p.w * f, 2, F, p.w);
-      h += doseRow("Συνήθης συντήρηση, ανώτερη", "9 mg/kg/ημέρα", 9 * p.w * f, 2, F, p.w);
-      const goal = p.tgt || 5, s1k = s1 / p.w, s3k = s3 / p.w;
-      const fast = 1 + Math.max(0, Math.ceil((goal - s3k) / 3 - 1e-9)), slow = 1 + 2 * Math.max(0, Math.ceil((goal - s1k) / 1 - 1e-9));
-      h += '<p class="dur">Αυξήσεις 1–3 mg/kg/ημέρα ανά 1–2 εβδομάδες, σε 2 δόσεις. Ο ' + (p.tgt ? "στόχος" : "κατώτερος στόχος συντήρησης (5 mg/kg/ημέρα)") + " επιτυγχάνεται από την <strong>εβδομάδα " + (fast + 1) + "</strong> (βήμα 3 mg/kg κάθε εβδομάδα) έως την <strong>εβδομάδα " + (slow + 1) + "</strong> (βήμα 1 mg/kg κάθε 2 εβδομάδες). Έχουν μελετηθεί δόσεις έως 30 mg/kg/ημέρα.</p>";
+      const o = { kg: true, w: p.w, start: s1 / p.w * f, step: 1 * f, every: 7, goal: (p.tgt || 5) * f, cap: 30 * p.w, n: 2, n1: 1, t1: ", το βράδυ", row: (t, s, mg, k) => doseRow(t, s, mg, k, F, p.w),
+        src: "Προεπιλογή από το SmPC: έναρξη 25 mg ή λιγότερο (1–3 mg/kg/ημέρα) το βράδυ, αυξήσεις 1–3 mg/kg/ημέρα ανά 1–2 εβδομάδες, συνήθης συντήρηση 5–9 mg/kg/ημέρα." + (p.tgt ? "" : " Χωρίς δόση-στόχο το σχήμα φτάνει στα 5 mg/kg/ημέρα.") };
+      titrDefaults(o); h += titrRows(o);
     }
     h += '<p class="note">Τα δισκία δεν σπάνε. Τα καψάκια ανοίγονται και πασπαλίζονται σε μαλακή τροφή.</p>';
     h += det("Ανεπιθύμητες ενέργειες", [
@@ -910,22 +946,20 @@ GEN.esm = {
     let h = "<h2>Ethosuximide</h2>";
     if (p.ageM < 36) {
       if (p.tgt) h += doseRow("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", p.tgt * p.w, n, F, p.w, "tgt", chkRange(p.tgt, 20, 40, null, "mg/kg/ημέρα"));
-      h += "<h3>Σχήμα SmPC (κάτω των 3 ετών)</h3>";
-      h += doseRow("Έναρξη", "10 mg/kg/ημέρα, σε 1–2 λήψεις", 10 * p.w, n, F, p.w);
-      h += doseRow("Συντήρηση", "20 mg/kg/ημέρα", 20 * p.w, n, F, p.w);
-      h += doseRow("Συντήρηση, ανώτερη", "40 mg/kg/ημέρα", 40 * p.w, n, F, p.w);
-      h += '<p class="dur">Το SmPC δεν ορίζει βήμα αύξησης κάτω των 3 ετών. Η δόση ρυθμίζεται ατομικά με βάση τα επίπεδα.</p>';
+      h += "<h3>Σχήμα (κάτω των 3 ετών)</h3>";
+      const o = { kg: true, w: p.w, start: 10, step: 5, every: 7, goal: p.tgt || 20, n: n, row: (t, s, mg, k) => doseRow(t, s, mg, k, F, p.w),
+        src: "SmPC: έναρξη 10 mg/kg/ημέρα, συντήρηση 20–40 mg/kg/ημέρα, χωρίς βήμα. Προεπιλεγμένο βήμα από Pellock 2017, κεφ. 52, σ. 797: έναρξη στο 1/3 του στόχου, δύο ίσες αυξήσεις ανά 5–7 ημέρες." + (p.tgt ? "" : " Χωρίς δόση-στόχο το σχήμα φτάνει στα 20 mg/kg/ημέρα.") };
+      titrDefaults(o); h += titrRows(o);
+      h += '<p class="note">Η δόση ρυθμίζεται ατομικά με βάση τα επίπεδα (SmPC).</p>';
     } else {
       const young = p.ageM < 72, start = young ? 250 : 500, usual = young ? 1000 : 2000;
-      if (p.tgt) h += doseRow("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", p.tgt * p.w, n, F, p.w, "tgt", p.tgt * p.w > usual ? '<span class="warn">Πάνω από τη συνήθη μέγιστη (' + usual + " mg/ημέρα)</span>" : '<span class="okc">Εντός της συνήθους δόσης</span>');
+      if (p.tgt) h += doseRow("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", p.tgt * p.w, n, F, p.w, "tgt", p.tgt * p.w > usual ? '<span class="warn">Πάνω από τη συνήθη μέγιστη (' + usual + " mg/ημέρα)</span>" : '<span class="okc">Εντός συνήθους εύρους</span>');
       h += "<h3>Σχήμα SmPC (" + (young ? "3–6 ετών" : "άνω των 6 ετών") + ")</h3>";
-      h += doseRow("Έναρξη", young ? "125 mg ×2" : "250 mg ×2", start, 2, F, p.w);
-      if (!young) {
-        const goal = p.tgt ? Math.min(p.tgt * p.w, usual) : null;
-        if (goal && goal > start) { const st = Math.ceil((goal - start) / 125 - 1e-9); h += '<p class="dur">Αυξήσεις 125 mg/ημέρα ανά 7 ημέρες (ανά 4 ημέρες σε νοσηλεία). Ο στόχος επιτυγχάνεται σε <strong>' + st + " βήματα, περίπου " + st * 7 + " ημέρες</strong> (" + st * 4 + " σε νοσηλεία).</p>"; }
-        else h += '<p class="dur">Αυξήσεις 125 mg/ημέρα ανά 7 ημέρες (ανά 4 ημέρες σε νοσηλεία), μέχρι τη βέλτιστη δόση.</p>';
-      } else h += '<p class="dur">Το SmPC δεν ορίζει βήμα για 3–6 ετών (για άνω των 6: 125 mg/ημέρα ανά 7 ημέρες).</p>';
-      h += '<p class="note">Συνήθως δεν ξεπερνά τα ' + fmt(usual) + " mg/ημέρα" + (young ? " κάτω των 6 ετών" : " (1500–2000 mg)") + ". Η δόση ρυθμίζεται ατομικά με βάση τα επίπεδα.</p>";
+      const goal = Math.max(start, Math.min(p.tgt ? p.tgt * p.w : Math.round(20 * p.w / 125) * 125, usual));
+      const o = { kg: false, w: p.w, start: start, step: 125, every: 7, goal: goal, n: n, row: (t, s, mg, k) => doseRow(t, s, mg, k, F, p.w), eqNote: p.tgt ? "" : "Η δόση έναρξης καλύπτει ήδη περίπου 20 mg/kg/ημέρα. Για αυξήσεις βάλε δόση-στόχο.",
+        src: "SmPC: έναρξη " + (young ? "125" : "250") + " mg ×2, αύξηση 125 mg/ημέρα κάθε 7 ημέρες (κάθε 4 σε νοσηλεία)" + (young ? ", το βήμα δίνεται για άνω των 6 ετών" : "") + ". Συνήθως έως " + fmt(usual) + " mg/ημέρα." + (p.tgt ? "" : " Χωρίς δόση-στόχο το σχήμα φτάνει περίπου στα 20 mg/kg/ημέρα (Pellock 2017, κεφ. 52).") };
+      titrDefaults(o); h += titrRows(o);
+      h += '<p class="note">Η δόση ρυθμίζεται ατομικά με βάση τα επίπεδα (SmPC).</p>';
     }
     h += det("Ανεπιθύμητες ενέργειες", [
       "Γαστρεντερικές (ναυτία, έμετος, κοιλιακό άλγος, ανορεξία), υπνηλία, κεφαλαλγία, λόξυγγας.",
@@ -961,10 +995,13 @@ GEN.clb = {
     if (p.ageM < 72) h += '<p class="bad">Κάτω των 6 ετών το SmPC δεν δίνει δοσολογία (δεν υπάρχει κατάλληλη μορφή).</p>';
     if (p.tgt) h += doseRow("Δόση-στόχος", fmt(p.tgt, 2) + " mg/kg/ημέρα", Math.min(p.tgt * p.w, 60), n, F, p.w, "tgt", chkRange(p.tgt, 0.3, 1, null, "mg/kg/ημέρα"));
     h += "<h3>Σχήμα SmPC (από 6 ετών, ως συμπληρωματική)</h3>";
-    h += doseRow("Έναρξη", "5 mg/ημέρα", 5, n, F, p.w);
-    h += doseRow("Συντήρηση", "0,3 mg/kg/ημέρα", Math.min(0.3 * p.w, 60), n, F, p.w);
-    h += doseRow("Συντήρηση, ανώτερη", "1 mg/kg/ημέρα", Math.min(1 * p.w, 60), n, F, p.w);
-    h += '<p class="dur">Το SmPC δεν ορίζει βήμα ή ρυθμό αύξησης: «χαμηλή αρχική δόση και σταδιακές αυξήσεις υπό στενή παρακολούθηση». Επανεκτίμηση το αργότερο σε 4 εβδομάδες και τακτικά μετά.</p>';
+    {
+      const goal = Math.max(5, Math.min(p.tgt ? Math.round(p.tgt * p.w / 5) * 5 : Math.round(0.5 * p.w / 5) * 5, 60));
+      const o = { kg: false, w: p.w, start: 5, step: 5, every: 7, goal: goal, n: n, row: (t, s, mg, k) => doseRow(t, s, mg, k, F, p.w),
+        src: "SmPC: έναρξη 5 mg/ημέρα, συντήρηση 0,3–1 mg/kg/ημέρα, χωρίς βήμα. Προεπιλεγμένο βήμα από Pellock 2017, κεφ. 50, σ. 773: +2,5–5 mg/ημέρα ανά 5–7 ημέρες." + (p.tgt ? "" : " Χωρίς δόση-στόχο το σχήμα φτάνει περίπου στα 0,5 mg/kg/ημέρα, στη μέση του εύρους του SmPC.") };
+      titrDefaults(o); h += titrRows(o);
+    }
+    h += '<p class="note">Το SmPC δεν ορίζει βήμα ή ρυθμό αύξησης: «χαμηλή αρχική δόση και σταδιακές αυξήσεις υπό στενή παρακολούθηση». Επανεκτίμηση το αργότερο σε 4 εβδομάδες και τακτικά μετά.</p>';
     h += '<p class="note">Το δισκίο δίνεται ολόκληρο ή θρυμματισμένο σε πουρέ μήλου.</p>';
     h += det("Ανεπιθύμητες ενέργειες", [
       "Υπνηλία, κόπωση, ζάλη, αταξία, διαταραχές συμπεριφοράς, ευερεθιστότητα.",
@@ -1288,6 +1325,8 @@ function prList() {
 function offFor(t) {
   let m = /^Εβδομάδ[αε]ς?\s+(\d+)/.exec(t);
   if (m) return (Number(m[1]) - 1) * 7;
+  m = /^Ημέρες\s+(\d+)/.exec(t); if (m) return Number(m[1]) - 1;
+  m = /(\d+)η ημέρα/.exec(t); if (m) return Number(m[1]) - 1;
   m = /^Ημέρα\s+(\d+)/.exec(t); if (m) return Number(m[1]);
   m = /(\d+)η εβδομάδα/.exec(t); if (m) return (Number(m[1]) - 1) * 7;
   if (/^Έναρξη/.test(t)) return 0;
@@ -1518,7 +1557,10 @@ function checkDose(p) {
 }
 
 
+let lastTitrKey = "";
 function setupGen(d) {
+  const tk = d + "|" + ($("gReg").value || "");
+  if (tk !== lastTitrKey) { lastTitrKey = tk; $("tStep").value = ""; $("tEvery").value = ""; }
   const D = GEN[d];
   $("optGen").classList.toggle("hidden", !D);
   if (!D) return;
@@ -1566,8 +1608,10 @@ function render() {
   if (chk) { out.innerHTML = checkDose(p); after(); return; }
   if (p.tgt !== null && !(p.tgt > 0 && p.tgt < 5000)) { out.innerHTML = '<p class="err">Η δόση-στόχος πρέπει να είναι θετικός αριθμός.</p>'; return; }
   const D = GEN[state.drug];
+  TITR = null;
   if (D) { const F0 = curForm(state.drug); out.innerHTML = D.render(p, F0, state.gFreq, $("gRenal").checked).replace("</h2>", "</h2>" + (F0 && state.drug !== "res" ? '<p class="note"><strong>' + F0.label + "</strong></p>" : "")); }
   else out.innerHTML = state.drug === "lev" ? lev(p) : state.drug === "vpa" ? vpa(p) : ltg(p);
+  $("titrBox").classList.toggle("hidden", !TITR);
   after();
 }
 function after() { supply(); prList(); }
@@ -1581,7 +1625,7 @@ segInit("gFreqSeg", "gFreq");
 for (const id of ["packN", "packDays"]) $(id).addEventListener("input", supply);
 $("prBtn").addEventListener("click", () => doPrint());
 $("pdfBtn").addEventListener("click", doPdf);
-for (const id of ["drug", "ay", "am", "w", "renal", "levForm", "levGentle", "vpaForm", "ltgReg", "tgt", "gReg", "gForm", "gRenal", "curMg", "curMl", "curN"]) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); }
+for (const id of ["drug", "ay", "am", "w", "renal", "levForm", "levGentle", "vpaForm", "ltgReg", "tgt", "gReg", "gForm", "gRenal", "tStep", "tEvery", "curMg", "curMl", "curN"]) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); }
 $("ltgTabs").addEventListener("change", render);
 render();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
