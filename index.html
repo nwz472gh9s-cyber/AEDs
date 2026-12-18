@@ -263,6 +263,10 @@
     <details><summary>Βιβλιογραφία</summary>
     <ol>
       <li>European Medicines Agency. Keppra (levetiracetam): EPAR, Πληροφορίες προϊόντος, Παράρτημα Ι (πρόσβαση 18/12/2026). <a href="https://www.ema.europa.eu/el/documents/product-information/keppra-epar-product-information_el.pdf" rel="noreferrer">ema.europa.eu</a></li>
+      <li>Lyttle MD, et al. Levetiracetam versus phenytoin for second-line treatment of paediatric convulsive status epilepticus (EcLiPSE). Lancet 2019;393:2125–34. PMID 31005385</li>
+      <li>Dalziel SR, et al. Levetiracetam versus phenytoin for second-line treatment of convulsive status epilepticus in children (ConSEPT). Lancet 2019;393:2135–45. PMID 31005386</li>
+      <li>Kapur J, et al. Randomized trial of three anticonvulsant medications for status epilepticus (ESETT). N Engl J Med 2019;381:2103–13. PMID 31774955</li>
+      <li>NICE. Epilepsies in children, young people and adults (NG217), ενότητα 7.1, τελευταία ενημέρωση 05/08/2026. <a href="https://www.nice.org.uk/guidance/ng217/chapter/7-Treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures" rel="noreferrer">nice.org.uk</a></li>
       <li>Sanofi-Aventis ΑΕΒΕ. Depakine (γαστροανθεκτικά δισκία, πόσιμο διάλυμα), Depakine Chrono, Depakine Chrono (Sphere): Περιλήψεις Χαρακτηριστικών Προϊόντος, ελληνικό κείμενο (αναθεώρηση 25/04/2024). <a href="https://grhst.solutions.iqvia.com/assets/Sanofi/Depakine/2502/SPC.pdf" rel="noreferrer">SPC.pdf</a></li>
       <li>Health Products Regulatory Authority (Ιρλανδία). Lamictal chewable/dispersible tablets: Summary of Product Characteristics, 15/07/2025. <a href="https://assets.hpra.ie/products/Human/24575/Licence_PA1077-061-008_15072025115959.pdf" rel="noreferrer">hpra.ie</a></li>
       <li>electronic medicines compendium (ΗΒ). Lamictal: Summary of Product Characteristics, αναθεώρηση 05/11/2025. <a href="https://www.medicines.org.uk/emc/medicine/4228/spc" rel="noreferrer">medicines.org.uk</a></li>
@@ -282,7 +286,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.9, 19/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.0, 19/12/2026.</p>
 </main>
 
 <script>
@@ -480,6 +484,19 @@ function lev(p) {
   w.push("Σοβαρή ηπατική ανεπάρκεια με CLcr &lt; 60 ml/min/1,73 m²: μείωση της δόσης συντήρησης κατά 50%.");
   w.push("Η ενδοφλέβια μορφή δίνεται στην ίδια ημερήσια δόση, χωρίς τιτλοποίηση στη μετάβαση από/προς τα από του στόματος.");
   h += det("Προσοχή", w);
+  /* Ενδοφλέβια φόρτιση σε status epilepticus: εκτός SmPC, δόσεις από τις RCT EcLiPSE, ConSEPT, ESETT */
+  {
+    const vol = mg => fmt(mg / 100, 1) + " ml (" + Math.ceil(mg / 500 - 1e-9) + " φιαλίδ. των 5 ml)";
+    const l40 = Math.min(40 * p.w, 2500), l60 = Math.min(60 * p.w, 4500);
+    const it = [
+      '<span class="warn">Εκτός SmPC (off-label).</span> Δεύτερη γραμμή, αν η κρίση συνεχίζει μετά από 2 δόσεις βενζοδιαζεπίνης (NICE NG217, 7.1.9).',
+      "<strong>40 mg/kg σε 5 λεπτά: " + fmt(l40, 0) + " mg</strong> = " + vol(l40) + " Keppra πυκνό διάλυμα 100 mg/ml." + (40 * p.w > 2500 ? " Περιορίστηκε στο μέγιστο 2500 mg." : "") + " Δόση των EcLiPSE (6 μηνών–18 ετών, μέγιστο 2,5 g) και ConSEPT (3 μηνών–16 ετών).",
+      "<strong>60 mg/kg σε 10 λεπτά: " + fmt(l60, 0) + " mg</strong> = " + vol(l60) + (60 * p.w > 4500 ? ". Περιορίστηκε στο μέγιστο 4500 mg." : ".") + " Δόση του ESETT (από 2 ετών, μέγιστο 4500 mg)." + (p.ageM < 24 ? ' <span class="warn">Το παιδί είναι κάτω των 2 ετών: το ESETT δεν είχε τέτοια ηλικία.</span>' : ""),
+      "Το SmPC ορίζει αραίωση σε τουλάχιστον 100 ml συμβατού διαλύτη (π.χ. NaCl 0,9%) και έγχυση σε 15 λεπτά. Οι μελέτες έδωσαν τη δόση σε 5–10 λεπτά. Ο όγκος αραίωσης για μικρά παιδιά ακολουθεί το πρωτόκολλο του τμήματος.",
+      (p.ageM < 3 ? '<span class="warn">Κάτω των 3 μηνών καμία από τις τρεις μελέτες δεν περιέλαβε ασθενείς.</span> ' : "") + "Καμία από τις μελέτες δεν έδειξε υπεροχή έναντι φαινυτοΐνης ή βαλπροϊκού."
+    ];
+    h += det("Ενδοφλέβια φόρτιση σε status epilepticus", it);
+  }
   h += detP("Ενήλικες και έφηβοι ≥ 50 kg", "Έναρξη 500 mg ×2 (ή 250 mg ×2 για 2 εβδομάδες), αυξήσεις 250–500 mg ×2 ανά 2–4 εβδομάδες, μέγιστο 1500 mg ×2. Μονοθεραπεία εστιακών κρίσεων από 16 ετών.");
   return h;
 }
