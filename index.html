@@ -52,7 +52,10 @@
   .v { font-size:1.3rem; font-weight:700; line-height:1.3; }
   .v .ml { color:var(--acc); }
   #sheet { display:none; }
-  @media print { body { background:#fff; } main > *:not(#sheet) { display:none !important; } #sheet { display:block; font-size:12pt; } #sheet table { width:100%; border-collapse:collapse; } #sheet td, #sheet th { border:1px solid #999; padding:6px; text-align:left; vertical-align:top; } #sheet h2 { font-size:16pt; } }
+  @page { size:A4; margin:16mm 15mm; }
+  @media print { body { background:#fff; } main { max-width:none; padding:0; } main > *:not(#sheet) { display:none !important; } #sheet { display:block; font-size:12.5pt; line-height:1.5; color:#000; }
+    #sheet table { width:100%; border-collapse:collapse; margin:14px 0 18px; } #sheet td, #sheet th { border:1px solid #888; padding:12px 14px; text-align:left; vertical-align:top; } #sheet th { background:#eef3fb; font-size:11.5pt; }
+    #sheet td strong { font-size:14pt; } #sheet h2 { font-size:18pt; margin:0 0 12px; } #sheet h3 { font-size:13pt; color:#000; margin:18px 0 4px; } #sheet ul { margin:4px 0 0 0; padding-left:20px; } #sheet li { margin-bottom:4px; } #sheet .big { font-size:13.5pt; } #sheet .s { color:#444; font-size:11pt; } }
   .btn { display:block; width:100%; padding:12px; font-size:1rem; border:0; border-radius:8px; background:var(--acc); color:#fff; margin-top:12px; }
   .prl label { display:flex; gap:8px; align-items:flex-start; color:var(--ink); margin:6px 0; } .prl input { width:auto; margin-top:4px; }
   textarea { width:100%; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; }
@@ -88,7 +91,7 @@
       <option value="pb">Phenobarbital (Gardenal)</option>
       <option value="cbd">Cannabidiol (Epidyolex)</option>
       <option value="ffa">Fenfluramine (Fintepla)</option>
-      <option value="res">Διακοπή κρίσης (Buccolam, διαζεπάμη ορθική)</option>
+      <option value="res">Rescue (Buccolam, διαζεπάμη ορθική)</option>
     </select>
 
     <label>Τι θέλεις να κάνεις;</label>
@@ -192,7 +195,7 @@
   <section class="card hidden" id="supCard">
     <h2>Πόσα κουτιά χρειάζονται</h2>
     <div class="row">
-      <div><label for="packN">Τεμάχια ή ml ανά κουτί</label><input type="number" id="packN" min="1" step="1" inputmode="numeric" placeholder="π.χ. 60"></div>
+      <div id="packNBox"><label for="packN">Τεμάχια ή ml ανά κουτί</label><input type="number" id="packN" min="1" step="1" inputmode="numeric" placeholder="π.χ. 60"></div>
       <div><label for="packDays">Για ημέρες</label><input type="number" id="packDays" min="1" step="1" inputmode="numeric" value="30"></div>
     </div>
     <div id="supOut"></div>
@@ -238,13 +241,13 @@
       <li>European Medicines Agency. Fintepla (fenfluramine): EPAR, Product Information. <a href="https://www.ema.europa.eu/en/documents/product-information/fintepla-epar-product-information_en.pdf" rel="noreferrer">ema.europa.eu</a></li>
       <li>European Medicines Agency. Buccolam (midazolam): EPAR, Product Information. <a href="https://www.ema.europa.eu/en/documents/product-information/buccolam-epar-product-information_en.pdf" rel="noreferrer">ema.europa.eu</a></li>
       <li>electronic medicines compendium (ΗΒ). Diazepam Desitin 5 mg και 10 mg rectal solution: SmPC, αναθεώρηση 12/06/2025. <a href="https://www.medicines.org.uk/emc/product/2997/smpc" rel="noreferrer">medicines.org.uk</a></li>
-      <li>Μορφές και περιεκτικότητες στην Ελλάδα: Σύστημα Ηλεκτρονικής Συνταγογράφησης, 18/12/2026.</li>
+      <li>Μορφές, περιεκτικότητες και συσκευασίες στην Ελλάδα: Σύστημα Ηλεκτρονικής Συνταγογράφησης, 18/12/2026.</li>
     </ol>
     <p class="note">Το SmPC του Lamictal είναι εναρμονισμένο στην ΕΕ (παραπομπή άρθρου 30). Πριν από κλινική χρήση αξίζει διασταύρωση με το ελληνικό κείμενο του ΕΟΦ.</p>
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.1, 18/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.2, 18/12/2026.</p>
 </main>
 
 <script>
@@ -1035,7 +1038,7 @@ GEN.res = {
   forms: { x: { label: "—" } }, freqs: [1], noTarget: true,
   range() { return null; },
   render(p) {
-    let h = "<h2>Διακοπή παρατεταμένης κρίσης</h2>";
+    let h = "<h2>Rescue: διακοπή παρατεταμένης κρίσης</h2>";
     /* Buccolam: δόση κατά ηλικία (Πίνακας 4.2) */
     let b, bs = "";
     if (p.ageM < 3) b = '<span class="err">Κάτω των 3 μηνών: εκτός ένδειξης</span>';
@@ -1075,6 +1078,65 @@ GEN.res = {
 };
 
 /* ---------- Κουτιά για Ν ημέρες ---------- */
+/* Συσκευασίες στην Ελλάδα (Ηλεκτρονική Συνταγογράφηση, 18/12/2026). Υγρά: ml ανά φιάλη. Δισκία: τεμάχια ανά κουτί ανά περιεκτικότητα. */
+const PACKS = {
+  lev: { liq: [300, 150], tab: { 250: 30, 500: 30, 1000: 30 } },
+  vpa: { sol: [40], gr: { 200: 40, 500: 40 }, chr: { 500: 60 }, sph: { 100: 30, 250: 30, 1000: 30 } },
+  ltg: { tab: { 5: 30, 25: 30, 50: 30, 100: 30, 200: 30 } },
+  tpm: { tab: { 15: 60, 25: 60, 50: 60, 100: 60, 200: 60 } },
+  lcm: { syr: [200], tab: { 50: 14, 100: 56, 150: 56, 200: 56 } },
+  esm: { syr: [250, 200], cap: { 250: 100 } },
+  clb: { tab: { 10: 20 } },
+  pb: { tab: { 100: 20 } }
+};
+function packsFor(d) {
+  const P = PACKS[d]; if (!P) return null;
+  if (d === "lev") return P.liq;
+  if (d === "vpa") return P[$("vpaForm").value];
+  if (d === "ltg" || d === "tpm" || d === "clb" || d === "pb") return P.tab;
+  return P[$("gForm").value] || null;
+}
+
+/* Κείμενα για τους γονείς, από τις ενότητες 4.4 και 4.8 του SmPC κάθε φαρμάκου */
+const PARENT = {
+  lev: { ae: ["Υπνηλία, κούραση, ζάλη, πονοκέφαλος, συνάχι.", "Ευερεθιστότητα, νευρικότητα, επιθετικότητα ή αλλαγές στη διάθεση."],
+         watch: ["Μεγάλες αλλαγές στη συμπεριφορά ή τη διάθεση, θλίψη, σκέψεις αυτοτραυματισμού: επικοινωνήστε αμέσως.", "Πυρετός, συχνές λοιμώξεις ή μώλωπες χωρίς αιτία: επικοινωνήστε."],
+         tests: ["Δεν χρειάζονται τακτικές εξετάσεις αίματος."] },
+  vpa: { ae: ["Ναυτία, έμετος, πόνος στην κοιλιά, ιδίως στην αρχή.", "Αύξηση όρεξης και βάρους, τρέμουλο στα χέρια, πτώση μαλλιών."],
+         watch: ["Επίμονοι έμετοι, πόνος στην κοιλιά, ανορεξία, μεγάλη κούραση ή νωθρότητα, κιτρίνισμα, πρήξιμο, μώλωπες ή αιμορραγίες, ή ξαφνικά περισσότερες κρίσεις: επικοινωνήστε αμέσως, ιδίως τους πρώτους 6 μήνες.", "Κορίτσια: το φάρμακο είναι επικίνδυνο στην εγκυμοσύνη. Συζητήστε το με τον γιατρό πριν από την εφηβεία."],
+         tests: ["Ηπατικές εξετάσεις με χρόνο προθρομβίνης πριν από την έναρξη και περιοδικά τους πρώτους 6 μήνες.", "Γενική αίματος με αιμοπετάλια και πήξη πριν από την έναρξη και πριν από κάθε χειρουργείο.", "Βάρος σε κάθε επίσκεψη."] },
+  ltg: { ae: ["Πονοκέφαλος, ζάλη, θολή ή διπλή όραση, ναυτία, υπνηλία ή αϋπνία."],
+         watch: ["<strong>Οποιοδήποτε εξάνθημα</strong>, πυρετός, πρησμένοι αδένες, πληγές στο στόμα ή κόκκινα μάτια, ιδίως τις πρώτες 8 εβδομάδες: επικοινωνήστε <strong>την ίδια μέρα</strong>.", "Μην αυξάνετε τη δόση πιο γρήγορα από το πρόγραμμα. Αν διακοπεί για πάνω από 5 ημέρες, ρωτήστε πριν ξαναρχίσετε."],
+         tests: ["Δεν χρειάζονται τακτικές εξετάσεις αίματος."] },
+  oxc: { ae: ["Υπνηλία, ζάλη, πονοκέφαλος, διπλή όραση, ναυτία, έμετος, κούραση."],
+         watch: ["Εξάνθημα, ιδίως τις πρώτες εβδομάδες: επικοινωνήστε αμέσως.", "Νωθρότητα, σύγχυση, έμετοι ή περισσότερες κρίσεις (μπορεί να σημαίνουν χαμηλό νάτριο): επικοινωνήστε."],
+         tests: ["Νάτριο στο αίμα όταν το συστήσει ο γιατρός (σε παιδιά με κίνδυνο: πριν από την έναρξη, στις 2 εβδομάδες και κάθε μήνα για 3 μήνες).", "Θυρεοειδικές εξετάσεις κατά τη θεραπεία."] },
+  tpm: { ae: ["Μειωμένη όρεξη και απώλεια βάρους, μυρμηγκιάσματα, υπνηλία, ζάλη, δυσκολία συγκέντρωσης ή στον λόγο."],
+         watch: ["Να πίνει πολλά υγρά.", "Στη ζέστη μπορεί να μην ιδρώνει και να ανεβάσει θερμοκρασία: δροσερό περιβάλλον και νερό.", "Πόνος στο μάτι ή ξαφνικά θολή όραση: επικοινωνήστε <strong>αμέσως</strong>.", "Πόνος στη μέση ή αίμα στα ούρα (πέτρα): επικοινωνήστε."],
+         tests: ["Διττανθρακικά στο αίμα όταν το συστήσει ο γιατρός.", "Βάρος και ύψος σε κάθε επίσκεψη."] },
+  lcm: { ae: ["Ζάλη, πονοκέφαλος, διπλή όραση, ναυτία."],
+         watch: ["Αίσθημα παλμών, λιποθυμία, πολύ αργός σφυγμός: επικοινωνήστε αμέσως."],
+         tests: ["Ηλεκτροκαρδιογράφημα σε παιδιά με καρδιακό πρόβλημα ή φάρμακα για την καρδιά, όπως ορίσει ο γιατρός.", "Δεν χρειάζονται τακτικές εξετάσεις αίματος."] },
+  esm: { ae: ["Ναυτία, έμετος, πόνος στην κοιλιά, μειωμένη όρεξη, λόξυγγας, υπνηλία, πονοκέφαλος."],
+         watch: ["Πυρετός, πονόλαιμος, στοματικά έλκη, μώλωπες ή αιμορραγίες: επικοινωνήστε αμέσως.", "Εξάνθημα, πόνος ή πρήξιμο στις αρθρώσεις, πρήξιμο στα μάτια ή στα πόδια: επικοινωνήστε."],
+         tests: ["Γενική αίματος κάθε μήνα τον πρώτο χρόνο και μετά κάθε 6 μήνες.", "Γενική ούρων και ηπατικές εξετάσεις περιοδικά.", "Επίπεδα του φαρμάκου όταν το ζητήσει ο γιατρός."] },
+  clb: { ae: ["Υπνηλία, κούραση, ζάλη, αστάθεια, ευερεθιστότητα."],
+         watch: ["Πολύ βαθύς ύπνος ή δυσκολία στην αναπνοή: επικοινωνήστε αμέσως.", "Εξάνθημα, ιδίως τις πρώτες 8 εβδομάδες: επικοινωνήστε.", "Μη σταματάτε απότομα."],
+         tests: ["Δεν χρειάζονται τακτικές εξετάσεις. Επανεκτίμηση από τον γιατρό μέσα σε 4 εβδομάδες."] },
+  pb: { ae: ["Υπνηλία, νωθρότητα. Στα παιδιά συχνά: υπερκινητικότητα, ευερεθιστότητα ή επιθετικότητα."],
+        watch: ["Εξάνθημα ή πυρετός τις πρώτες εβδομάδες: επικοινωνήστε αμέσως.", "Μη σταματάτε απότομα."],
+        tests: ["Επίπεδα του φαρμάκου όταν τα ζητήσει ο γιατρός.", "Βιταμίνη D, όπως ορίσει ο γιατρός, σε μακροχρόνια θεραπεία."] },
+  cbd: { ae: ["Υπνηλία, μειωμένη όρεξη, διάρροια, πυρετός, έμετος, κούραση."],
+         watch: ["Κιτρίνισμα, σκούρα ούρα, πόνος στο δεξί πάνω μέρος της κοιλιάς, ναυτία ή έμετοι: επικοινωνήστε."],
+         tests: ["Ηπατικές εξετάσεις (ALT, AST, χολερυθρίνη) πριν από την έναρξη και τον 1ο, 3ο και 6ο μήνα. Με valproate ή αυξημένες τιμές: στις 2 εβδομάδες και τον 1ο, 2ο, 3ο και 6ο μήνα.", "Βάρος σε κάθε επίσκεψη."] },
+  ffa: { ae: ["Μειωμένη όρεξη και απώλεια βάρους, κούραση, υπνηλία, διάρροια, πυρετός."],
+         watch: ["Δύσπνοια, πόνος στο στήθος, κούραση στην προσπάθεια, πρήξιμο στα πόδια: επικοινωνήστε.", "Ταραχή, πυρετός, τρέμουλο, έντονη εφίδρωση, ιδίως με νέο φάρμακο: επικοινωνήστε αμέσως."],
+         tests: ["Υπερηχογράφημα καρδιάς πριν από την έναρξη, κάθε 6 μήνες για 2 χρόνια και μετά κάθε χρόνο.", "Βάρος σε κάθε επίσκεψη."] },
+  res: { ae: ["Υπνηλία ή βαθύς ύπνος μετά τη χορήγηση, ναυτία, έμετος."],
+         watch: ["Βάλτε το παιδί στο πλάι και παρακολουθήστε την αναπνοή του μέχρι να ξυπνήσει.", "Αν η κρίση δεν σταματήσει σε 10 λεπτά ή η αναπνοή δυσκολεύει: καλέστε το 166.", "Μη δώσετε δεύτερη δόση χωρίς οδηγία γιατρού."],
+         tests: [] }
+};
+
 let SUP = null;
 function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
 function supplyForm(d) {
@@ -1086,27 +1148,34 @@ function supplyForm(d) {
 }
 function supply() {
   const box = $("supCard"), d = state.drug;
-  const S = d === "pb" ? { units: [100], mode: "near", label: "Gardenal δισκία 100 mg", pack: 20 } : supplyForm(d);
+  const S = d === "pb" ? { units: [100], mode: "near", label: "Gardenal δισκία 100 mg" } : supplyForm(d);
   if (!SUP || !S || d === "res") { box.classList.add("hidden"); return; }
   box.classList.remove("hidden");
-  if ($("packN").dataset.drug !== d + "|" + S.label) { $("packN").dataset.drug = d + "|" + S.label; $("packN").value = S.pack || ""; }
-  const days = num("packDays") || 30, pack = num("packN");
+  const K = packsFor(d), days = num("packDays") || 30, own = num("packN");
+  const known = K && (S.liq ? Array.isArray(K) : !Array.isArray(K));
+  $("packNBox").classList.toggle("hidden", !!known);
   let h = '<p class="note">Για ' + fmt(SUP.mg, 1) + " mg ×" + SUP.n + " την ημέρα · " + esc(S.label) + "</p>";
   if (S.liq) {
     const mlDay = SUP.mg / S.conc * SUP.n, tot = mlDay * days;
-    h += '<div class="cols"><div><div class="k">Ανά ημέρα</div><div class="v">' + fmt(mlDay, 2) + ' ml</div></div><div><div class="k">Για ' + days + ' ημέρες</div><div class="v">' + fmt(tot, 0) + " ml</div>" + (pack ? '<div class="v ml">' + plural(Math.ceil(tot / pack - 1e-9), "φιάλη", "φιάλες") + "</div>" : "") + "</div></div>";
+    const bot = known ? K.map(v => plural(Math.ceil(tot / v - 1e-9), "φιάλη", "φιάλες") + " των " + v + " ml").join("<br>ή ") : (own ? plural(Math.ceil(tot / own - 1e-9), "φιάλη", "φιάλες") : "");
+    h += '<div class="cols"><div><div class="k">Ανά ημέρα</div><div class="v">' + fmt(mlDay, 2) + ' ml</div></div><div><div class="k">Για ' + days + ' ημέρες</div><div class="v">' + fmt(tot, 0) + " ml</div>" + (bot ? '<div class="v ml">' + bot + "</div>" : "") + "</div></div>";
   } else {
     const c = combo(SUP.mg, S.units, S.mode);
     if (!c) { $("supOut").innerHTML = '<p class="err">Η δόση δεν βγαίνει με ολόκληρες μονάδες.</p>'; return; }
-    const rows = Object.keys(c.parts).map(Number).sort((a, b) => b - a).map(st => {
-      let cnt = c.parts[st] * SUP.n * days, lab = fmt(st) + " mg";
-      if (S.half && st === 5) { lab = "10 mg (μισό)"; cnt = cnt / 2; }
-      return '<div><div class="k">' + lab + '</div><div class="v">' + fmt(cnt, 0) + " τεμ.</div>" + (pack ? '<div class="v ml">' + plural(Math.ceil(cnt / pack - 1e-9), "κουτί", "κουτιά") + "</div>" : "") + "</div>";
+    const cnt = {};
+    for (const st of Object.keys(c.parts).map(Number)) {
+      const key = S.half && st === 5 ? 10 : st, n = c.parts[st] * SUP.n * days * (S.half && st === 5 ? 0.5 : 1);
+      cnt[key] = (cnt[key] || 0) + n;
+    }
+    const rows = Object.keys(cnt).map(Number).sort((a, b) => b - a).map(st => {
+      const pk = known ? K[st] : own, n = Math.ceil(cnt[st] - 1e-9);
+      return '<div><div class="k">' + fmt(st) + " mg</div><div class=\"v\">" + n + " τεμ.</div>" + (pk ? '<div class="v ml">' + plural(Math.ceil(n / pk - 1e-9), "κουτί", "κουτιά") + "</div><div class=\"s\">των " + pk + " τεμ.</div>" : "") + "</div>";
     });
     h += '<div class="cols">' + rows.join("") + "</div>";
-    if (rows.length > 1 && pack) h += '<p class="note">Τα κουτιά υπολογίζονται χωριστά για κάθε περιεκτικότητα, με το ίδιο μέγεθος κουτιού.</p>';
+    if (S.half && c.parts[5]) h += '<p class="note">Τα μισά δισκία μετρήθηκαν ως μισό δισκίο 10 mg.</p>';
+    if (d === "lcm" && known) h += '<p class="note">Τα 100 και 150 mg κυκλοφορούν και σε κουτί των 14.</p>';
   }
-  if (!pack) h += '<p class="note">Γράψε πόσα τεμάχια (ή ml) έχει η συσκευασία για να βγουν κουτιά.</p>';
+  if (!known) h += '<p class="note">' + (own ? "Με το μέγεθος συσκευασίας που έγραψες." : "Δεν έχω ακόμα το μέγεθος συσκευασίας αυτής της μορφής στην Ελλάδα. Γράψε το για να βγουν κουτιά.") + "</p>";
   $("supOut").innerHTML = h;
 }
 
@@ -1141,46 +1210,66 @@ function prList() {
   const rows = phRows();
   $("prRows").innerHTML = rows.length ? rows.map(r => '<label><input type="checkbox" data-i="' + r.i + '"' + (prDefault(r, rows) ? " checked" : "") + "> <span>" + esc(r.t) + (r.sub ? " · " + esc(r.sub) : "") + ": " + esc(r.perV) + " " + esc(r.freq) + "</span></label>").join("") : '<p class="note">Δεν υπάρχει σχήμα για εκτύπωση.</p>';
 }
-function dateFor(t, start) {
-  if (!start) return "";
-  let m = /^Εβδομάδ[αε]ς?\s+(\d+)/.exec(t), off = null;
-  if (m) off = (Number(m[1]) - 1) * 7;
-  m = /^Ημέρα\s+(\d+)/.exec(t); if (m) off = Number(m[1]);
-  m = /(\d+)η εβδομάδα/.exec(t); if (m) off = (Number(m[1]) - 1) * 7;
-  if (/^Έναρξη/.test(t)) off = 0;
-  if (off === null) return "";
-  const d = new Date(start.getTime()); d.setDate(d.getDate() + off); return ddmmyyyy(d);
+function offFor(t) {
+  let m = /^Εβδομάδ[αε]ς?\s+(\d+)/.exec(t);
+  if (m) return (Number(m[1]) - 1) * 7;
+  m = /^Ημέρα\s+(\d+)/.exec(t); if (m) return Number(m[1]);
+  m = /(\d+)η εβδομάδα/.exec(t); if (m) return (Number(m[1]) - 1) * 7;
+  if (/^Έναρξη/.test(t)) return 0;
+  return null;
+}
+function addDays(start, n) { const d = new Date(start.getTime()); d.setDate(d.getDate() + n); return ddmmyyyy(d); }
+function timesTxt(r) {
+  if (/το βράδυ/.test(r.t)) return "το βράδυ";
+  if (r.freq === "εφάπαξ") return "μία δόση";
+  const n = /×(\d)/.exec(r.freq);
+  if (!n) return r.freq;
+  return { 1: "μία φορά την ημέρα", 2: "πρωί και βράδυ", 3: "πρωί, μεσημέρι και βράδυ" }[n[1]] || r.freq;
 }
 function doPrint() {
   const rows = phRows(), pick = new Set(Array.from(document.querySelectorAll("#prRows input:checked")).map(x => Number(x.dataset.i)));
-  const sv = $("prStart").value, start = sv ? new Date(sv + "T12:00:00") : null;
+  const sv = $("prStart").value, start = sv ? new Date(sv + "T12:00:00") : null, d = state.drug;
   const drugName = $("drug").selectedOptions[0].textContent;
-  const S = state.drug === "res" ? null : (state.drug === "pb" ? { label: "Gardenal δισκία 100 mg" } : supplyForm(state.drug));
-  let h = "<h2>Οδηγίες χορήγησης φαρμάκου</h2>";
-  h += "<p><strong>" + esc(drugName) + "</strong>" + (S && S.label ? "<br>" + esc(S.label) : "") + "</p>";
-  h += "<p>Όνομα παιδιού: ________________________ &nbsp; Βάρος: " + esc($("w").value) + " kg &nbsp; Ημερομηνία: " + ddmmyyyy(new Date()) + "</p>";
+  const S = d === "res" ? null : (d === "pb" ? { label: "Gardenal δισκία 100 mg" } : supplyForm(d));
   const sel = rows.filter(r => pick.has(r.i) && !r.tgt).concat(rows.filter(r => pick.has(r.i) && r.tgt));
+  /* ημέρα έναρξης κάθε γραμμής */
+  sel.forEach((r, k) => {
+    r.off = offFor(r.t);
+    if (r.tgt) { const nx = rows.find(x => !x.tgt && offFor(x.t) !== null && x.dayMg !== null && r.dayMg !== null && x.dayMg >= r.dayMg - 0.5); r.off = nx ? offFor(nx.t) : (k ? null : 0); }
+    if (r.off === null && sel.length === 1) r.off = 0;
+  });
+  const R = d === "res";
+  let h = R ? "<h2>Τι κάνω σε παρατεταμένη κρίση</h2>" : "<h2>Οδηγίες χορήγησης φαρμάκου</h2>";
+  h += '<p class="big"><strong>' + esc(drugName) + "</strong>" + (S && S.label ? "<br>" + esc(S.label) : "") + "</p>";
+  h += '<p>Όνομα παιδιού: ______________________________ &nbsp;&nbsp; Βάρος: ' + esc($("w").value) + " kg &nbsp;&nbsp; Ημερομηνία: " + ddmmyyyy(new Date()) + "</p>";
   if (sel.length) {
-    h += "<table><tr><th>Από</th><th>Πόσο κάθε φορά</th><th>Πόσες φορές την ημέρα</th><th>Σύνολο ημέρας</th></tr>";
-    for (const r of sel) {
+    if (R) h += "<p>Δίνω το φάρμακο όταν η κρίση κρατά πάνω από ____ λεπτά.</p>";
+    h += '<table><tr><th style="width:38%">' + (R ? "Φάρμακο" : "Από – έως") + "</th><th>Δόση</th></tr>";
+    sel.forEach((r, k) => {
+      const nxt = sel[k + 1], last = k === sel.length - 1;
+      let when;
+      if (R) when = "<strong>" + esc(r.t) + "</strong>";
+      else if (r.off === null) when = "Στη συνέχεια, όταν σας πει ο γιατρός";
+      else if (start) when = (last || !nxt || nxt.off === null) ? "Από " + addDays(start, r.off) + (last && sel.length > 1 ? " και μετά" : "") : addDays(start, r.off) + " – " + addDays(start, nxt.off - 1) + "<br><span class=\"s\">(" + (nxt.off - r.off) + " ημέρες)</span>";
+      else when = (last || !nxt || nxt.off === null) ? (r.off === 0 && sel.length === 1 ? "Από την 1η ημέρα" : "Από την ημέρα " + (r.off + 1) + (last && sel.length > 1 ? " και μετά" : "")) : "Ημέρες " + (r.off + 1) + "–" + nxt.off + "<br><span class=\"s\">(" + (nxt.off - r.off) + " ημέρες)</span>";
       const ml = r.pl.find(x => / ml$/.test(x)), eq = /\(= ([\d.,]+ mg)\)/.exec(r.perS || "");
       let what;
       if (ml) what = "<strong>" + esc(ml) + "</strong> (" + esc(eq ? eq[1] : r.pl[0]) + ")";
-      else what = "<strong>" + esc(r.pl[0] || "") + "</strong>" + (r.perS ? "<br>" + esc(r.perS.split(" · ")[0].replace(/^υπολογ.*$/, "")) : "");
-      const dml = r.dl.find(x => / ml$/.test(x)), deq = /\(= ([\d.,]+ mg)\)/.exec(r.dS || "");
-      const day = dml ? esc(dml) + " (" + esc(deq ? deq[1] : r.dl[0]) + ")" : esc(r.dl[0] || "");
-      let nextT = null;
-      if (r.tgt && sel.length > 1) { const nx = rows.find(x => !x.tgt && /^(Εβδομάδ|Ημέρα|Από την)/.test(x.t) && x.dayMg !== null && x.dayMg >= r.dayMg - 0.5); nextT = (nx && dateFor(nx.t, start)) || "Στη συνέχεια"; }
-      const when = nextT ? nextT : (dateFor(r.t, start) || esc(r.t.replace(/^Δόση-στόχος$/, "Δόση συντήρησης")));
-      h += "<tr><td>" + when + "</td><td>" + what + "</td><td>" + esc(r.freq.replace(" την ημέρα", "")) + "</td><td>" + day + "</td></tr>";
-    }
+      else { const tb = (r.perS || "").split(" · ")[0]; what = "<strong>" + esc(r.pl[0] || "") + "</strong>" + (tb && !/^υπολογ/.test(tb) && /×/.test(tb) ? " <span class=\"s\">(" + esc(tb.replace(/(\d+)×/g, "$1 × ")) + ")</span>" : "") + (r.perS && !/×/.test(tb) && d === "res" ? "<br><span class=\"s\">" + esc(r.perS) + "</span>" : ""); }
+      h += "<tr><td>" + when + "</td><td>" + what + "<br>" + esc(timesTxt(r)) + "</td></tr>";
+    });
     h += "</table>";
-    if (state.mode !== "chk" && state.drug !== "res" && sel.length > 1) h += "<p>Μετά την τελευταία αλλαγή συνεχίζετε με την ίδια δόση, μέχρι να σας πει διαφορετικά ο γιατρός.</p>";
   }
   const note = $("prNote").value.trim();
   if (note) h += "<p>" + esc(note).replace(/\n/g, "<br>") + "</p>";
-  if (state.drug !== "res") h += "<p>Μη σταματάτε ποτέ το φάρμακο απότομα. Αν ξεχάσετε μια δόση, ρωτήστε τον γιατρό σας τι να κάνετε.</p>";
-  h += "<p style=\"margin-top:28px\">Γιατρός: ________________________ &nbsp; Τηλέφωνο: ______________</p>";
+  const P = PARENT[d];
+  if (P) {
+    h += "<h3>Συνηθέστερες ανεπιθύμητες ενέργειες</h3><ul>" + P.ae.map(x => "<li>" + x + "</li>").join("") + "</ul>";
+    h += "<h3>Τι να προσέξετε</h3><ul>" + P.watch.map(x => "<li>" + x + "</li>").join("") + "</ul>";
+    if (P.tests.length) h += "<h3>Εξετάσεις παρακολούθησης</h3><ul>" + P.tests.map(x => "<li>" + x + "</li>").join("") + "</ul>";
+  }
+  if (d !== "res") h += "<p>Μη σταματάτε ποτέ το φάρμακο απότομα. Αν ξεχάσετε μια δόση, ρωτήστε τον γιατρό σας τι να κάνετε.</p>";
+  h += '<p style="margin-top:32px">Γιατρός: ______________________________ &nbsp;&nbsp; Τηλέφωνο: ________________</p>';
   $("sheet").innerHTML = h;
   window.print();
 }
@@ -1208,7 +1297,7 @@ function liquidConc(d) {
 }
 function checkDose(p) {
   const d = state.drug;
-  if (d === "res") return '<p class="note">Ο έλεγχος δόσης δεν αφορά τα φάρμακα διακοπής κρίσης. Επίλεξε «Σχήμα δόσης».</p>';
+  if (d === "res") return '<p class="note">Ο έλεγχος δόσης δεν αφορά τα φάρμακα rescue. Επίλεξε «Σχήμα δόσης».</p>';
   const r = GEN[d] ? GEN[d].range(p) : rangeCore(d, p);
   const conc = liquidConc(d);
   const n = Number($("curN").value);
