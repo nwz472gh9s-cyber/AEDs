@@ -133,6 +133,11 @@
     </div>
 
     <div id="optLev">
+      <label for="levForm">Μορφή</label>
+      <select id="levForm">
+        <option value="sol">Πόσιμο διάλυμα 100 mg/ml</option>
+        <option value="tab">Δισκία 250 / 500 / 1000 mg</option>
+      </select>
       <details class="minor" id="renalDet"><summary>Νεφρική λειτουργία</summary>
       <label for="renal">CLcr, ml/min/1,73 m²</label>
       <select id="renal">
@@ -277,7 +282,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.8, 19/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.9, 19/12/2026.</p>
 </main>
 
 <script>
@@ -379,7 +384,15 @@ function lev(p) {
   const step = p.ageM < 6 ? 0.05 : (p.ageM < 48 ? 0.1 : 0.25);
   const syr = p.ageM < 6 ? "σύριγγα 1 ml" : (p.ageM < 48 ? "σύριγγα 5 ml" : "σύριγγα 10 ml");
   /* ml στρογγυλεμένα στη διαβάθμιση της σύριγγας· αν αλλάζει η δόση, δείχνει και τα mg που αντιστοιχούν */
-  const ml = mg => { const v = roundTo(mg / 100, step); return fmt(v, 2) + " ml" + (Math.abs(v * 100 - mg) > 0.5 ? " (= " + fmt(v * 100, 0) + " mg)" : ""); };
+  const tab = $("levForm").value === "tab";
+  /* δισκία: ο πλησιέστερος συνδυασμός ολόκληρων δισκίων 250/500/1000 mg (η χαραγή δεν είναι για ίσες δόσεις, SmPC 3) */
+  /* ποτέ πάνω από το μέγιστο του SmPC ανά λήψη */
+  const cap = adult ? 1500 : (infant ? 21 : 30) * p.w;
+  const tc = mg => { let c = combo(mg, [250, 500, 1000], "near"); if (c && c.sum > cap + 0.5) c = combo(Math.min(mg, cap), [250, 500, 1000], "down"); return c; };
+  const R = mg => { if (!tab) return mg; const c = tc(mg); return c ? c.sum : mg; };
+  const ml = mg => {
+    if (tab) { const c = tc(mg); return c ? c.text + (Math.abs(c.sum - mg) > 0.5 ? " · υπολογ. " + fmt(mg, 0) + " mg" : "") + (Math.abs(c.sum - mg) > 0.1 * mg ? ' · <span class="warn">απέχει πάνω από 10%· σκέψου διάλυμα</span>' : "") : '<span class="warn">δεν βγαίνει με δισκία</span>'; }
+    const v = roundTo(mg / 100, step); return fmt(v, 2) + " ml" + (Math.abs(v * 100 - mg) > 0.5 ? " (= " + fmt(v * 100, 0) + " mg)" : ""); };
   const mlr = (a, b) => (Math.abs(a - b) < 1e-9 ? ml(a) : ml(a) + " έως " + ml(b));
   const mgr = (a, b) => (Math.abs(a - b) < 1e-9 ? fmt(a, 0) : fmt(a, 0) + "–" + fmt(b, 0)) + " mg";
 
@@ -389,7 +402,7 @@ function lev(p) {
       const per = p.tgt / 2;
       let chk = p.tgt < 1000 ? '<span class="warn">Κάτω από τη συνήθη δόση έναρξης (1000 mg/ημέρα)</span>' : p.tgt > 3000 ? '<span class="bad">Πάνω από το μέγιστο του SmPC (3000 mg/ημέρα)</span>' : '<span class="okc">Εντός ορίων SmPC</span>';
       const fast = 1 + 2 * Math.max(0, Math.ceil((per - 500) / 500 - 1e-9)), slow = 1 + 4 * Math.max(0, Math.ceil((per - 500) / 250 - 1e-9));
-      SUP = { mg: per, n: 2 }; h += phase("Δόση-στόχος", fmt(p.tgt, 0) + " mg/ημέρα", "×2", fmt(per, 0) + " mg", ml(per), fmt(p.tgt, 0) + " mg", chk, "tgt");
+      SUP = { mg: R(per), n: 2 }; h += phase("Δόση-στόχος", fmt(p.tgt, 0) + " mg/ημέρα", "×2", fmt(R(per), 0) + " mg", ml(per), fmt(R(per) * 2, 0) + " mg", chk, "tgt");
       if (per > 500 && p.tgt <= 3000) h += '<p class="dur">Ο στόχος επιτυγχάνεται από την <strong>εβδομάδα ' + fast + "</strong> (βήματα 500 mg ×2 ανά 2 εβδ.) έως την <strong>εβδομάδα " + slow + "</strong> (βήματα 250 mg ×2 ανά 4 εβδ.).</p>";
     }
     if (renal === 0) {
@@ -416,7 +429,7 @@ function lev(p) {
       if (p.tgt / fr > hi + 1e-9) chk = '<span class="bad">Πάνω από το μέγιστο του SmPC (' + fmt(hi * fr) + " mg/kg/ημέρα)</span>";
       else if (p.tgt / fr < lo - 1e-9) chk = '<span class="warn">Κάτω από το κατώτερο όριο του SmPC (' + fmt(lo * fr) + " mg/kg/ημέρα)</span>";
       else chk = '<span class="okc">Εντός ορίων SmPC (' + fmt(lo * fr) + "–" + fmt(hi * fr) + " mg/kg/ημέρα)</span>";
-      SUP = { mg: perR, n: fr }; h += phase("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", freqTxt(fr), fmt(perR, 0) + " mg", ml(perR) + " · " + fmt(p.tgt / fr) + " mg/kg", fmt(p.tgt * p.w, 0) + " mg", chk, "tgt");
+      SUP = { mg: R(perR), n: fr }; h += phase("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", freqTxt(fr), fmt(R(perR), 0) + " mg", ml(perR) + " · " + fmt(R(perR) / p.w) + " mg/kg", fmt(R(perR) * fr, 0) + " mg", chk, "tgt");
       if (renal === 0 && perKg > s && perKg <= mx + 1e-9) {
         const n = Math.ceil((perKg - s) / s - 1e-9);
         h += '<p class="dur">Με αυξήσεις ' + s + " mg/kg ×2 ανά 2 εβδομάδες, ο στόχος επιτυγχάνεται από την <strong>εβδομάδα " + (1 + 2 * n) + "</strong> (" + (n === 1 ? "1 βήμα" : n + " βήματα") + " μετά την έναρξη).</p>";
@@ -430,9 +443,9 @@ function lev(p) {
       const sub = ["έναρξη", "", "μέγιστο"];
       for (let k = 1; k <= 3; k++) {
         const mgkg = s * k, mg = mgkg * p.w;
-        h += phase(lab[k - 1], (sub[k - 1] ? sub[k - 1] + " · " : "") + fmt(mgkg * 2) + " mg/kg/ημέρα", "×2", fmt(mg, 0) + " mg", ml(mg), fmt(mg * 2, 0) + " mg", "");
+        h += phase(lab[k - 1], (sub[k - 1] ? sub[k - 1] + " · " : "") + fmt(mgkg * 2) + " mg/kg/ημέρα", "×2", fmt(R(mg), 0) + " mg", ml(mg), fmt(R(mg) * 2, 0) + " mg", tab && Math.abs(R(mg) - mg) > 0.5 ? "= " + fmt(R(mg) * 2 / p.w, 1) + " mg/kg/ημέρα" : "");
       }
-      h += '<p class="dur">Τιτλοποίηση έως το μέγιστο: <strong>4 εβδομάδες</strong> (αυξήσεις ανά 2 εβδομάδες, μόνο αν χρειάζεται). Διάλυμα 100 mg/ml, ' + syr + ".</p>";
+      h += '<p class="dur">Τιτλοποίηση έως το μέγιστο: <strong>4 εβδομάδες</strong> (αυξήσεις ανά 2 εβδομάδες, μόνο αν χρειάζεται). ' + (tab ? "Δισκία: η δόση στρογγυλεύεται σε ολόκληρα δισκία." : "Διάλυμα 100 mg/ml, " + syr + ".") + "</p>";
     } else {
       const r = (infant ? LEV_RENAL.inf : LEV_RENAL.child)[renal];
       h += "<h3>" + RENAL_NAMES[renal] + "</h3>";
@@ -442,8 +455,10 @@ function lev(p) {
         h += '<p class="note">Δόση φόρτισης ' + fmt(load) + " mg/kg (" + fmt(load * p.w, 0) + " mg) την 1η ημέρα. Μετά από κάθε αιμοκάθαρση " + fmt(sup[0]) + "–" + fmt(sup[1]) + " mg/kg (" + fmt(sup[0] * p.w, 0) + "–" + fmt(sup[1] * p.w, 0) + " mg).</p>";
       }
     }
-    if (p.ageM < 72 || p.w < 25) h += '<p class="note">Κάτω των 6 ετών ή κάτω των 25 kg προτιμάται το πόσιμο διάλυμα.</p>';
-    else h += '<p class="note">Δισκία (250, 500, 1000 mg) μόνο αν η δόση βγαίνει σε πολλαπλάσια των 250 mg· αλλιώς διάλυμα (φιάλες 150 ή 300 ml).</p>';
+    if (tab && (p.ageM < 72 || p.w < 25)) h += '<p class="note"><span class="warn">Το SmPC δεν συνιστά δισκία κάτω των 6 ετών ή κάτω των 25 kg για την έναρξη, ούτε για δόσεις κάτω των 250 mg· εκεί προτιμάται το διάλυμα.</span></p>';
+    else if (tab) h += '<p class="note">Δισκία 250, 500, 1000 mg, ολόκληρα: η χαραγή διευκολύνει την κατάποση, δεν χωρίζει σε ίσες δόσεις (SmPC). Αν η δόση δεν βγαίνει σε πολλαπλάσια των 250 mg, διάλυμα.</p>';
+    else if (p.ageM < 72 || p.w < 25) h += '<p class="note">Κάτω των 6 ετών ή κάτω των 25 kg προτιμάται το πόσιμο διάλυμα (SmPC).</p>';
+    else h += '<p class="note">Από 6 ετών και 25 kg μπορούν να δοθούν και δισκία 250, 500, 1000 mg: αλλάζεις τη «Μορφή» πάνω.</p>';
   }
 
   h += det("Ανεπιθύμητες ενέργειες", [
@@ -1121,7 +1136,7 @@ const PACKS = {
 };
 function packsFor(d) {
   const P = PACKS[d]; if (!P) return null;
-  if (d === "lev") return P.liq;
+  if (d === "lev") return $("levForm").value === "tab" ? P.tab : P.liq;
   if (d === "vpa") return P[$("vpaForm").value];
   if (d === "ltg" || d === "tpm" || d === "clb" || d === "pb") return P.tab;
   return P[$("gForm").value] || null;
@@ -1170,7 +1185,7 @@ const PARENT = {
 let SUP = null;
 function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
 function supplyForm(d) {
-  if (d === "lev") return { liq: true, conc: 100, label: "Keppra πόσιμο διάλυμα 100 mg/ml (φιάλη 150 ή 300 ml)", pack: 300 };
+  if (d === "lev") return $("levForm").value === "tab" ? { units: [250, 500, 1000], mode: "near", label: "Keppra δισκία" } : { liq: true, conc: 100, label: "Keppra πόσιμο διάλυμα 100 mg/ml (φιάλη 150 ή 300 ml)", pack: 300 };
   if (d === "vpa") { const F = VPA_FORMS[$("vpaForm").value]; return F.conc ? { liq: true, conc: F.conc, label: F.name + " (φιάλη 40 ml)", pack: 40 } : { units: F.units, mode: "near", label: F.name }; }
   if (d === "ltg") return { units: Array.from(document.querySelectorAll("#ltgTabs input:checked")).map(x => Number(x.value)), mode: "down", label: "Lamictal δισκία" };
   const F = curForm(d); if (!F || (!F.liq && !F.units)) return null;
@@ -1432,7 +1447,7 @@ function rangeCore(d, p) {
 
 /* ---------- Έλεγχος τρέχουσας δόσης ---------- */
 function liquidConc(d) {
-  if (d === "lev") return 100;
+  if (d === "lev") return $("levForm").value === "tab" ? null : 100;
   if (d === "vpa") return $("vpaForm").value === "sol" ? 200 : null;
   const F = curForm(d); return F && F.liq ? F.conc : null;
 }
@@ -1538,7 +1553,7 @@ segInit("gFreqSeg", "gFreq");
 for (const id of ["packN", "packDays"]) $(id).addEventListener("input", supply);
 $("prBtn").addEventListener("click", () => doPrint());
 $("pdfBtn").addEventListener("click", doPdf);
-for (const id of ["drug", "ay", "am", "w", "renal", "vpaForm", "ltgReg", "tgt", "gReg", "gForm", "gRenal", "curMg", "curMl", "curN"]) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); }
+for (const id of ["drug", "ay", "am", "w", "renal", "levForm", "vpaForm", "ltgReg", "tgt", "gReg", "gForm", "gRenal", "curMg", "curMl", "curN"]) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); }
 $("ltgTabs").addEventListener("change", render);
 render();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
