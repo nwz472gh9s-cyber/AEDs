@@ -316,7 +316,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.4, 19/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.5, 19/12/2026.</p>
 </main>
 
 <script>
@@ -385,7 +385,7 @@ function phase(title, sub, freq, perV, perS, dayV, daySub, cls) {
       dayV += '<div class="ml">' + fmt(d, 2) + " ml</div>" + (extra ? '<div class="s">' + extra + "</div>" : "");
     }
   }
-  if (fn) { const x = " ×" + fn[1]; perV = perV.replace(/^([\d.,]+ mg)/, "$1" + x).replace(/(<div class="ml">[\d.,]+ ml)<\/div>/, "$1" + x + "</div>"); }
+  if (fn) { const x = " ×" + fn[1]; perV = perV.replace(/^((?:Sachets )?[\d.,]+ mg)/, "$1" + x).replace(/(<div class="ml">[\d.,]+ ml)<\/div>/, "$1" + x + "</div>"); }
   return '<div class="ph' + (cls ? " " + cls : "") + '"><div class="phl">' + title + (sub ? " <small>" + sub + "</small>" : "") + "</div>" +
     '<div class="cols"><div><div class="k">' + (fn ? "Κάθε λήψη" : "Ανά λήψη" + (freq ? ", " + freq : "")) + '</div><div class="v">' + perV + "</div>" + (perS ? '<div class="s">' + perS + "</div>" : "") + "</div>" +
     '<div><div class="k">' + (freq === "εφάπαξ" ? "Ποσότητα" : "Σύνολο ημέρας") + '</div><div class="v">' + dayV + "</div>" + (daySub ? '<div class="s">' + daySub + "</div>" : "") + "</div></div></div>";
@@ -430,9 +430,10 @@ function lev(p) {
   /* ποτέ πάνω από το μέγιστο του SmPC ανά λήψη */
   const cap = adult ? 1500 : (infant ? 21 : 30) * p.w;
   const tc = mg => { let c = combo(mg, [250, 500, 1000], "near"); if (c && c.sum > cap + 0.5) c = combo(Math.min(mg, cap), [250, 500, 1000], "down"); return c; };
-  const R = mg => { if (!tab) return mg; const c = tc(mg); return c ? c.sum : mg; };
+  const R = mg => { if (!tab) return mg; const c = tc(mg); return c && Math.abs(c.sum - mg) <= 0.1 * mg ? c.sum : sachetMg(Math.min(mg, cap)); };
+  const PV = mg => (tab && (!tc(mg) || Math.abs(tc(mg).sum - mg) > 0.1 * mg) ? "Sachets " + fmt(R(mg), 0) + " mg" : fmt(R(mg), 0) + " mg");
   const ml = mg => {
-    if (tab) { const c = tc(mg); return c ? c.text + (Math.abs(c.sum - mg) > 0.5 ? " · υπολογ. " + fmt(mg, 0) + " mg" : "") + (Math.abs(c.sum - mg) > 0.1 * mg ? ' · <span class="warn">απέχει πάνω από 10%· σκέψου διάλυμα</span>' : "") : '<span class="warn">δεν βγαίνει με δισκία</span>'; }
+    if (tab) { const c = tc(mg); if (!c || Math.abs(c.sum - mg) > 0.1 * mg) return SACH_S + " · υπολογ. " + fmt(mg, 0) + " mg"; return c ? c.text + (Math.abs(c.sum - mg) > 0.5 ? " · υπολογ. " + fmt(mg, 0) + " mg" : "") + "" : '<span class="warn">δεν βγαίνει με δισκία</span>'; }
     const v = roundTo(mg / 100, step); return fmt(v, 2) + " ml" + (Math.abs(v * 100 - mg) > 0.5 ? " (= " + fmt(v * 100, 0) + " mg)" : ""); };
   const mlr = (a, b) => (Math.abs(a - b) < 1e-9 ? ml(a) : ml(a) + " έως " + ml(b));
   const mgr = (a, b) => (Math.abs(a - b) < 1e-9 ? fmt(a, 0) : fmt(a, 0) + "–" + fmt(b, 0)) + " mg";
@@ -443,7 +444,7 @@ function lev(p) {
       const per = p.tgt / 2;
       let chk = p.tgt < 1000 ? '<span class="warn">Κάτω από τη συνήθη δόση έναρξης (1000 mg/ημέρα)</span>' : p.tgt > 3000 ? '<span class="bad">Πάνω από το μέγιστο του SmPC (3000 mg/ημέρα)</span>' : '<span class="okc">Εντός ορίων SmPC</span>';
       const fast = 1 + 2 * Math.max(0, Math.ceil((per - 500) / 500 - 1e-9)), slow = 1 + 4 * Math.max(0, Math.ceil((per - 500) / 250 - 1e-9));
-      SUP = { mg: R(per), n: 2 }; h += phase("Δόση-στόχος", fmt(p.tgt, 0) + " mg/ημέρα", "×2", fmt(R(per), 0) + " mg", ml(per), fmt(R(per) * 2, 0) + " mg", chk, "tgt");
+      SUP = { mg: R(per), n: 2 }; h += phase("Δόση-στόχος", fmt(p.tgt, 0) + " mg/ημέρα", "×2", PV(per), ml(per), fmt(R(per) * 2, 0) + " mg", chk, "tgt");
       if (per > 500 && p.tgt <= 3000) h += '<p class="dur">Ο στόχος επιτυγχάνεται από την <strong>εβδομάδα ' + fast + "</strong> (βήματα 500 mg ×2 ανά 2 εβδ.) έως την <strong>εβδομάδα " + slow + "</strong> (βήματα 250 mg ×2 ανά 4 εβδ.).</p>";
     }
     if (renal === 0) {
@@ -457,7 +458,7 @@ function lev(p) {
         const last = k === lv.length - 1, wk = 1 + 2 * k;
         const t = last && k > 0 ? "Από την " + wk + "η εβδομάδα" : (last ? "Έναρξη" : "Εβδομάδες " + wk + "–" + (wk + 1));
         const sub = (k === 0 ? "έναρξη" + (gentle ? " (ηπιότερη)" : "") : "") + (last && k > 0 ? (tp ? "στόχος" : "μέγιστο") : "");
-        h += phase(t, sub, "×2", fmt(R(mg), 0) + " mg", ml(mg), fmt(R(mg) * 2, 0) + " mg", "");
+        h += phase(t, sub, "×2", PV(mg), ml(mg), fmt(R(mg) * 2, 0) + " mg", "");
       });
       h += '<p class="dur">Αυξήσεις κάθε 2 εβδομάδες με βήμα 500 mg ×2' + (gentle ? " (μετά την ηπιότερη έναρξη 250 mg ×2)" : "") + ". Το SmPC επιτρέπει βήμα 250 ή 500 mg ×2 ανά 2–4 εβδομάδες, ανάλογα με την ανταπόκριση. Μέγιστο 1500 mg ×2.</p>";
     } else {
@@ -478,7 +479,7 @@ function lev(p) {
       if (p.tgt / fr > hi + 1e-9) chk = '<span class="bad">Πάνω από το μέγιστο του SmPC (' + fmt(hi * fr) + " mg/kg/ημέρα)</span>";
       else if (p.tgt / fr < lo - 1e-9) chk = '<span class="warn">Κάτω από το κατώτερο όριο του SmPC (' + fmt(lo * fr) + " mg/kg/ημέρα)</span>";
       else chk = '<span class="okc">Εντός ορίων SmPC (' + fmt(lo * fr) + "–" + fmt(hi * fr) + " mg/kg/ημέρα)</span>";
-      SUP = { mg: R(perR), n: fr }; h += phase("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", freqTxt(fr), fmt(R(perR), 0) + " mg", ml(perR) + " · " + fmt(R(perR) / p.w) + " mg/kg", fmt(R(perR) * fr, 0) + " mg", chk, "tgt");
+      SUP = { mg: R(perR), n: fr }; h += phase("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", freqTxt(fr), PV(perR), ml(perR) + " · " + fmt(R(perR) / p.w) + " mg/kg", fmt(R(perR) * fr, 0) + " mg", chk, "tgt");
       if (renal === 0 && perKg > s && perKg <= mx + 1e-9) {
         const n = Math.ceil((perKg - s) / s - 1e-9);
         h += '<p class="dur">Με αυξήσεις ' + s + " mg/kg ×2 ανά 2 εβδομάδες, ο στόχος επιτυγχάνεται από την <strong>εβδομάδα " + (1 + 2 * n) + "</strong> (" + (n === 1 ? "1 βήμα" : n + " βήματα") + " μετά την έναρξη).</p>";
@@ -492,7 +493,7 @@ function lev(p) {
       const sub = ["έναρξη", "", "μέγιστο"];
       for (let k = 1; k <= 3; k++) {
         const mgkg = s * k, mg = mgkg * p.w;
-        h += phase(lab[k - 1], (sub[k - 1] ? sub[k - 1] + " · " : "") + fmt(mgkg * 2) + " mg/kg/ημέρα", "×2", fmt(R(mg), 0) + " mg", ml(mg), fmt(R(mg) * 2, 0) + " mg", tab && Math.abs(R(mg) - mg) > 0.5 ? "= " + fmt(R(mg) * 2 / p.w, 1) + " mg/kg/ημέρα" : "");
+        h += phase(lab[k - 1], (sub[k - 1] ? sub[k - 1] + " · " : "") + fmt(mgkg * 2) + " mg/kg/ημέρα", "×2", PV(mg), ml(mg), fmt(R(mg) * 2, 0) + " mg", tab && Math.abs(R(mg) - mg) > 0.5 ? "= " + fmt(R(mg) * 2 / p.w, 1) + " mg/kg/ημέρα" : "");
       }
       h += '<p class="dur">Τιτλοποίηση έως το μέγιστο: <strong>4 εβδομάδες</strong> (αυξήσεις ανά 2 εβδομάδες, μόνο αν χρειάζεται). ' + (tab ? "Δισκία: η δόση στρογγυλεύεται σε ολόκληρα δισκία." : "Διάλυμα 100 mg/ml, " + syr + ".") + "</p>";
     } else {
@@ -647,7 +648,7 @@ function ltgDose(daily, div, strengths, vpaStart) {
   if (vpaStart && daily < 1) return { per: '<span class="err">Να μη χορηγηθεί</span>', perS: "υπολογ. " + fmt(daily, 2) + " mg/ημέρα (&lt; 1 mg)", day: "—", daySub: "", freq: "" };
   if (vpaStart && daily < 2) return { per: "2 mg", perS: (strengths.indexOf(2) < 0 ? '<span class="warn">Χρειάζεται δισκίο 2 mg (δεν κυκλοφορεί στην Ελλάδα)</span>' : "υπολογ. " + fmt(daily, 2) + " mg/ημέρα"), day: "1 mg κατά μέσο όρο", daySub: "", freq: "κάθε 2η ημέρα" };
   const exact = daily / div, c = combo(exact, strengths, "down");
-  if (!c) return { per: '<span class="err">Δεν βγαίνει με ολόκληρα δισκία</span>', perS: "υπολογ. " + fmt(exact, 2) + " mg", day: "—", daySub: "", freq: freqTxt(div) };
+  if (!c || Math.abs(c.sum - exact) > exact * 0.1) { const sm = sachetMg(exact); return { per: "Sachets " + fmt(sm, 1) + " mg", perS: SACH_S + " · υπολογ. " + fmt(exact, 2) + " mg", day: fmt(sm * div, 1) + " mg", daySub: "", freq: freqTxt(div), sum: sm * div }; }
   return { per: fmt(c.sum) + " mg", perS: c.text + " · υπολογ. " + fmt(exact, 1) + " mg", day: fmt(c.sum * div) + " mg", daySub: "", freq: freqTxt(div), sum: c.sum * div };
 }
 
@@ -735,6 +736,9 @@ function ltg(p) {
 
 /* ======================= Κοινά εργαλεία για τα υπόλοιπα φάρμακα ======================= */
 /* F: μορφή. Υγρό: {liq:true, conc, step}. Μονάδες: {units:[...], mode:"near"|"down"}. */
+/* Όταν η δόση δεν βγαίνει με ολόκληρες μονάδες: sachets από θρυμματισμένα δισκία/ανοιγμένα καψάκια (παρασκεύασμα φαρμακείου) */
+function sachetMg(mg) { const st = mg < 10 ? 0.5 : mg < 100 ? 1 : 5; return Math.round(mg / st) * st; }
+const SACH_S = "sachets από θρυμματισμένα δισκία ή καψάκια (φαρμακείο)";
 function doseRow(title, sub, daily, n, F, w, cls, extra) {
   const per = daily / n;
   if (cls === "tgt") SUP = { mg: per, n: n };
@@ -748,7 +752,11 @@ function doseRow(title, sub, daily, n, F, w, cls, extra) {
     dv = fmt(daily, 1) + " mg";
   } else {
     const c = combo(per, F.units, F.mode || "near");
-    if (!c) { pv = '<span class="err">Δεν βγαίνει με ολόκληρες μονάδες</span>'; ps = "υπολογ. " + fmt(per, 1) + " mg"; dv = "—"; }
+    if ((!c || Math.abs(c.sum - per) > per * 0.1) && !F.noSplit && per > 0) {
+      const sm = sachetMg(per); pv = "Sachets " + fmt(sm, 1) + " mg"; ps = SACH_S + " · υπολογ. " + fmt(per, 1) + " mg"; dv = fmt(sm * n, 1) + " mg"; ds = "= " + fmt(sm * n / w, 2) + " mg/kg/ημέρα";
+      if (cls === "tgt") SUP = null;
+    }
+    else if (!c) { pv = '<span class="err">Δεν βγαίνει με ολόκληρες μονάδες</span>'; ps = "υπολογ. " + fmt(per, 1) + " mg"; dv = "—"; }
     else { pv = fmt(c.sum, 1) + " mg"; ps = c.text + " · υπολογ. " + fmt(per, 1) + " mg"; dv = fmt(c.sum * n, 1) + " mg"; ds = "= " + fmt(c.sum * n / w, 2) + " mg/kg/ημέρα"; if (Math.abs(c.sum - per) > per * 0.2) ds += '<br><span class="warn">Απέχει &gt; 20% από τον υπολογισμό</span>'; }
   }
   if (extra) ds = extra + (ds ? "<br>" + ds : "");
@@ -1311,8 +1319,8 @@ function vgbBand(w) { return w < 15 ? [0.5, 1] : w < 30 ? [1, 1.5] : w <= 50 ? [
 /* ---------- Stiripentol (Diacomit, EMA) ---------- */
 GEN.stp = {
   name: "Stiripentol (Diacomit)",
-  forms: { cap: { label: "Καψάκια 250 / 500 mg", units: [250, 500], mode: "near" },
-           sach: { label: "Φακελάκια κόνεως 250 / 500 mg", units: [250, 500], mode: "near" } },
+  forms: { sach: { label: "Φακελάκια κόνεως 250 / 500 mg", units: [250, 500], mode: "near" },
+           cap: { label: "Καψάκια 250 / 500 mg (δεν ανοίγονται)", units: [250, 500], mode: "near", noSplit: true } },
   freqs: [2, 3],
   range(p) { return { unit: "mg/kg", lo: 50, hi: 50, max: null, step: "βλ. σχήμα κατά ηλικία" }; },
   render(p, F, n) {
@@ -1691,7 +1699,7 @@ function phRows() {
   });
 }
 function prDefault(r, all) {
-  if (!/^[\d+]/.test(r.perV) && state.drug !== "res") return false; /* «Δεν βγαίνει…», «Να μη χορηγηθεί» */
+  if (!/^([\d+]|Sachets)/.test(r.perV) && state.drug !== "res") return false; /* «Δεν βγαίνει…», «Να μη χορηγηθεί» */
   if (state.mode === "chk" || state.drug === "res") return r.tgt || state.drug === "res";
   const T = /^(Εβδομάδ|Ημέρ|Έναρξη$|Από την|\d+η ημέρα)/, tg = all.find(x => x.tgt);
   if (tg && tg.dayMg) return r.tgt || (T.test(r.t) && r.dayMg !== null && r.dayMg < tg.dayMg - 0.5);
