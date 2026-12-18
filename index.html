@@ -208,7 +208,8 @@
       <input type="date" id="prStart">
       <label for="prNote">Σημειώσεις για τους γονείς (προαιρετικά)</label>
       <textarea id="prNote" rows="3" placeholder="π.χ. Αν η κρίση κρατήσει πάνω από 5 λεπτά…"></textarea>
-      <button type="button" class="btn" id="prBtn">Εκτύπωση ή PDF</button>
+      <button type="button" class="btn" id="pdfBtn">PDF: αποθήκευση, εκτύπωση ή αποστολή</button>
+      <button type="button" class="btn" id="prBtn" style="background:#fff;color:var(--acc);border:1px solid var(--acc)">Εκτύπωση από τον υπολογιστή</button>
       <p class="note">Το φύλλο έχει κενό για το όνομα, που γράφεται με το χέρι. Τίποτα δεν αποθηκεύεται.</p>
     </details>
   </section>
@@ -247,7 +248,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.3, 18/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.4, 18/12/2026.</p>
 </main>
 
 <script>
@@ -1226,7 +1227,7 @@ function timesTxt(r) {
   if (!n) return r.freq;
   return { 1: "μία φορά την ημέρα", 2: "πρωί και βράδυ", 3: "πρωί, μεσημέρι και βράδυ" }[n[1]] || r.freq;
 }
-function doPrint() {
+function doPrint(noPrint) {
   const rows = phRows(), pick = new Set(Array.from(document.querySelectorAll("#prRows input:checked")).map(x => Number(x.dataset.i)));
   const sv = $("prStart").value, start = sv ? new Date(sv + "T12:00:00") : null, d = state.drug;
   const drugName = $("drug").selectedOptions[0].textContent;
@@ -1271,7 +1272,107 @@ function doPrint() {
   if (d !== "res") h += "<p>Μη σταματάτε ποτέ το φάρμακο απότομα. Αν ξεχάσετε μια δόση, ρωτήστε τον γιατρό σας τι να κάνετε.</p>";
   h += '<p style="margin-top:32px">Γιατρός: ______________________________ &nbsp;&nbsp; Τηλέφωνο: ________________</p>';
   $("sheet").innerHTML = h;
-  window.print();
+  if (noPrint !== true) window.print();
+}
+
+/* ---------- PDF χωρίς βιβλιοθήκη: το φύλλο σχεδιάζεται σε canvas (A4) και μπαίνει ως εικόνα σε PDF ---------- */
+function sheetToPdf() {
+  const W = 1240, H = 1754, M = 100, FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+  const pages = []; let cv, cx, y;
+  function newPage() { cv = document.createElement("canvas"); cv.width = W; cv.height = H; cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, W, H); cx.textBaseline = "alphabetic"; pages.push(cv); y = M; }
+  function runs(node, bold, out) {
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3) out.push({ t: n.textContent, b: bold, s: node.classList && node.classList.contains("s") });
+      else if (n.nodeName === "BR") out.push({ br: true });
+      else runs(n, bold || n.nodeName === "STRONG", out);
+    }
+    return out;
+  }
+  /* γράφει κείμενο με αναδίπλωση σε πλάτος w από τη θέση x· επιστρέφει το ύψος */
+  function flow(rs, x, w, size, draw, y0) {
+    const lh = size * 1.45; let cxp = 0, yy = y0 + size, lines = 1;
+    for (const r of rs) {
+      if (r.br) { cxp = 0; yy += lh; lines++; continue; }
+      const sz = r.s ? size * 0.85 : size;
+      cx.font = (r.b ? "700 " : "400 ") + sz + "px " + FONT;
+      for (const word of r.t.split(/(\s+)/)) {
+        if (!word) continue;
+        const ww = cx.measureText(word).width;
+        if (cxp + ww > w && cxp > 0 && /\S/.test(word)) { cxp = 0; yy += lh; lines++; }
+        if (cxp === 0 && !/\S/.test(word)) continue;
+        if (draw) { cx.fillStyle = r.s ? "#444" : "#000"; cx.fillText(word, x + cxp, yy); }
+        cxp += ww;
+      }
+    }
+    return lines * lh;
+  }
+  function block(el, size, gapAfter, indent, bold) {
+    const rs = runs(el, !!bold, []), w = W - 2 * M - (indent || 0);
+    const hgt = flow(rs, M + (indent || 0), w, size, false, 0);
+    if (y + hgt > H - M) newPage();
+    flow(rs, M + (indent || 0), w, size, true, y);
+    y += hgt + gapAfter;
+  }
+  newPage();
+  for (const el of $("sheet").children) {
+    if (el.nodeName === "H2") block(el, 40, 18, 0, true);
+    else if (el.nodeName === "H3") { y += 10; block(el, 27, 4, 0, true); }
+    else if (el.nodeName === "P") block(el, 25, 16);
+    else if (el.nodeName === "UL") for (const li of el.children) {
+      if (y + 40 > H - M) newPage();
+      cx.font = "400 25px " + FONT; cx.fillStyle = "#000"; cx.fillText("•", M + 6, y + 25);
+      block(li, 25, 6, 34);
+    }
+    else if (el.nodeName === "TABLE") {
+      y += 8;
+      const rows = Array.from(el.querySelectorAll("tr")), cw = [(W - 2 * M) * 0.38, (W - 2 * M) * 0.62], pad = 18;
+      for (const tr of rows) {
+        const cells = Array.from(tr.children), head = cells[0].nodeName === "TH", size = head ? 24 : 26;
+        const hs = cells.map((c, k) => flow(runs(c, head, []), 0, cw[k] - 2 * pad, size, false, 0));
+        const rh = Math.max.apply(null, hs) + 2 * pad;
+        if (y + rh > H - M) newPage();
+        let x = M;
+        cells.forEach((c, k) => {
+          if (head) { cx.fillStyle = "#eef3fb"; cx.fillRect(x, y, cw[k], rh); }
+          cx.strokeStyle = "#888"; cx.lineWidth = 2; cx.strokeRect(x, y, cw[k], rh);
+          flow(runs(c, head, []), x + pad, cw[k] - 2 * pad, size, true, y + pad - 4);
+          x += cw[k];
+        });
+        y += rh;
+      }
+      y += 22;
+    }
+  }
+  /* PDF: μία σελίδα A4 (595×842 pt) ανά canvas, με την εικόνα JPEG */
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const push = b => { if (typeof b === "string") b = enc.encode(b); parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; push(n + " 0 obj\n"); for (const b of body) push(b); push("\nendobj\n"); };
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  const n = pages.length, kids = [];
+  for (let i = 0; i < n; i++) kids.push((3 + i * 3) + " 0 R");
+  obj(1, ["<< /Type /Catalog /Pages 2 0 R >>"]);
+  obj(2, ["<< /Type /Pages /Count " + n + " /Kids [" + kids.join(" ") + "] >>"]);
+  pages.forEach((c, i) => {
+    const b64 = c.toDataURL("image/jpeg", 0.9).split(",")[1], bin = atob(b64), img = new Uint8Array(bin.length);
+    for (let k = 0; k < bin.length; k++) img[k] = bin.charCodeAt(k);
+    const p = 3 + i * 3, cs = "q 595 0 0 842 0 0 cm /Im" + i + " Do Q";
+    obj(p, ["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im" + i + " " + (p + 2) + " 0 R >> >> /Contents " + (p + 1) + " 0 R >>"]);
+    obj(p + 1, ["<< /Length " + cs.length + " >>\nstream\n" + cs + "\nendstream"]);
+    obj(p + 2, ["<< /Type /XObject /Subtype /Image /Width " + W + " /Height " + H + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + img.length + " >>\nstream\n", img, "\nendstream"]);
+  });
+  const total = 3 + n * 3, xref = len;
+  let x = "xref\n0 " + total + "\n0000000000 65535 f \n";
+  for (let i = 1; i < total; i++) x += String(offs[i]).padStart(10, "0") + " 00000 n \n";
+  push(x + "trailer\n<< /Size " + total + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF");
+  return new Blob(parts, { type: "application/pdf" });
+}
+async function doPdf() {
+  doPrint(true);
+  const blob = sheetToPdf(), name = "odigies-" + ddmmyyyy(new Date()).replace(/\//g, "-") + ".pdf";
+  const file = new File([blob], name, { type: "application/pdf" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
 }
 
 /* ---------- Όρια για τα τρία πρώτα φάρμακα (για τον έλεγχο τρέχουσας δόσης) ---------- */
@@ -1393,7 +1494,8 @@ segInit("vpaFreqSeg", "vpaFreq");
 segInit("ltgFreqSeg", "ltgFreq");
 segInit("gFreqSeg", "gFreq");
 for (const id of ["packN", "packDays"]) $(id).addEventListener("input", supply);
-$("prBtn").addEventListener("click", doPrint);
+$("prBtn").addEventListener("click", () => doPrint());
+$("pdfBtn").addEventListener("click", doPdf);
 for (const id of ["drug", "ay", "am", "w", "renal", "vpaForm", "ltgReg", "tgt", "gReg", "gForm", "gRenal", "curMg", "curMl", "curN"]) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); }
 $("ltgTabs").addEventListener("change", render);
 render();
