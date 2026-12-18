@@ -287,7 +287,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.1, 19/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.2, 19/12/2026.</p>
 </main>
 
 <script>
@@ -1530,7 +1530,7 @@ function setupGen(d) {
     $("gRegBox").classList.toggle("hidden", !D.regs);
     const fm = $("gForm"); fm.innerHTML = "";
     for (const k in D.forms) { const o = document.createElement("option"); o.value = k; o.textContent = D.forms[k].label; fm.appendChild(o); }
-    $("gFormBox").classList.toggle("hidden", Object.keys(D.forms).length < 2);
+    $("gFormBox").classList.toggle("hidden", !Object.keys(D.forms).length);
     $("gRenalBox").classList.toggle("hidden", !D.renal);
     if (D.renal) $("gRenalLabel").innerHTML = D.renal;
     $("gRenal").checked = false;
@@ -1566,7 +1566,7 @@ function render() {
   if (chk) { out.innerHTML = checkDose(p); after(); return; }
   if (p.tgt !== null && !(p.tgt > 0 && p.tgt < 5000)) { out.innerHTML = '<p class="err">Η δόση-στόχος πρέπει να είναι θετικός αριθμός.</p>'; return; }
   const D = GEN[state.drug];
-  if (D) out.innerHTML = D.render(p, curForm(state.drug), state.gFreq, $("gRenal").checked);
+  if (D) { const F0 = curForm(state.drug); out.innerHTML = D.render(p, F0, state.gFreq, $("gRenal").checked).replace("</h2>", "</h2>" + (F0 && state.drug !== "res" ? '<p class="note"><strong>' + F0.label + "</strong></p>" : "")); }
   else out.innerHTML = state.drug === "lev" ? lev(p) : state.drug === "vpa" ? vpa(p) : ltg(p);
   after();
 }
