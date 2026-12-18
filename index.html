@@ -53,9 +53,9 @@
   .v .ml { color:var(--acc); }
   #sheet { display:none; }
   @page { size:A4; margin:0; }
-  @media print { body { background:#fff; } main { max-width:none; padding:0; } main > *:not(#sheet) { display:none !important; } #sheet { display:block; font-size:12.5pt; line-height:1.5; color:#000; padding:16mm 16mm; }
-    #sheet table { width:100%; border-collapse:collapse; margin:14px 0 18px; } #sheet td, #sheet th { border:1px solid #888; padding:12px 14px; text-align:left; vertical-align:top; } #sheet th { background:#eef3fb; font-size:11.5pt; }
-    #sheet td strong { font-size:14pt; } #sheet h2 { font-size:18pt; margin:0 0 12px; } #sheet h3 { font-size:13pt; color:#000; margin:18px 0 4px; } #sheet ul { margin:4px 0 0 0; padding-left:20px; } #sheet li { margin-bottom:4px; } #sheet .big { font-size:13.5pt; } #sheet .s { color:#444; font-size:11pt; } }
+  @media print { body { background:#fff; } main { max-width:none; padding:0; } main > *:not(#sheet) { display:none !important; } #sheet { display:block; font-size:11pt; line-height:1.4; color:#000; padding:14mm 16mm; }
+    #sheet table { width:100%; border-collapse:collapse; margin:8px 0 12px; } #sheet td, #sheet th { border:1px solid #999; padding:5px 10px; text-align:left; vertical-align:top; } #sheet th { background:#eef3fb; font-size:10.5pt; }
+    #sheet td strong { font-size:11.5pt; } #sheet h2 { font-size:15pt; margin:0 0 8px; } #sheet h3 { font-size:11.5pt; color:#000; margin:10px 0 2px; } #sheet p { margin:6px 0; } #sheet ul { margin:4px 0 0 0; padding-left:20px; } #sheet li { margin-bottom:2px; } #sheet .big { font-size:11.5pt; } #sheet .s { color:#444; font-size:9.5pt; } }
   .btn { display:block; width:100%; padding:12px; font-size:1rem; border:0; border-radius:8px; background:var(--acc); color:#fff; margin-top:12px; }
   .prl label { display:flex; gap:8px; align-items:flex-start; color:var(--ink); margin:6px 0; } .prl input { width:auto; margin-top:4px; }
   textarea { width:100%; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; }
@@ -277,7 +277,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.7, 19/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 2.8, 19/12/2026.</p>
 </main>
 
 <script>
@@ -1283,19 +1283,19 @@ function doPrint(noPrint) {
   h += '<p>Όνομα παιδιού: ______________________________ &nbsp;&nbsp; Βάρος: ' + esc($("w").value) + " kg &nbsp;&nbsp; Ημερομηνία: " + ddmmyyyy(new Date()) + "</p>";
   if (sel.length) {
     if (R) h += "<p>Δίνω το φάρμακο όταν η κρίση κρατά πάνω από ____ λεπτά.</p>";
-    h += '<table><tr><th style="width:38%">' + (R ? "Φάρμακο" : "Από – έως") + "</th><th>Δόση</th></tr>";
+    h += '<table><tr><th style="width:42%">' + (R ? "Φάρμακο" : "Από – έως") + "</th><th>Δόση</th></tr>";
     sel.forEach((r, k) => {
       const nxt = sel[k + 1], last = k === sel.length - 1;
       let when;
       if (R) when = "<strong>" + esc(r.t) + "</strong>";
       else if (r.off === null) when = "Στη συνέχεια, όταν σας πει ο γιατρός";
-      else if (start) when = (last || !nxt || nxt.off === null) ? "Από " + addDays(start, r.off) + (last && sel.length > 1 ? " και μετά" : "") : addDays(start, r.off) + " – " + addDays(start, nxt.off - 1) + "<br><span class=\"s\">(" + (nxt.off - r.off) + " ημέρες)</span>";
-      else when = (last || !nxt || nxt.off === null) ? (r.off === 0 && sel.length === 1 ? "Από την 1η ημέρα" : "Από την ημέρα " + (r.off + 1) + (last && sel.length > 1 ? " και μετά" : "")) : "Ημέρες " + (r.off + 1) + "–" + nxt.off + "<br><span class=\"s\">(" + (nxt.off - r.off) + " ημέρες)</span>";
+      else if (start) when = (last || !nxt || nxt.off === null) ? "Από " + addDays(start, r.off) + (last && sel.length > 1 ? " και μετά" : "") : addDays(start, r.off) + " – " + addDays(start, nxt.off - 1) + " <span class=\"s\">(" + (nxt.off - r.off) + " ημέρες)</span>";
+      else when = (last || !nxt || nxt.off === null) ? (r.off === 0 && sel.length === 1 ? "Από την 1η ημέρα" : "Από την ημέρα " + (r.off + 1) + (last && sel.length > 1 ? " και μετά" : "")) : "Ημέρες " + (r.off + 1) + "–" + nxt.off + " <span class=\"s\">(" + (nxt.off - r.off) + " ημέρες)</span>";
       const ml = r.pl.find(x => / ml$/.test(x)), eq = /\(= ([\d.,]+ mg)\)/.exec(r.perS || "");
       let what;
       if (ml) what = "<strong>" + esc(ml) + "</strong> (" + esc(eq ? eq[1] : r.pl[0]) + ")";
       else { const tb = (r.perS || "").split(" · ")[0]; what = "<strong>" + esc(r.pl[0] || "") + "</strong>" + (tb && !/^υπολογ/.test(tb) && /×/.test(tb) ? " <span class=\"s\">(" + esc(tb.replace(/(\d+)×/g, "$1 × ")) + ")</span>" : "") + (r.perS && !/×/.test(tb) && d === "res" ? "<br><span class=\"s\">" + esc(r.perS) + "</span>" : ""); }
-      h += "<tr><td>" + when + "</td><td>" + what + "<br>" + esc(timesTxt(r)) + "</td></tr>";
+      h += "<tr><td>" + when + "</td><td>" + what + " · " + esc(timesTxt(r)) + "</td></tr>";
     });
     h += "</table>";
   }
@@ -1355,19 +1355,19 @@ function sheetToPdf() {
   }
   newPage();
   for (const el of $("sheet").children) {
-    if (el.nodeName === "H2") block(el, 40, 18, 0, true);
-    else if (el.nodeName === "H3") { y += 10; block(el, 27, 4, 0, true); }
-    else if (el.nodeName === "P") block(el, 25, 16);
+    if (el.nodeName === "H2") block(el, 32, 10, 0, true);
+    else if (el.nodeName === "H3") { y += 6; block(el, 23, 2, 0, true); }
+    else if (el.nodeName === "P") block(el, 22, 8);
     else if (el.nodeName === "UL") for (const li of el.children) {
       if (y + 40 > H - M) newPage();
-      cx.font = "400 25px " + FONT; cx.fillStyle = "#000"; cx.fillText("•", M + 6, y + 25);
-      block(li, 25, 6, 34);
+      cx.font = "400 22px " + FONT; cx.fillStyle = "#000"; cx.fillText("•", M + 6, y + 22);
+      block(li, 22, 2, 30);
     }
     else if (el.nodeName === "TABLE") {
       y += 8;
-      const rows = Array.from(el.querySelectorAll("tr")), cw = [(W - 2 * M) * 0.38, (W - 2 * M) * 0.62], pad = 18;
+      const rows = Array.from(el.querySelectorAll("tr")), cw = [(W - 2 * M) * 0.42, (W - 2 * M) * 0.58], pad = 10;
       for (const tr of rows) {
-        const cells = Array.from(tr.children), head = cells[0].nodeName === "TH", size = head ? 24 : 26;
+        const cells = Array.from(tr.children), head = cells[0].nodeName === "TH", size = head ? 21 : 22;
         const hs = cells.map((c, k) => flow(runs(c, head, []), 0, cw[k] - 2 * pad, size, false, 0));
         const rh = Math.max.apply(null, hs) + 2 * pad;
         if (y + rh > H - M) newPage();
@@ -1380,7 +1380,7 @@ function sheetToPdf() {
         });
         y += rh;
       }
-      y += 22;
+      y += 14;
     }
   }
   /* PDF: μία σελίδα A4 (595×842 pt) ανά canvas, με την εικόνα JPEG */
