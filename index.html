@@ -133,6 +133,7 @@
     </div>
 
     <div id="optLev">
+      <label class="chk hidden" id="levGentleBox"><input type="checkbox" id="levGentle"> Ηπιότερη έναρξη: 250 mg ×2 για 2 εβδομάδες</label>
       <label for="levForm">Μορφή</label>
       <select id="levForm">
         <option value="sol">Πόσιμο διάλυμα 100 mg/ml</option>
@@ -286,7 +287,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.0, 19/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.1, 19/12/2026.</p>
 </main>
 
 <script>
@@ -389,6 +390,7 @@ function lev(p) {
   const syr = p.ageM < 6 ? "σύριγγα 1 ml" : (p.ageM < 48 ? "σύριγγα 5 ml" : "σύριγγα 10 ml");
   /* ml στρογγυλεμένα στη διαβάθμιση της σύριγγας· αν αλλάζει η δόση, δείχνει και τα mg που αντιστοιχούν */
   const tab = $("levForm").value === "tab";
+  $("levGentleBox").classList.toggle("hidden", !adult);
   /* δισκία: ο πλησιέστερος συνδυασμός ολόκληρων δισκίων 250/500/1000 mg (η χαραγή δεν είναι για ίσες δόσεις, SmPC 3) */
   /* ποτέ πάνω από το μέγιστο του SmPC ανά λήψη */
   const cap = adult ? 1500 : (infant ? 21 : 30) * p.w;
@@ -411,10 +413,18 @@ function lev(p) {
     }
     if (renal === 0) {
       h += "<h3>Σχήμα SmPC</h3>";
-      h += phase("Έναρξη", "από την 1η ημέρα", "×2", "500 mg", ml(500), "1000 mg", "ή ηπιότερα 250 mg ×2 για 2 εβδ.");
-      h += phase("Αυξήσεις", "ανά 2–4 εβδομάδες", "×2", "+250 ή +500 mg", "", "+500 ή +1000 mg", "");
-      h += phase("Μέγιστο", "", "×2", "1500 mg", ml(1500), "3000 mg", "");
-      h += '<p class="dur">Τιτλοποίηση έως το μέγιστο: περίπου 4–8 εβδομάδες με βήματα 500 mg ×2.</p>';
+      /* έναρξη 500 mg ×2 (ή ηπιότερα 250 mg ×2 για 2 εβδ.), αυξήσεις 500 mg ×2 ανά 2 εβδομάδες, έως τον στόχο ή το μέγιστο 1500 mg ×2 */
+      const gentle = $("levGentle").checked;
+      let lv = gentle ? [250, 500, 1000, 1500] : [500, 1000, 1500];
+      const tp = p.tgt && p.tgt <= 3000 ? Math.ceil(p.tgt / 2 / 250 - 1e-9) * 250 : 0;
+      if (tp) { lv = lv.filter(x => x < tp); lv.push(tp); }
+      lv.forEach((mg, k) => {
+        const last = k === lv.length - 1, wk = 1 + 2 * k;
+        const t = last && k > 0 ? "Από την " + wk + "η εβδομάδα" : (last ? "Έναρξη" : "Εβδομάδες " + wk + "–" + (wk + 1));
+        const sub = (k === 0 ? "έναρξη" + (gentle ? " (ηπιότερη)" : "") : "") + (last && k > 0 ? (tp ? "στόχος" : "μέγιστο") : "");
+        h += phase(t, sub, "×2", fmt(R(mg), 0) + " mg", ml(mg), fmt(R(mg) * 2, 0) + " mg", "");
+      });
+      h += '<p class="dur">Αυξήσεις κάθε 2 εβδομάδες με βήμα 500 mg ×2' + (gentle ? " (μετά την ηπιότερη έναρξη 250 mg ×2)" : "") + ". Το SmPC επιτρέπει βήμα 250 ή 500 mg ×2 ανά 2–4 εβδομάδες, ανάλογα με την ανταπόκριση. Μέγιστο 1500 mg ×2.</p>";
     } else {
       const r = LEV_RENAL.adult[renal];
       h += "<h3>" + RENAL_NAMES[renal] + "</h3>";
@@ -1261,6 +1271,7 @@ function phRows() {
   });
 }
 function prDefault(r, all) {
+  if (!/^[\d+]/.test(r.perV) && state.drug !== "res") return false; /* «Δεν βγαίνει…», «Να μη χορηγηθεί» */
   if (state.mode === "chk" || state.drug === "res") return r.tgt || state.drug === "res";
   const T = /^(Εβδομάδ|Ημέρα|Έναρξη$|Από την)/, tg = all.find(x => x.tgt);
   if (tg && tg.dayMg) return r.tgt || (T.test(r.t) && r.dayMg !== null && r.dayMg < tg.dayMg - 0.5);
@@ -1320,7 +1331,7 @@ function doPrint(noPrint) {
       const nxt = sel[k + 1], last = k === sel.length - 1;
       let when;
       if (R) when = "<strong>" + esc(r.t) + "</strong>";
-      else if (r.off === null) when = "Στη συνέχεια, όταν σας πει ο γιατρός";
+      else if (r.off === null) when = "Από ____/____/________";
       else if (start) when = (last || !nxt || nxt.off === null) ? "Από " + addDays(start, r.off) + (last && sel.length > 1 ? " και μετά" : "") : addDays(start, r.off) + " – " + addDays(start, nxt.off - 1) + " <span class=\"s\">(" + (nxt.off - r.off) + " ημέρες)</span>";
       else when = (last || !nxt || nxt.off === null) ? (r.off === 0 && sel.length === 1 ? "Από την 1η ημέρα" : "Από την ημέρα " + (r.off + 1) + (last && sel.length > 1 ? " και μετά" : "")) : "Ημέρες " + (r.off + 1) + "–" + nxt.off + " <span class=\"s\">(" + (nxt.off - r.off) + " ημέρες)</span>";
       const ml = r.pl.find(x => / ml$/.test(x)), eq = /\(= ([\d.,]+ mg)\)/.exec(r.perS || "");
@@ -1570,7 +1581,7 @@ segInit("gFreqSeg", "gFreq");
 for (const id of ["packN", "packDays"]) $(id).addEventListener("input", supply);
 $("prBtn").addEventListener("click", () => doPrint());
 $("pdfBtn").addEventListener("click", doPdf);
-for (const id of ["drug", "ay", "am", "w", "renal", "levForm", "vpaForm", "ltgReg", "tgt", "gReg", "gForm", "gRenal", "curMg", "curMl", "curN"]) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); }
+for (const id of ["drug", "ay", "am", "w", "renal", "levForm", "levGentle", "vpaForm", "ltgReg", "tgt", "gReg", "gForm", "gRenal", "curMg", "curMl", "curN"]) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); }
 $("ltgTabs").addEventListener("change", render);
 render();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
