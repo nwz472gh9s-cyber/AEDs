@@ -309,6 +309,8 @@
       <li>European Medicines Agency. Briviact (brivaracetam): EPAR, Product Information. (πρόσβαση 19/12/2026). <a href="https://www.ema.europa.eu/en/documents/product-information/briviact-epar-product-information_en.pdf" rel="noreferrer">ema.europa.eu</a></li>
       <li>European Medicines Agency. Zonegran (zonisamide): EPAR, Product Information. (πρόσβαση 19/12/2026). <a href="https://www.ema.europa.eu/en/documents/product-information/zonegran-epar-product-information_en.pdf" rel="noreferrer">ema.europa.eu</a></li>
       <li>European Medicines Agency. Ontozry (cenobamate): EPAR, Product Information. (πρόσβαση 19/12/2026). <a href="https://www.ema.europa.eu/en/documents/product-information/ontozry-epar-product-information_en.pdf" rel="noreferrer">ema.europa.eu</a></li>
+      <li>UCB. Briviact (brivaracetam) US Prescribing Information, DailyMed setid 3cf2f439-0e97-443e-8e33-25ecef616f6c (αναθ. 11/2025), Table 1.</li>
+      <li>Thame Laboratories. Clobazam 10 mg/5 ml oral suspension, SmPC, emc 8948 (ενημ. 24/04/2026), 4.2.</li>
       <li>Makridis KL, Bast T, Prager C, et al. Real-world experience treating pediatric epilepsy patients with cenobamate. Front Neurol 2022;13:950171. doi:10.3389/fneur.2022.950171</li>
       <li>Pellock JM, Nordli DR, Sankar R, Wheless JW (επιμ.). Pellock’s Pediatric Epilepsy: Diagnosis and Therapy, 4η έκδ. Demos Medical, 2017. ISBN 9781620700730 (κεφ. 50 clobazam, 52 ethosuximide, 63 sulthiame, 66 valproate, σύνδρομο West σ. 444).</li>
       <li>Lux AL, et al. The United Kingdom Infantile Spasms Study comparing vigabatrin with prednisolone or tetracosactide at 14 days. Lancet 2004;364:1773–8. PMID 15541450</li>
@@ -320,7 +322,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.7, 19/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Δεν καλύπτει νεογνά, off-label σχήματα, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 3.8, 19/12/2026.</p>
 </main>
 
 <script>
@@ -1034,20 +1036,27 @@ GEN.clb = {
   forms: { tab: { label: "Δισκία 10 mg (σπάνε στη μέση: 5 mg)", units: [5, 10], mode: "near" } },
   freqs: [1, 2], defFreq: 1,
   range(p) { if (p.y >= 18) return { unit: "mg", lo: 20, hi: 30, max: 60, step: "το SmPC δεν ορίζει βήμα" };
+    if (p.ageM < 72) return { unit: "mg/kg", lo: 0.3, hi: 1, max: null, maxMg: 60, step: "+" + (p.ageM < 24 ? "≤ 0,1" : "0,1–0,2") + " mg/kg/ημέρα ανά 7 ημέρες (UK SmPC)" };
     return { unit: "mg/kg", lo: 0.3, hi: 1, max: null, maxMg: 60, step: "το SmPC δεν ορίζει βήμα· «σταδιακές αυξήσεις με προσοχή»" }; },
   render(p, F, n) {
     let h = "<h2>Clobazam</h2>";
     if (p.ageM >= 6 && p.ageM < 36) h += '<p class="bad">6 μηνών–3 ετών: αντενδείκνυται, εκτός από εξαιρετικές περιπτώσεις αντιεπιληπτικής θεραπείας με επιτακτική ένδειξη.</p>';
-    if (p.ageM < 72) h += '<p class="bad">Κάτω των 6 ετών το SmPC δεν δίνει δοσολογία (δεν υπάρχει κατάλληλη μορφή).</p>';
     if (p.tgt) h += doseRow("Δόση-στόχος", fmt(p.tgt, 2) + " mg/kg/ημέρα", Math.min(p.tgt * p.w, 60), n, F, p.w, "tgt", chkRange(p.tgt, 0.3, 1, null, "mg/kg/ημέρα"));
-    h += "<h3>Σχήμα SmPC (από 6 ετών, ως συμπληρωματική)</h3>";
-    {
+    if (p.ageM < 72) {
+      const inf = p.ageM < 24;
+      h += '<p class="warn">' + offTag + ": το ελληνικό Frisium δεν δίνει δοσολογία κάτω των 6 ετών. Σχήμα από το βρετανικό SmPC πόσιμου εναιωρήματος clobazam (Clobazam Thame 10 mg/5 ml, emc 8948, 24/04/2026): από 2 ετών έναρξη 0,1 mg/kg/ημέρα, αυξήσεις 0,1–0,2 mg/kg/ημέρα ανά 7 ημέρες, συντήρηση 0,3–1 mg/kg/ημέρα." + (inf ? " Κάτω των 2 ετών μόνο σε εξαιρετικές περιπτώσεις: η χαμηλότερη έναρξη (0,1 mg/kg/ημέρα) και αυξήσεις όχι πάνω από 0,1 mg/kg/ημέρα· «δεν μπορεί να δοθεί ακριβής δοσολογική σύσταση»." : "") + "</p>";
+      h += "<h3>Σχήμα UK SmPC (κάτω των 6 ετών)</h3>";
+      const o = { kg: true, w: p.w, start: 0.1, step: 0.1, every: 7, goal: Math.min(p.tgt || 0.3, 1), cap: 60, n: n, row: (t, s, mg, k) => doseRow(t, s, mg, k, F, p.w),
+        src: "UK SmPC (emc 8948): έναρξη 0,1 mg/kg/ημέρα, +" + (inf ? "≤ 0,1" : "0,1–0,2") + " mg/kg/ημέρα ανά 7 ημέρες, συντήρηση 0,3–1 mg/kg/ημέρα. Χωρίς δόση-στόχο το σχήμα φτάνει στα 0,3 mg/kg/ημέρα." };
+      titrDefaults(o); h += titrRows(o);
+    } else h += "<h3>Σχήμα SmPC (από 6 ετών, ως συμπληρωματική)</h3>";
+    if (p.ageM >= 72) {
       const goal = Math.max(5, Math.min(p.tgt ? Math.round(p.tgt * p.w / 5) * 5 : Math.round(0.5 * p.w / 5) * 5, 60));
       const o = { kg: false, w: p.w, start: 5, step: 5, every: 7, goal: goal, n: n, row: (t, s, mg, k) => doseRow(t, s, mg, k, F, p.w),
         src: "SmPC: έναρξη 5 mg/ημέρα, συντήρηση 0,3–1 mg/kg/ημέρα, χωρίς βήμα. Προεπιλεγμένο βήμα από Pellock 2017, κεφ. 50, σ. 773: +2,5–5 mg/ημέρα ανά 5–7 ημέρες." + (p.tgt ? "" : " Χωρίς δόση-στόχο το σχήμα φτάνει περίπου στα 0,5 mg/kg/ημέρα, στη μέση του εύρους του SmPC.") };
       titrDefaults(o); h += titrRows(o);
     }
-    h += '<p class="note">Το SmPC δεν ορίζει βήμα ή ρυθμό αύξησης: «χαμηλή αρχική δόση και σταδιακές αυξήσεις υπό στενή παρακολούθηση». Επανεκτίμηση το αργότερο σε 4 εβδομάδες και τακτικά μετά.</p>';
+    if (p.ageM >= 72) h += '<p class="note">Το SmPC δεν ορίζει βήμα ή ρυθμό αύξησης: «χαμηλή αρχική δόση και σταδιακές αυξήσεις υπό στενή παρακολούθηση». Επανεκτίμηση το αργότερο σε 4 εβδομάδες και τακτικά μετά.</p>';
     h += '<p class="note">Το δισκίο δίνεται ολόκληρο ή θρυμματισμένο σε πουρέ μήλου.</p>';
     h += det("Ανεπιθύμητες ενέργειες", [
       "Υπνηλία, κόπωση, ζάλη, αταξία, διαταραχές συμπεριφοράς, ευερεθιστότητα.",
@@ -1423,6 +1432,12 @@ function perBand(p) {
 }
 
 /* ---------- Brivaracetam (Briviact, EMA) ---------- */
+/* EMA: από 2 ετών και 10 kg. FDA (DailyMed 3cf2f439, 11/2025): από 1 μηνός, ζώνη < 11 kg 1,5–3 → 1,5–6 mg/kg/ημέρα. */
+function brvFda(p) { return p.ageM < 24 || p.w < 10; }
+function brvBand(p) { // [έναρξη, συνήθης/ανώτερη έναρξη, μέγιστο] mg/kg/ημέρα
+  if (brvFda(p)) return p.w < 11 ? [1.5, 3, 6] : p.w < 20 ? [1, 2.5, 5] : [1, 2, 4];
+  return p.w >= 20 ? [1, 2, 4] : [1, 2.5, 5];
+}
 GEN.brv = {
   name: "Brivaracetam (Briviact)",
   forms: { sol: { label: "Πόσιμο διάλυμα 10 mg/ml (φιάλη 300 ml)", liq: true, conc: 10, step: 0.1 },
@@ -1430,23 +1445,24 @@ GEN.brv = {
   freqs: [2],
   tgtMg(p) { return p.w >= 50; },
   range(p) { if (p.w >= 50) return { unit: "mg", lo: 50, hi: 200, max: 200, step: "—" };
-    const b = p.w >= 20 ? [1, 2, 4] : [1, 2.5, 5]; return { unit: "mg/kg", lo: b[0], hi: b[2], max: b[2], step: "—" }; },
+    const b = brvBand(p); return { unit: "mg/kg", lo: b[0], hi: b[2], max: b[2], step: "—" }; },
   render(p, F) {
     let h = "<h2>Brivaracetam · εστιακές κρίσεις</h2>";
-    if (p.ageM < 24) return h + '<p class="err">Κάτω των 2 ετών το SmPC δεν δίνει δοσολογία.</p>';
-    if (p.w < 10) return h + '<p class="err">Κάτω των 10 kg το SmPC δεν δίνει δοσολογία.</p>';
+    if (p.ageM < 1) return h + '<p class="err">Κάτω του 1 μηνός δεν υπάρχει δοσολογία ούτε στο SmPC ούτε στην ετικέτα FDA.</p>';
+    const fda = brvFda(p);
+    if (fda) h += '<p class="warn">' + offTag + ": στην ΕΕ η ένδειξη είναι από 2 ετών και 10 kg. Δοσολογία από την ετικέτα FDA (από 1 μηνός, ζώνη " + (p.w < 11 ? "&lt; 11 kg" : p.w < 20 ? "11–20 kg" : p.w < 50 ? "20–50 kg" : "≥ 50 kg") + ").</p>";
     let o;
     if (p.w >= 50) {
       if (p.tgt) h += doseRow("Δόση-στόχος", fmt(p.tgt) + " mg/ημέρα", p.tgt, 2, F, p.w, "tgt", chkRange(p.tgt, 50, 200, 200, "mg/ημέρα"));
       o = { kg: false, w: p.w, start: 50, step: 50, every: 7, goal: Math.min(p.tgt || 100, 200), n: 2, row: trow(F, p.w),
         src: "SmPC (≥ 50 kg): έναρξη 50 mg/ημέρα (ή 100), συντήρηση 100 mg/ημέρα, εύρος 50–200. Το SmPC δεν ορίζει βήμα ή διάστημα· εδώ είναι προεπιλογή." };
     } else {
-      const b = p.w >= 20 ? [1, 2, 4] : [1, 2.5, 5];
+      const b = brvBand(p);
       if (p.tgt) h += doseRow("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", p.tgt * p.w, 2, F, p.w, "tgt", chkRange(p.tgt, b[0], b[2], b[2], "mg/kg/ημέρα"));
-      o = { kg: true, w: p.w, start: 1, step: b[1] - 1, every: 7, goal: Math.min(p.tgt || b[1], b[2]), n: 2, row: trow(F, p.w),
-        src: "SmPC (" + (p.w >= 20 ? "20–50" : "10–20") + " kg): έναρξη 1 mg/kg/ημέρα (έως " + fmt(b[1]) + "), συντήρηση " + fmt(b[1]) + " mg/kg/ημέρα, εύρος 1–" + fmt(b[2]) + ". Το SmPC δεν ορίζει διάστημα· η έναρξη μπορεί να γίνει και κατευθείαν στη δόση συντήρησης." };
+      o = { kg: true, w: p.w, start: b[0], step: b[1] - b[0], every: 7, goal: Math.min(p.tgt || b[1], b[2]), n: 2, row: trow(F, p.w),
+        src: (fda ? "FDA (" + (p.w < 11 ? "&lt; 11" : p.w < 20 ? "11–20" : "20–50") + " kg): έναρξη " + fmt(b[0]) + "–" + fmt(b[1]) + " mg/kg/ημέρα, συντήρηση " + fmt(b[0]) + "–" + fmt(b[2]) + " mg/kg/ημέρα. «Δεν απαιτείται σταδιακή κλιμάκωση»· βήμα και διάστημα εδώ είναι προεπιλογή." : "SmPC (" + (p.w >= 20 ? "20–50" : "10–20") + " kg): έναρξη 1 mg/kg/ημέρα (έως " + fmt(b[1]) + "), συντήρηση " + fmt(b[1]) + " mg/kg/ημέρα, εύρος 1–" + fmt(b[2]) + ". Το SmPC δεν ορίζει διάστημα· η έναρξη μπορεί να γίνει και κατευθείαν στη δόση συντήρησης.") };
     }
-    h += "<h3>Σχήμα SmPC</h3>";
+    h += "<h3>" + (fda ? "Σχήμα FDA (εκτός ένδειξης στην ΕΕ)" : "Σχήμα SmPC") + "</h3>";
     titrDefaults(o); h += titrRows(o);
     h += det("Ανεπιθύμητες ενέργειες", ["Πολύ συχνές: ζάλη, υπνηλία.", "Συχνές: κατάθλιψη, άγχος, αϋπνία, ευερεθιστότητα, μειωμένη όρεξη, κόπωση, ναυτία, έμετος.", "Όχι συχνές: αυτοκτονικός ιδεασμός, ψυχωσικά συμπτώματα, επιθετικότητα, ουδετεροπενία."]);
     h += det("Τι παρακολουθώ", ["<strong>Συμπεριφορά, διάθεση</strong> σε κάθε επίσκεψη.", "Δεν απαιτείται εργαστηριακός έλεγχος. Ηπατική ανεπάρκεια: μέγιστο " + (p.w >= 50 ? "150 mg/ημέρα" : p.w >= 20 ? "3 mg/kg/ημέρα" : "4 mg/kg/ημέρα") + " (SmPC)."]);
