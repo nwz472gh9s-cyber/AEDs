@@ -128,6 +128,18 @@
       <option value="brv">Brivaracetam (Briviact)</option>
       <option value="zns">Zonisamide (Zonegran)</option>
       <option value="cnb">Cenobamate (Ontozry)</option>
+      <option value="acz">Acetazolamide (Diamox)</option>
+      <option value="czp">Clonazepam (Rivotril)</option>
+      <option value="clz">Clorazepate (Tranxene)</option>
+      <option value="esl">Eslicarbazepine (Zebinix)</option>
+      <option value="fbm">Felbamate (Taloxa)</option>
+      <option value="gbp">Gabapentin (Neurontin)</option>
+      <option value="msm">Methsuximide (Celontin, Petinutin)</option>
+      <option value="nzp">Nitrazepam (Mogadon)</option>
+      <option value="pgb">Pregabalin (Lyrica)</option>
+      <option value="prm">Primidone (Mysoline)</option>
+      <option value="tgb">Tiagabine (Gabitril)</option>
+      <option value="vit">Βιταμίνες: πυριδοξίνη, PLP, φυλλινικό οξύ</option>
       <option value="hor">Βρεφικοί σπασμοί: πρεδνιζολόνη / ACTH</option>
       <option value="res">Rescue (Buccolam, διαζεπάμη ορθική)</option>
     </select>
@@ -320,6 +332,8 @@
       <li>Thame Laboratories. Clobazam 10 mg/5 ml oral suspension, SmPC, emc 8948 (ενημ. 24/04/2026), 4.2.</li>
       <li>Pellock JM, Nordli DR, Sankar R, Wheless JW, eds. Pellock’s Pediatric Epilepsy: Diagnosis and Therapy. 4th ed. New York: Demos Medical; 2017. ISBN 9781620700730. Κεφάλαια 48–68 (σελίδες σε κάθε σχήμα).</li>
       <li>Wyllie E, Gidal BE, Goodkin HP, Jehi L, Loddenkemper T, eds. Wyllie’s Treatment of Epilepsy: Principles and Practice. 7th ed. Philadelphia: Wolters Kluwer; 2021. Κεφάλαια 48–65.</li>
+      <li>SmPC (emc, medicines.org.uk): Acetazolamide Mercury Pharma 250 mg (2785, 10/2024)· Enodama primidone (14779)· Clonazepam Aristo 0,5 mg (101295, 23/02/2026)· Mogadon (3901, 11/2025)· Eslicarbazepine Aristo (100270, 02/11/2022)· Gabapentin 100 mg (4121)· Alzain pregabalin (1761, 12/12/2025)· Gabitril (5420, 22/02/2023).</li>
+      <li>FDA labels (DailyMed): clorazepate dipotassium (69451c35-dd9a-4690-8d5e-4dcfa8837620)· felbamate suspension (0afffb17-e6ac-4bea-a90e-7ef3c8150290)· Celontin methsuximide (64a6ee88-c6b1-4e13-8208-b6772ef65a74).</li>
       <li>Makridis KL, Bast T, Prager C, et al. Real-world experience treating pediatric epilepsy patients with cenobamate. Front Neurol 2022;13:950171. doi:10.3389/fneur.2022.950171</li>
       <li>Pellock JM, Nordli DR, Sankar R, Wheless JW (επιμ.). Pellock’s Pediatric Epilepsy: Diagnosis and Therapy, 4η έκδ. Demos Medical, 2017. ISBN 9781620700730 (κεφ. 50 clobazam, 52 ethosuximide, 63 sulthiame, 66 valproate, σύνδρομο West σ. 444).</li>
       <li>Lux AL, et al. The United Kingdom Infantile Spasms Study comparing vigabatrin with prednisolone or tetracosactide at 14 days. Lancet 2004;364:1773–8. PMID 15541450</li>
@@ -331,7 +345,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Τα σχήματα εκτός SmPC και από βιβλία σημειώνονται με την πηγή τους· επιβεβαίωσέ τα στο βιβλίο. Δεν καλύπτει νεογνά, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 4.0, 20/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Τα σχήματα εκτός SmPC και από βιβλία σημειώνονται με την πηγή τους· επιβεβαίωσέ τα στο βιβλίο. Δεν καλύπτει νεογνά, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 4.1, 20/12/2026.</p>
 </main>
 
 <script>
@@ -812,7 +826,7 @@ function titrRows(o) {
     h += o.row(t + (k === 0 && o.t1 ? o.t1 : ""), sub, mg, k === 0 && o.n1 ? o.n1 : o.n);
   });
   const nSteps = vals.length - 1;
-  h += '<p class="dur">' + (nSteps > 0 ? "Ο στόχος επιτυγχάνεται σε <strong>" + (nSteps * every) + " ημέρες</strong> (" + nSteps + (nSteps === 1 ? " αύξηση" : " αυξήσεις") + " κατά " + fmt(step, 2) + (o.kg ? " mg/kg/ημέρα" : " mg/ημέρα") + " κάθε " + every + " ημέρες)." : (o.eqNote || "Ο στόχος είναι ίσος με τη δόση έναρξης.")) + " Βήμα και διάστημα αλλάζουν στη φόρμα.</p>";
+  h += '<p class="dur">' + (nSteps > 0 ? "Ο στόχος επιτυγχάνεται σε <strong>" + (nSteps * every) + " ημέρες</strong> (" + nSteps + (nSteps === 1 ? " αύξηση" : " αυξήσεις") + " κατά " + fmt(step, 2) + (o.kg ? " mg/kg/ημέρα" : " mg/ημέρα") + " κάθε " + (every === 1 ? "ημέρα" : every + " ημέρες") + ")." : (o.eqNote || "Ο στόχος είναι ίσος με τη δόση έναρξης.")) + " Βήμα και διάστημα αλλάζουν στη φόρμα.</p>";
   return h;
 }
 let TITR = null;
@@ -2061,9 +2075,9 @@ function bookSpec(d, p) {
   return f ? f(p, $("gReg").value) : null;
 }
 function bookRange(b) {
-  if (!b || b.same || b.html) return null;
+  if (!b || b.same || b.html || b.err) return null;
   return { unit: b.kg ? "mg/kg" : "mg", lo: b.lo, hi: b.hi, max: b.max, maxMg: b.maxMg, maxNote: b.maxNote,
-    noTitr: b.noTitr, step: b.stepTxt || (b.noTitr ? "η πηγή δεν δίνει σχήμα τιτλοποίησης· δες SmPC ή την άλλη πηγή" : "+" + fmt(b.step, 2) + (b.kg ? " mg/kg/ημέρα" : " mg/ημέρα") + " ανά " + b.every + " ημέρες") };
+    noTitr: b.noTitr, step: b.stepTxt || (b.noTitr ? (b.noTitrTxt || "η πηγή δεν δίνει σχήμα τιτλοποίησης· δες SmPC ή την άλλη πηγή") : "+" + fmt(b.step, 2) + (b.kg ? " mg/kg/ημέρα" : " mg/ημέρα") + " ανά " + (b.every === 1 ? "ημέρα" : b.every + " ημέρες")) };
 }
 function bookRowFn(d, p) {
   if (GEN[d]) return trow(curForm(d), p.w);
@@ -2076,7 +2090,7 @@ const BOOKTAG = '<span class="warn">Δοσολογία βιβλίου, όχι Sm
 function bookRender(d, p, smpc, b) {
   const src = SRC_NAME[state.src], name = esc($("drug").selectedOptions[0].textContent);
   const dets = (smpc.match(/<details[\s\S]*?<\/details>/g) || []).join("");
-  if (b === null) return { html: smpc, lab: '<p class="err">Το ' + src + " δεν δίνει παιδιατρική δοσολογία για αυτό το φάρμακο" + (d === "vgb" || d === "pb" ? " (σε αυτή την ένδειξη ή ηλικία)" : "") + ". Παρακάτω το SmPC.</p>" };
+  if (b === null) return { html: smpc, lab: '<p class="err">Το ' + src + " δεν δίνει παιδιατρική δοσολογία για αυτό το φάρμακο" + (d === "vgb" || d === "pb" ? " (σε αυτή την ένδειξη ή ηλικία)" : "") + ". Παρακάτω η βασική δοσολογία της σελίδας, με την πηγή της.</p>" };
   if (b.same) return { html: smpc, lab: '<p class="note"><strong>' + src + ":</strong> " + b.same + "</p>" };
   TITR = null; SUP = null; BOOKR = bookRange(b);
   let h = "<h2>" + name + " · " + src + "</h2>";
@@ -2098,6 +2112,228 @@ function bookRender(d, p, smpc, b) {
   return { html: h, lab: tag };
 }
 let BOOKR = null;
+/* ---------- Πρόσθετα αντιεπιληπτικά από τα βιβλία (v4.1). Γενικός κατασκευαστής: το σχήμα του SmPC (ή, όπου δεν υπάρχει παιδιατρικό SmPC, του βιβλίου) δίνεται ως spec, όπως στο BOOK. ---------- */
+function specRender(p, F, n, s, title) {
+  let h = "<h2>" + title + "</h2>";
+  if (!s) return h + '<p class="err">Η πηγή δεν δίνει δόση για αυτή την ηλικία ή ένδειξη.</p>';
+  if (s.err) return h + '<p class="err">' + s.err + "</p>";
+  if (s.off) h += '<p class="note">' + offTag + " " + s.off + "</p>";
+  if (s.cite) h += '<p class="note">' + s.cite + "</p>";
+  if (s.notes) h += s.notes.filter(Boolean).map(x => '<p class="note">' + x + "</p>").join("");
+  if (s.html) return h + s.html;
+  const row = trow(F, p.w), cap = s.cap || s.maxMg || Infinity;
+  const goal = p.tgt && !s.tgtDone ? p.tgt : s.goal;
+  if (s.noTitr) h += "<h3>Δόση</h3>" + row("Δόση συντήρησης", fmt(goal, 2) + (s.kg ? " mg/kg/ημέρα" : " mg/ημέρα"), Math.min(s.kg ? goal * p.w : goal, cap), n) + '<p class="dur">' + s.tsrc + "</p>";
+  else { const o = { kg: s.kg, w: p.w, start: s.start, step: s.step, every: s.every, goal: Math.max(goal, s.start), cap: cap, n: n, row: row, src: s.tsrc, t1: s.t1, n1: s.n1 };
+    titrDefaults(o); h += "<h3>Σχήμα</h3>" + titrRows(o); }
+  return h;
+}
+function mkGen(d) {
+  return Object.assign({
+    range(p) { return bookRange(this.spec(p, $("gReg").value)); },
+    tgtMg(p) { const s = this.spec(p, $("gReg").value); return !!(s && s.kg === false); },
+    render(p, F, n) {
+      const reg = $("gReg").value, s = this.spec(p, reg);
+      let h = specRender(p, F, n, s, this.title + (this.regs ? " · " + this.regs[reg].toLowerCase() : ""));
+      if (this.extra) h += this.extra(p);
+      h += det("Ανεπιθύμητες ενέργειες", this.ae);
+      h += det("Τι παρακολουθώ", this.mon);
+      if (this.care) h += det("Προσοχή", this.care);
+      if (this.adult) h += detP("Ενήλικες", this.adult);
+      return h;
+    }
+  }, d);
+}
+const SMPC = (n, id, d) => "Πηγή: SmPC " + n + " (emc " + id + (d ? ", αναθεώρηση " + d : "") + "), ενότητα 4.2.";
+const FDA = (n, id) => "Πηγή: εγκεκριμένο φύλλο οδηγιών FDA, " + n + " (DailyMed " + id + ").";
+
+/* Acetazolamide: UK SmPC (Acetazolamide Mercury Pharma 250 mg, emc 2785, 10/2024) 4.2: παιδιά 8–30 mg/kg/ημέρα σε διαιρεμένες δόσεις, έως 750 mg/ημέρα. */
+GEN.acz = mkGen({ name: "Acetazolamide (Diamox)", title: "Acetazolamide",
+  forms: { tab: { label: "Δισκία 250 mg", units: [250], mode: "near" } }, freqs: [1, 2, 3], defFreq: 2,
+  spec: p => ({ kg: true, start: 8, step: 4, every: 7, goal: 8, lo: 8, hi: 30, max: 30, maxMg: 750, cap: 750, cite: SMPC("Acetazolamide Mercury Pharma 250 mg", 2785, "10/2024"),
+    tsrc: "SmPC: παιδιά 8–30 mg/kg/ημέρα σε διαιρεμένες δόσεις, έως 750 mg/ημέρα· η αλλαγή από άλλο φάρμακο γίνεται σταδιακά. Το SmPC δεν δίνει σχήμα τιτλοποίησης: έναρξη στο κατώτερο όριο και αύξηση +4 mg/kg/ημέρα ανά εβδομάδα είναι προεπιλογή της σελίδας.",
+    notes: ["Τα βιβλία (Pellock, Wyllie, Swaiman, Fenichel) την αναφέρουν ως επιλογή (π.χ. ESES/CSWS, καταμήνια επιληψία, GLUT1, παροξυσμικές δυσκινησίες), χωρίς παιδιατρική δόση. Wyllie: καταμήνια επιληψία στους ενήλικες 250–500 mg/ημέρα για 3–7 ημέρες του κύκλου."] }),
+  ae: ["Παραισθησίες (μυρμηγκιάσματα στα άκρα), ζάλη, υπνηλία, πονοκέφαλος, ευερεθιστότητα, κατάθλιψη.", "Μεταβολική οξέωση, διαταραχές ηλεκτρολυτών (υποκαλιαιμία), δίψα, πολυουρία.", "Ναυτία, έμετος, διάρροια, διαταραχή γεύσης.", "Σοβαρές (σουλφοναμίδη): SJS/TEN, απλαστική αναιμία, ακοκκιοκυτταραιμία, θρομβοπενία, κεραυνοβόλος ηπατική νέκρωση. Νεφρολιθίαση. Παροδική μυωπία."],
+  mon: ["<strong>Γενική αίματος και ηλεκτρολύτες</strong> περιοδικά σε μακροχρόνια θεραπεία (SmPC 4.4).", "<strong>Διττανθρακικά, κάλιο.</strong>", "<strong>Δέρμα:</strong> οποιοδήποτε εξάνθημα αναφέρεται άμεσα.", "Ιστορικό λίθων: στάθμιση οφέλους και κινδύνου."],
+  care: ["Ανοχή στο αντιεπιληπτικό αποτέλεσμα αναπτύσσεται συχνά (Wyllie).", "Σχετική αντένδειξη με κετογονική δίαιτα (Wyllie κεφ. 68: οξέωση, λίθοι). Προσοχή με topiramate/zonisamide (λίθοι, οξέωση)."],
+  adult: "Επιληψία: 250–1000 mg/ημέρα σε διαιρεμένες δόσεις (SmPC)." });
+
+/* Primidone: UK SmPC Enodama 250 mg (emc 14779) 4.2 */
+function prmMaint(p) { return p.ageM < 24 ? [250, 500] : p.y < 6 ? [500, 750] : p.y < 9 ? [750, 1000] : [750, 1500]; }
+GEN.prm = mkGen({ name: "Primidone (Mysoline)", title: "Primidone",
+  forms: { tab: { label: "Δισκία 50 / 250 mg", units: [50, 250], mode: "near" } }, freqs: [1, 2, 3], defFreq: 2,
+  spec: p => { const m = prmMaint(p); return { kg: false, start: 125, step: 125, every: 3, goal: m[0], lo: m[0], hi: m[1], max: m[1], cite: SMPC("Enodama 250 mg (primidone)", 14779), t1: ", το βράδυ", n1: 1,
+    tsrc: "SmPC: έναρξη 125 mg το βράδυ, αύξηση 125 mg ανά 3 ημέρες έως 500 mg/ημέρα, μετά ανά 3 ημέρες +250 mg (άνω των 9 ετών) ή +125 mg (κάτω των 9 ετών), σε 2 λήψεις. Συντήρηση: έως 2 ετών 250–500, 2–5 ετών 500–750, 6–9 ετών 750–1000, άνω των 9 ετών 750–1500 mg/ημέρα. Η σελίδα κρατά βήμα 125 mg." }; },
+  ae: ["Στην αρχή: υπνηλία, ζάλη, αταξία (συχνά υποχωρούν). Ιδιοσυγκρασιακή αντίδραση με διαταραχές όρασης, ναυτία, έμετο, νυσταγμό.", "Απάθεια, νυσταγμός, διαταραχές όρασης, ναυτία.", "Σπάνια: μεγαλοβλαστική αναιμία (φυλλικό), λευκοπενία, θρομβοπενία, ψυχωσικές αντιδράσεις, αποφολιδωτική δερματίτιδα, οστεομαλακία.", "Μεταβολίζεται σε φαινοβαρβιτάλη: ίδιο προφίλ με εκείνη."],
+  mon: ["<strong>Γενική αίματος, φυλλικό</strong> (μεγαλοβλαστική αναιμία).", "<strong>Ηπατικά</strong> σε κλινική ένδειξη.", "<strong>Επίπεδα</strong> primidone και φαινοβαρβιτάλης μόνο σε ειδικές περιπτώσεις (Pellock: μικρό όφελος)."],
+  care: ["Δεν είναι αποτελεσματική σε αφαιρέσεις και μυοκλονίες και μπορεί να τις επιδεινώσει (SmPC 4.4).", "Ισχυρός επαγωγέας ενζύμων. Διακοπή πάντα σταδιακά."],
+  adult: "Έναρξη 125 mg το βράδυ, +125 mg ανά 3 ημέρες έως 500 mg, μετά +250 mg ανά 3 ημέρες. Συντήρηση 750–1500 mg/ημέρα." });
+
+/* Clonazepam: UK SmPC Clonazepam Aristo 0.5 mg (emc 101295, 23/02/2026) */
+function czpMaint(p) { return p.ageM < 12 ? [0.5, 1] : p.y < 5 ? [1, 3] : p.y < 12 ? [3, 6] : [4, 8]; }
+GEN.czp = mkGen({ name: "Clonazepam (Rivotril)", title: "Clonazepam",
+  forms: { tab: { label: "Δισκία 0,5 / 2 mg", units: [0.5, 2], mode: "near" }, drp: { label: "Πόσιμες σταγόνες 2,5 mg/ml (1 σταγόνα = 0,1 mg)", liq: true, conc: 2.5, step: 0.04 } }, freqs: [2, 3, 4], defFreq: 3,
+  spec: p => { const m = czpMaint(p), s = p.y < 5 ? 0.25 : 0.5;
+    return { kg: false, start: s, step: p.y < 5 ? 0.25 : 0.5, every: 7, goal: m[0], lo: m[0], hi: m[1], max: 20, cite: SMPC("Clonazepam Aristo 0,5 mg", 101295, "23/02/2026"),
+      tsrc: "SmPC: έναρξη έως 0,25 mg/ημέρα σε βρέφη και μικρά παιδιά (1–5 ετών), έως 0,5 mg/ημέρα σε μεγαλύτερα· συντήρηση σε 2–4 εβδομάδες: 0–1 έτους 0,5–1, 1–5 ετών 1–3, 5–12 ετών 3–6 mg/ημέρα, σε 3–4 λήψεις. Το βήμα (0,25–0,5 mg ανά εβδομάδα) είναι από το Pellock (Πίνακας 50.2), γιατί το SmPC δεν το δίνει.",
+      notes: ['<span class="warn">Επιβεβαίωσε τις μορφές που κυκλοφορούν στην Ελλάδα.</span> Οι σταγόνες: ml × 25 = αριθμός σταγόνων.'] }; },
+  ae: ["Υπνηλία, κόπωση, μυϊκή υποτονία, αταξία, διαταραχές συντονισμού, ζάλη (συχνά παροδικά, στην αρχή).", "Παράδοξες αντιδράσεις: διέγερση, ευερεθιστότητα, επιθετικότητα, διαταραχές ύπνου, εφιάλτες· ενεργοποίηση νέων τύπων κρίσεων.", "Βρέφη και μικρά παιδιά: αυξημένη σιελόρροια και βρογχικές εκκρίσεις (SmPC 4.8).", "Ανοχή, εξάρτηση, στερητικά συμπτώματα. Σπάνια: πρώιμη ήβη."],
+  mon: ["<strong>Αναπνοή και εκκρίσεις</strong> στα βρέφη (σιελόρροια, βρογχικές εκκρίσεις).", "<strong>Συμπεριφορά</strong> και διάθεση.", "Επίπεδα δεν χρειάζονται (Wyllie: κακή συσχέτιση λόγω ανοχής)."],
+  care: ["Μη διακοπή απότομα: κίνδυνος status epilepticus. Wyllie: μείωση κατά 0,04 mg/kg ανά εβδομάδα.", "Με valproate, σπάνια status αφαιρέσεων (SmPC 4.5).", "Αν χαθεί ο έλεγχος (ανοχή), αύξηση δόσης ή διακοπή για 2–3 εβδομάδες (SmPC 4.2)."],
+  adult: "Έναρξη έως 1 mg/ημέρα· συντήρηση 4–8 mg/ημέρα σε 3–4 λήψεις, μέγιστο 20 mg/ημέρα (SmPC)." });
+
+/* Nitrazepam: το UK SmPC (Mogadon, emc 3901) το αντενδείκνυει στα παιδιά (υπνωτικό). Σχήμα από Pellock (εκτός ένδειξης). */
+GEN.nzp = mkGen({ name: "Nitrazepam (Mogadon)", title: "Nitrazepam",
+  forms: { tab: { label: "Δισκία 5 mg", units: [5], mode: "near" }, sol: { label: "Πόσιμο διάλυμα 2,5 mg/5 ml", liq: true, conc: 0.5, step: 0.1 } }, freqs: [2, 3], defFreq: 2,
+  spec: p => Object.assign(BOOK.pel.nzp(p), { off: "Το SmPC (Mogadon, emc 3901, 11/2025) δεν έχει ένδειξη επιληψίας και αντενδείκνυται στα παιδιά. Το σχήμα είναι από το Pellock." }),
+  ae: ["Υπνηλία, υποτονία, αταξία.", "Στα παιδιά: σιελόρροια και βρογχικές εκκρίσεις, καθυστέρηση χάλασης του κρικοφαρυγγικού, δυσκολία στη σίτιση, εισρόφηση (Pellock).", "Ανοχή, εξάρτηση, στερητικές κρίσεις."],
+  mon: ["<strong>Σίτιση, κατάποση, αναπνευστικές λοιμώξεις.</strong>", "Pellock: δόσεις &gt; 0,8 mg/kg/ημέρα συνδέθηκαν με αυξημένη θνησιμότητα σε παιδιά με ανθεκτική επιληψία, ιδίως κάτω των 3,4 ετών."],
+  care: ["Προσοχή κάτω των 4 ετών (Pellock· Wyllie: «με εξαιρετική προσοχή, αν καθόλου»).", "Διακοπή σταδιακά."] });
+
+/* Clorazepate: χωρίς SmPC στο ΗΒ· FDA (DailyMed 69451c35): 9–12 ετών 7,5 mg ×2, +≤7,5 mg/εβδομάδα, έως 60 mg/ημέρα· άνω των 12: 7,5 mg ×3, έως 90 mg/ημέρα. */
+GEN.clz = mkGen({ name: "Clorazepate (Tranxene)", title: "Clorazepate",
+  forms: { cap: { label: "Καψάκια 5 / 10 mg", units: [5, 10], mode: "near" } }, freqs: [2, 3], defFreq: 2,
+  spec: p => p.y >= 9 ? { kg: false, start: p.y >= 12 ? 22.5 : 15, step: 7.5, every: 7, goal: p.y >= 12 ? 22.5 : 15, lo: null, hi: null, max: p.y >= 12 ? 90 : 60, cite: FDA("clorazepate dipotassium", "69451c35"),
+      tsrc: "FDA, συμπληρωματική θεραπεία: " + (p.y >= 12 ? "άνω των 12 ετών μέγιστη αρχική δόση 7,5 mg ×3, αύξηση έως 7,5 mg ανά εβδομάδα, έως 90 mg/ημέρα." : "9–12 ετών μέγιστη αρχική δόση 7,5 mg ×2, αύξηση έως 7,5 mg ανά εβδομάδα, έως 60 mg/ημέρα.") + " Βάλε δόση-στόχο σε mg/ημέρα για σχήμα αυξήσεων.",
+      notes: ['<span class="warn">Επιβεβαίωσε τις μορφές που κυκλοφορούν στην Ελλάδα.</span>'] }
+    : Object.assign(BOOK.pel.clz(p), { off: "Κάτω των 9 ετών δεν υπάρχει εγκεκριμένη δόση (FDA). Σχήμα από το Pellock." }),
+  ae: ["Υπνηλία, ζάλη, αταξία, ευερεθιστότητα.", "Αλλαγές συμπεριφοράς στα παιδιά (Pellock).", "Ανοχή, εξάρτηση, στερητικές κρίσεις."],
+  mon: ["<strong>Συμπεριφορά</strong> και εγρήγορση.", "Επίπεδα δεν χρειάζονται."],
+  care: ["Διακοπή αργά (στερητικές κρίσεις και διαταραχές συμπεριφοράς)."] });
+
+/* Eslicarbazepine: Eslicarbazepine Aristo 200 mg (emc 100270, 02/11/2022, ίδιο με Zebinix EMA) */
+GEN.esl = mkGen({ name: "Eslicarbazepine (Zebinix)", title: "Eslicarbazepine",
+  forms: { tab: { label: "Δισκία 200 / 800 mg", units: [200, 800], mode: "near" }, sus: { label: "Πόσιμο εναιώρημα 50 mg/ml", liq: true, conc: 50, step: 0.5 } }, freqs: [1], defFreq: 1,
+  renal: "Νεφρική ανεπάρκεια (CLcr 30–60 ml/min)",
+  spec: p => {
+    if (p.w >= 60) return { kg: false, start: 400, step: 400, every: 14, goal: 800, lo: 800, hi: 1200, max: 1200, cite: SMPC("Eslicarbazepine Aristo 200 mg", 100270, "02/11/2022"), tsrc: "SmPC: παιδιά ≥ 60 kg όπως οι ενήλικες· 400 mg ×1, αύξηση σε 800 mg ×1 μετά από 1–2 εβδομάδες, έως 1200 mg ×1 (1600 mg μόνο σε μονοθεραπεία ενηλίκων)." };
+    return { kg: true, start: 10, step: 10, every: 7, goal: 20, lo: 10, hi: 30, max: 30, maxMg: 1200, cap: 1200, cite: SMPC("Eslicarbazepine Aristo 200 mg", 100270, "02/11/2022"),
+      off: p.y <= 6 ? "Από 6 ετών και κάτω δεν έχει τεκμηριωθεί δόση (SmPC)." : null,
+      tsrc: "SmPC (άνω των 6 ετών): έναρξη 10 mg/kg/ημέρα ×1, αυξήσεις 10 mg/kg/ημέρα ανά 1 ή 2 εβδομάδες έως 30 mg/kg/ημέρα, μέγιστο 1200 mg. Στόχος 20 = προεπιλογή της σελίδας. CLcr 30–60: έναρξη 5 mg/kg ×1 ή 10 mg/kg μέρα παρά μέρα για 2 εβδομάδες, μετά 10 mg/kg ×1." }; },
+  ae: ["Ζάλη, υπνηλία, πονοκέφαλος, ναυτία (συνήθως τις πρώτες εβδομάδες).", "Υπονατριαιμία (περίπου 1%), εξάνθημα (1,2%)· σοβαρές δερματικές αντιδράσεις (SJS/TEN, DRESS).", "Παράταση PR."],
+  mon: ["<strong>Νάτριο</strong> πριν και κατά τη θεραπεία σε νεφρική νόσο ή με φάρμακα που το μειώνουν (SmPC 4.4).", "<strong>ΗΚΓ</strong> σε διαταραχές αγωγιμότητας (PR).", "<strong>HLA-B*1502</strong> σε ασιατική καταγωγή.", "Δέρμα τις πρώτες εβδομάδες."],
+  care: ["Συγγενής της oxcarbazepine: όχι μαζί της.", "Μειώνει την αποτελεσματικότητα ορμονικών αντισυλληπτικών.", "Διακοπή σταδιακά."],
+  adult: "400 mg ×1, μετά από 1–2 εβδομάδες 800 mg ×1, έως 1200 mg ×1 (SmPC). Pellock: ίδιο σχήμα." });
+
+/* Methsuximide: χωρίς SmPC στην ΕΕ· FDA Celontin (DailyMed 64a6ee88). */
+GEN.msm = mkGen({ name: "Methsuximide (Celontin, Petinutin)", title: "Methsuximide",
+  forms: { cap: { label: "Καψάκια 150 / 300 mg", units: [150, 300], mode: "near", noSplit: true } }, freqs: [1, 2], defFreq: 2,
+  spec: p => Object.assign(BOOK.pel.msm(p), { off: "Δεν υπάρχει SmPC στην ΕΕ· το φύλλο FDA (Celontin) δίνει μόνο δόσεις ενηλίκων (300 mg/ημέρα, +300 mg ανά εβδομάδα έως 1,2 g). Σχήμα από το Pellock." }),
+  ae: ["Ναυτία, έμετος, ανορεξία, υπνηλία, ζάλη, αταξία, πονοκέφαλος.", "Σπάνια: δυσκρασίες αίματος, σύνδρομο λύκου, εξάνθημα."],
+  mon: ["<strong>Επίπεδα N-desmethylmethsuximide</strong> 10–40 mg/L (Pellock).", "<strong>Γενική αίματος</strong> περιοδικά, όπως για την αιθοσουξιμίδη."],
+  care: ["Αλληλεπιδράσεις με άλλα αντιεπιληπτικά: έλεγχος επιπέδων τους (Pellock).", "Μπορεί να μη κυκλοφορεί στην Ελλάδα· έλεγξε διαθεσιμότητα (έκτακτη εισαγωγή)."],
+  adult: "300 mg/ημέρα την 1η εβδομάδα, αυξήσεις 300 mg ανά εβδομάδα για 3 εβδομάδες έως 1,2 g/ημέρα (FDA)." });
+
+/* Felbamate: FDA (DailyMed 0afffb17): LGS 2–14 ετών 15 mg/kg/ημέρα σε 3–4 λήψεις, +15 mg/kg/ημέρα ανά εβδομάδα έως 45. */
+GEN.fbm = mkGen({ name: "Felbamate (Taloxa)", title: "Felbamate",
+  forms: { tab: { label: "Δισκία 400 / 600 mg", units: [400, 600], mode: "near" }, sus: { label: "Πόσιμο εναιώρημα 600 mg/5 ml", liq: true, conc: 120, step: 0.5 } }, freqs: [3, 4], defFreq: 3,
+  spec: p => ({ kg: true, start: 15, step: 15, every: 7, goal: 45, lo: 45, hi: 45, max: null, maxMg: 3600, cap: 3600, cite: FDA("felbamate (εναιώρημα)", "0afffb17"),
+    off: p.y < 2 ? "Το φύλλο FDA καλύπτει το Lennox-Gastaut από 2 ετών." : null,
+    tsrc: "FDA, Lennox-Gastaut 2–14 ετών: έναρξη 15 mg/kg/ημέρα σε 3–4 λήψεις, με μείωση των άλλων αντιεπιληπτικών κατά 20%· αύξηση 15 mg/kg/ημέρα ανά εβδομάδα έως 45 mg/kg/ημέρα (στη μελέτη έως 3600 mg/ημέρα).",
+    notes: ['<span class="bad">Κίνδυνος απλαστικής αναιμίας και ηπατικής ανεπάρκειας: μόνο σε ανθεκτική επιληψία, με γραπτή ενημέρωση (FDA, πλαισιωμένη προειδοποίηση).</span>'] }),
+  ae: ["Ανορεξία, απώλεια βάρους, έμετος, αϋπνία, υπνηλία, πυρετός (παιδιά).", "Σοβαρές: απλαστική αναιμία, ηπατική ανεπάρκεια."],
+  mon: ["<strong>Γενική αίματος και τρανσαμινάσες</strong> πριν από την έναρξη, μετά από 1 μήνα και κάθε 2–3 μήνες, πιο αραιά μετά τον 1ο χρόνο (Pellock).", "Αν δεν υπάρξει σαφές όφελος σε 2–3 μήνες, διακοπή (Pellock)."],
+  care: ["Αυξάνει τα επίπεδα φαινυτοΐνης και valproate: μείωσή τους κατά 20% στην έναρξη.", "Χωρίς επαγωγείς ενζύμων: πιο αργή τιτλοποίηση (Pellock)."],
+  adult: "1200 mg/ημέρα σε 3–4 λήψεις, +1200 mg/ημέρα ανά εβδομάδα έως 3600 mg/ημέρα (Pellock)." });
+
+/* Gabapentin: UK SmPC (emc 4121) 4.2 */
+GEN.gbp = mkGen({ name: "Gabapentin (Neurontin)", title: "Gabapentin",
+  forms: { cap: { label: "Καψάκια 100 / 300 / 400 mg", units: [100, 300, 400], mode: "near" }, tab: { label: "Δισκία 600 / 800 mg", units: [600, 800], mode: "near" }, sol: { label: "Πόσιμο διάλυμα 50 mg/ml", liq: true, conc: 50, step: 0.5 } }, freqs: [3], defFreq: 3,
+  renal: "Νεφρική ανεπάρκεια",
+  spec: p => p.y >= 12 ? { kg: false, start: 300, step: 300, every: 1, goal: 900, lo: 900, hi: 3600, max: 3600, n1: 1, cite: SMPC("Gabapentin 100 mg", 4121), tsrc: "SmPC (από 12 ετών): 1η ημέρα 300 mg ×1, 2η ημέρα 300 mg ×2, 3η ημέρα 300 mg ×3 (η σελίδα δείχνει τη 2η ημέρα ως ίδιο σύνολο σε 3 λήψεις)· μετά +300 mg/ημέρα ανά 2–3 ημέρες. Αποτελεσματικό εύρος 900–3600 mg/ημέρα." }
+    : { kg: true, start: 10, step: 10, every: 1, goal: p.y < 5 ? 40 : 30, lo: p.y < 5 ? 40 : 25, hi: p.y < 5 ? 40 : 35, max: 50, cite: SMPC("Gabapentin 100 mg", 4121),
+      off: p.y < 6 ? "Το SmPC καλύπτει παιδιά από 6 ετών. Κάτω των 6: Pellock και Wyllie δίνουν 40 mg/kg/ημέρα για 3–4 ετών (δοσολογία FDA)." : null,
+      tsrc: "SmPC (από 6 ετών): έναρξη 10–15 mg/kg/ημέρα, τιτλοποίηση σε περίπου 3 ημέρες έως 25–35 mg/kg/ημέρα· έως 50 mg/kg/ημέρα καλά ανεκτά. Πάντα 3 λήψεις, όχι πάνω από 12 ώρες μεταξύ τους." + (p.y < 5 ? " 3–4 ετών: 40 mg/kg/ημέρα (Pellock, Wyllie)." : "") },
+  ae: ["Υπνηλία, ζάλη, αταξία, κόπωση, ιογενείς λοιμώξεις, πυρετός.", "Στα παιδιά: συναισθηματική αστάθεια, επιθετικότητα, υπερκινητικότητα.", "Σοβαρές: SJS/TEN, DRESS, αναφυλαξία. Αναπνευστική καταστολή με οπιοειδή."],
+  mon: ["<strong>Νεφρική λειτουργία</strong> (απεκκρίνεται αμετάβλητη).", "<strong>Συμπεριφορά</strong>.", "Επίπεδα δεν χρειάζονται (SmPC)."],
+  care: ["Μπορεί να επιδεινώσει μυοκλονικές κρίσεις και αφαιρέσεις.", "Διακοπή σταδιακά, σε τουλάχιστον 1 εβδομάδα."],
+  adult: "300 mg ×1 → ×2 → ×3 στις ημέρες 1–3, μετά +300 mg/ημέρα ανά 2–3 ημέρες, έως 3600 mg/ημέρα σε 3 λήψεις (SmPC)." });
+
+/* Pregabalin: SmPC μόνο ενήλικες (Alzain, emc 1761, 12/12/2025). Παιδιά από Pellock (εκτός ένδειξης). */
+GEN.pgb = mkGen({ name: "Pregabalin (Lyrica)", title: "Pregabalin",
+  forms: { cap: { label: "Καψάκια 25 / 50 / 75 / 100 / 150 / 200 / 300 mg", units: [25, 50, 75, 100, 150, 200, 300], mode: "near" }, sol: { label: "Πόσιμο διάλυμα 20 mg/ml", liq: true, conc: 20, step: 0.25 } }, freqs: [2, 3], defFreq: 2,
+  spec: p => p.y >= 18 ? { kg: false, start: 150, step: 150, every: 7, goal: 300, lo: 150, hi: 600, max: 600, cite: SMPC("Alzain (pregabalin)", 1761, "12/12/2025"), tsrc: "SmPC: 150 mg/ημέρα σε 2–3 λήψεις, 300 mg μετά από 1 εβδομάδα, έως 600 mg μετά από άλλη μία." }
+    : Object.assign(BOOK.pel.pgb(p), { off: "Το SmPC δεν έχει παιδιατρική δόση. Σχήμα από το Pellock." }),
+  ae: ["Ζάλη, υπνηλία, αταξία, αύξηση όρεξης και βάρους, θολή όραση, οίδημα.", "Εξάρτηση και κατάχρηση (SmPC 4.4)."],
+  mon: ["<strong>Βάρος.</strong>", "<strong>Νεφρική λειτουργία</strong> (προσαρμογή δόσης κατά CLcr)."],
+  care: ["Μπορεί να επιδεινώσει μυοκλονίες.", "Διακοπή σταδιακά, σε τουλάχιστον 1 εβδομάδα."],
+  adult: "150 → 300 → 600 mg/ημέρα ανά εβδομάδα, σε 2–3 λήψεις (SmPC)." });
+
+/* Tiagabine: Gabitril (emc 5420, 22/02/2023): από 12 ετών. */
+GEN.tgb = mkGen({ name: "Tiagabine (Gabitril)", title: "Tiagabine",
+  regs: { ind: "Με επαγωγείς ενζύμων", noind: "Χωρίς επαγωγείς ενζύμων" },
+  forms: { tab: { label: "Δισκία 5 / 10 / 15 mg", units: [5, 10, 15], mode: "near" } }, freqs: [2, 3], defFreq: 2,
+  spec: (p, reg) => p.y < 12 ? { err: "Κάτω των 12 ετών το SmPC λέει να μη χρησιμοποιείται (καμία εμπειρία). Τα βιβλία (Pellock κεφ. 64) δεν δίνουν παιδιατρικό σχήμα: στη μόνη σειρά μονοθεραπείας η μέση δόση ήταν 0,31 mg/kg/ημέρα." }
+    : { kg: false, start: 5, step: 5, every: 7, goal: reg === "ind" ? 30 : 15, lo: reg === "ind" ? 30 : 15, hi: reg === "ind" ? 45 : 30, max: null, cite: SMPC("Gabitril 10 mg", 5420, "22/02/2023"),
+      tsrc: "SmPC (από 12 ετών): έναρξη 5–10 mg/ημέρα, αυξήσεις 5–10 mg/ημέρα ανά εβδομάδα. Συντήρηση με επαγωγείς 30–45 mg/ημέρα, χωρίς επαγωγείς 15–30 mg/ημέρα, σε 2–3 λήψεις, με φαγητό." },
+  ae: ["Ζάλη, τρόμος, νευρικότητα, κόπωση, ναυτία (πολύ συχνά).", "Δυσκολία συγκέντρωσης, καταθλιπτική διάθεση, επιθετικότητα, αταξία.", "Σπάνια: μη σπασμωδικό status epilepticus, ελλείμματα οπτικών πεδίων."],
+  mon: ["<strong>ΗΕΓ</strong> σε σύγχυση ή επιδείνωση (μη σπασμωδικό status).", "<strong>Όραση</strong> σε συμπτώματα."],
+  care: ["Μόνο συμπληρωματικά σε εστιακές κρίσεις.", "Ηπατική ανεπάρκεια: μικρότερες δόσεις· όχι σε σοβαρή."] });
+
+/* Βιταμίνες σε μεταβολικές επιληψίες: Pellock κεφ. 71, σ. 1011–1012 (δεν υπάρχει SmPC για αυτές τις ενδείξεις). */
+GEN.vit = mkGen({ name: "Βιταμίνες: πυριδοξίνη, PLP, φυλλινικό οξύ", title: "Βιταμίνες",
+  regs: { pde: "Πυριδοξίνη: εξαρτώμενη από πυριδοξίνη επιληψία (PDE)", plp: "Φωσφορική πυριδοξάλη (PLP): ανεπάρκεια PNPO", fol: "Φυλλινικό οξύ: FARS / PDE", lev: "Πυριδοξίνη για συμπεριφορά με levetiracetam" },
+  forms: { mg: { label: "Υπολογισμός σε mg (σκεύασμα κατά διαθεσιμότητα)" } }, freqs: [1, 2, 3, 4], defFreq: 2, noTarget: true,
+  spec: (p, reg) => {
+    const c = "Πηγή: Pellock 2017, κεφ. 71, σ. 1011–1012. Δεν υπάρχει SmPC για αυτή την ένδειξη.";
+    if (reg === "pde") return { kg: true, noTitr: true, noTitrTxt: "χωρίς τιτλοποίηση· η δόση δίνεται εξαρχής (Pellock)", start: 30, goal: 30, lo: 30, hi: 30, max: null, cite: c, off: "Μεταβολική ένδειξη, εκτός SmPC.",
+      tsrc: "Pellock: σε ανθεκτικούς νεογνικούς σπασμούς, πυριδοξίνη έως να αποκλειστεί η PDE. Ενδοφλέβια 100 mg υπό ΗΕΓ (συνήθως διακοπή σε λίγα λεπτά), επανάληψη έως 500 mg αν συνεχίζονται οι κρίσεις. Από το στόμα 30 mg/kg/ημέρα: έλεγχος κρίσεων σε 1 εβδομάδα.",
+      notes: ['<span class="warn">Η ενδοφλέβια δόση γίνεται στο νοσοκομείο, με ΗΕΓ.</span>'] };
+    if (reg === "plp") return { kg: true, noTitr: true, noTitrTxt: "χωρίς τιτλοποίηση· η δόση δίνεται εξαρχής (Pellock)", start: 30, goal: 30, lo: 30, hi: 30, max: null, cite: c, off: "Μεταβολική ένδειξη, εκτός SmPC.", tsrc: "Pellock: αν η πυριδοξίνη δεν ελέγχει τις κρίσεις σε ανεπάρκεια PNPO, PLP 30 mg/kg/ημέρα από το στόμα ή εντερικά. Το βιβλίο δεν δίνει αριθμό λήψεων." };
+    if (reg === "fol") return { kg: true, noTitr: true, noTitrTxt: "χωρίς τιτλοποίηση· η δόση δίνεται εξαρχής (Pellock)", start: 3, goal: 3, lo: 3, hi: 5, max: null, cite: c, off: "Μεταβολική ένδειξη, εκτός SmPC.", tsrc: "Pellock: φυλλινικό οξύ 3–5 mg/kg/ημέρα βελτιώνει τον έλεγχο των κρίσεων· σε ορισμένους χρειάζονται 10–30 mg/kg/ημέρα." };
+    return { kg: false, start: 100, step: 100, every: 7, goal: 100, lo: 100, hi: 200, max: null, cite: c, off: "Εκτός SmPC.", tsrc: "Pellock (Major και συν.): πυριδοξίνη 100 mg/ημέρα, αύξηση σε 200 mg/ημέρα αν δεν υπάρξει όφελος· μέση δόση 6 mg/kg/ημέρα. Βελτίωση συμπεριφοράς σε 41%, συνήθως από την 1η εβδομάδα· σε 4 στους 42 επιδείνωση συμπεριφοράς ή κρίσεων." };
+  },
+  ae: ["Το Pellock δεν περιγράφει ανεπιθύμητες ενέργειες για αυτές τις δόσεις, και δεν υπάρχει SmPC για τις ενδείξεις. Με pyridoxine για τη συμπεριφορά με levetiracetam: σε 4 από 42 παιδιά επιδείνωση συμπεριφοράς ή κρίσεων (Pellock σ. 1012)."],
+  mon: ["<strong>Γενετικός και βιοχημικός έλεγχος</strong> (α-AASA και P6C σε πλάσμα ή ούρα, πιπεκολικό οξύ πλάσματος· γονίδια ALDH7A1 και PNPO). Αν απαντήσει στην πυριδοξίνη και ο έλεγχος για PDE είναι αρνητικός, έλεγχος για PNPO (Pellock).", "<strong>ΗΕΓ</strong> κατά την ενδοφλέβια χορήγηση, για να επιβεβαιωθεί ότι δεν μένουν υποκλινικές κρίσεις (Pellock)."] });
+
+/* Δόσεις των νέων φαρμάκων στα βιβλία */
+BOOK.pel.nzp = p => ({ kg: true, start: 0.1, step: 0.1, every: 7, goal: Math.max(0.1, p.tgt || 0.1), tgtDone: true, lo: null, hi: null, max: 0.8, cite: PEL(50, "769, 775"),
+  tsrc: "Pellock: έναρξη 0,1–0,2 mg/kg/ημέρα, αυξήσεις 0,1 mg/kg/ημέρα ανά 5–7 ημέρες, σε 2–3 λήψεις, έως 0,8 mg/kg/ημέρα. Το βιβλίο δεν δίνει στόχο: βάλε δόση-στόχο για σχήμα.", maxNote: "πάνω από 0,8 mg/kg/ημέρα αυξημένη θνησιμότητα σε παιδιά" });
+BOOK.wyl.nzp = p => ({ kg: true, noTitr: true, start: 1, goal: 1, lo: 1, hi: 1, max: null, cite: WYL(48),
+  tsrc: "Wyllie: συνήθης δόση στα παιδιά 1 mg/kg/ημέρα (ενήλικες 0,5)· έχουν χρησιμοποιηθεί αρχικές δόσεις 1–6 mg/ημέρα με σταδιακή αύξηση έως 60 mg/ημέρα.",
+  notes: ['<span class="bad">Το Pellock αναφέρει αυξημένη θνησιμότητα πάνω από 0,8 mg/kg/ημέρα· το Wyllie συστήνει εξαιρετική προσοχή κάτω των 4 ετών.</span>'] });
+BOOK.pel.czp = p => p.w < 30 ? { kg: true, start: 0.02, step: 0.25 / p.w, every: 7, goal: 0.1, lo: 0.1, hi: 0.2, max: null, maxMg: 20, cap: 20, cite: PEL(50, "769, 775"),
+    tsrc: "Pellock: κάτω από 30 kg έναρξη 0,01–0,03 mg/kg/ημέρα σε 2–3 λήψεις, αύξηση 0,25–0,5 mg/ημέρα ανά 5–7 ημέρες έως 0,1 mg/kg/ημέρα (0,2 με επαγωγείς ενζύμων), μέγιστο 20 mg/ημέρα." }
+  : { kg: false, start: 0.5, step: 0.5, every: 7, goal: Math.max(0.5, Math.round(0.1 * p.w * 2) / 2), lo: null, hi: null, max: 20, cite: PEL(50, "769, 775"),
+    tsrc: "Pellock: από 30 kg έναρξη 0,5 mg/ημέρα, αύξηση 0,25–0,5 mg/ημέρα ανά 5–7 ημέρες έως 0,1 mg/kg/ημέρα (0,2 με επαγωγείς), μέγιστο 20 mg/ημέρα." };
+BOOK.wyl.czp = p => ({ kg: true, noTitr: true, start: 0.01, goal: 0.02, lo: 0.01, hi: 0.02, max: null, cite: WYL(48), tsrc: "Wyllie: χρόνια θεραπεία στα παιδιά 0,01–0,02 mg/kg/ημέρα (το Pellock δίνει αυτές τις τιμές ως δόση έναρξης, με στόχο 0,1–0,2 mg/kg/ημέρα) (ενήλικες έως 8 mg/ημέρα) σε 2–3 λήψεις. Τα παιδιά χρειάζονται σχετικά μεγαλύτερες δόσεις λόγω κάθαρσης. Διακοπή με μείωση 0,04 mg/kg ανά εβδομάδα." });
+BOOK.pel.clz = p => ({ kg: true, start: 0.3, step: 0.3, every: 7, goal: Math.max(0.3, p.tgt || 0.3), tgtDone: true, lo: null, hi: null, max: 3, maxMg: 60, cap: 60, cite: PEL(50, "769, 776"),
+  tsrc: "Pellock: έναρξη 0,3 mg/kg/ημέρα, αυξήσεις 0,3–0,6 mg/kg/ημέρα ανά 5–7 ημέρες, σε 2 λήψεις, έως 3 mg/kg/ημέρα (μέγιστο 60 mg/ημέρα). Το βιβλίο δεν δίνει στόχο: βάλε δόση-στόχο για σχήμα." });
+BOOK.wyl.clz = p => ({ kg: true, start: 0.3, step: 0.3, every: 7, goal: Math.max(0.3, p.tgt || 0.3), tgtDone: true, lo: null, hi: null, max: 3, cite: WYL(48), tsrc: "Wyllie: αρχική δόση 0,3 mg/kg/ημέρα (7,5 mg ×3 στους ενήλικες), αργές αυξήσεις, έως 3 mg/kg/ημέρα στα παιδιά. Το βήμα είναι προεπιλογή της σελίδας." });
+BOOK.pel.prm = p => p.w <= 20 ? { kg: true, noTitr: true, start: 10, goal: 10, lo: 10, hi: p.ageM < 12 ? 25 : 20, max: null, cite: PEL(49, "758"),
+    tsrc: "Pellock: συντήρηση βρέφη 10–25, παιδιά 10–20 mg/kg/ημέρα σε 3–4 λήψεις. Η αρχική δόση δίνεται μόνο για &gt; 20 kg (¼ δισκίου 250 mg το βράδυ, αυξήσεις ανά 3 ημέρες)." }
+  : { kg: true, start: 62.5 / p.w, step: 62.5 / p.w, every: 3, goal: 10, lo: 10, hi: 20, max: null, cite: PEL(49, "758"), t1: ", το βράδυ", n1: 1,
+    tsrc: "Pellock: έναρξη με μία δόση το βράδυ (π.χ. ¼ του δισκίου 250 mg πάνω από 20 kg), αυξήσεις ανά 3 ημέρες. Συντήρηση παιδιά 10–20 mg/kg/ημέρα σε 3–4 λήψεις. Η μετάβαση από φαινοβαρβιτάλη: 4–5 φορές τη δόση της σε primidone. Το βήμα (όσο η αρχική δόση) είναι προεπιλογή της σελίδας." };
+BOOK.wyl.prm = p => ({ kg: true, noTitr: true, start: 10, goal: 10, lo: 10, hi: p.ageM < 12 ? 25 : 20, max: null, cite: WYL(57), tsrc: "Wyllie: συντήρηση νεογνά 15–25, βρέφη 10–25, παιδιά 10–20 mg/kg/ημέρα· με καρβαμαζεπίνη ή φαινυτοΐνη αρκούν 10–15 mg/kg/ημέρα. Το βιβλίο δεν δίνει σχήμα τιτλοποίησης." });
+BOOK.pel.esl = p => ({ same: "Το Pellock (κεφ. 51, σ. 790) δίνει μόνο δόσεις ενηλίκων: 400 mg/ημέρα για 1–2 εβδομάδες, μετά 800–1200 mg/ημέρα, μία λήψη. Λίγα δεδομένα στα παιδιά." });
+BOOK.pel.msm = p => ({ kg: false, start: 150, step: 150, every: 7, goal: Math.max(150, Math.round(10 * p.w / 150) * 150), lo: 10 * p.w, hi: 30 * p.w, max: null, cite: PEL(52, 799), t1: ", μετά το βραδινό", n1: 1,
+  tsrc: "Pellock: στόχος 10–30 mg/kg/ημέρα· στα παιδιά έναρξη 150 mg ×1 μετά το βραδινό, αυξήσεις 150 mg/ημέρα ανά εβδομάδα έως τον στόχο, σε 1–2 λήψεις. Η σελίδα στρογγυλεύει το 10 mg/kg στα 150 mg." });
+BOOK.pel.fbm = p => ({ kg: true, start: 15, step: 15, every: 7, goal: 45, lo: 45, hi: 45, max: null, cite: PEL(54, 812), tsrc: "Pellock: στα παιδιά 15 → 30 → 45 mg/kg/ημέρα (αντίστοιχα των 1200/2400/3600 mg των ενηλίκων) ανά εβδομάδα με επαγωγείς, ανά 2 εβδομάδες χωρίς. Η συντήρηση στα παιδιά συχνά ξεπερνά με ασφάλεια τα 45 mg/kg/ημέρα." });
+BOOK.wyl.fbm = p => ({ kg: true, start: 15, step: 15, every: 14, goal: 45, lo: 45, hi: 45, max: null, cite: WYL(51), tsrc: "Wyllie: παιδιά και ενήλικες έναρξη 15 mg/kg/ημέρα σε 3 λήψεις μετά από φαγητό, αυξήσεις σε 30 και 45 mg/kg/ημέρα ανά 2 εβδομάδες." });
+BOOK.pel.gbp = p => p.y >= 12 ? { same: "Το Pellock (κεφ. 55, σ. 820) ακολουθεί την ένδειξη: άνω των 12 ετών 900–1800 mg/ημέρα σε 3 λήψεις, έναρξη 300 mg ×3." }
+  : { kg: true, start: 10, step: 10, every: 1, goal: p.y < 5 ? 40 : 30, lo: p.y < 5 ? 40 : 25, hi: p.y < 5 ? 40 : 35, max: null, cite: PEL(55, 820), tsrc: "Pellock: 3–12 ετών έναρξη 10–15 mg/kg/ημέρα σε 3 λήψεις. Αποτελεσματική δόση 25–35 mg/kg/ημέρα από 5 ετών, 40 mg/kg/ημέρα στα 3–4 έτη. Μέγιστο δεν έχει οριστεί· 50 mg/kg/ημέρα και περισσότερο καλά ανεκτά. Η τιτλοποίηση σε 3 ημέρες είναι του SmPC.", maxNote: "50 mg/kg/ημέρα και περισσότερο καλά ανεκτά" };
+BOOK.wyl.gbp = p => ({ kg: true, start: 10, step: 10, every: 1, goal: p.y < 5 ? 40 : 30, lo: p.y < 5 ? 40 : 25, hi: p.y < 5 ? 40 : 35, max: null, cite: WYL(52), tsrc: "Wyllie: 3–12 ετών έναρξη 10–15 mg/kg/ημέρα σε 3 λήψεις, έως την αποτελεσματική δόση σε περίπου 3 ημέρες: 25–35 mg/kg/ημέρα για 5–11 ετών, 40 mg/kg/ημέρα για 3–4 ετών." });
+BOOK.pel.pgb = p => { const f = p.w < 30 ? 1.4 : 1, mx = p.y < 6 ? 15 : 10;
+  return { kg: true, start: 1, step: 1, every: 7, goal: Math.max(1, p.tgt || 5), tgtDone: true, lo: null, hi: null, max: mx, cite: PEL(55, 822),
+    tsrc: "Pellock: έναρξη 1–2 mg/kg, αργή αύξηση 1–2 mg/kg ανά εβδομάδα έως τον έλεγχο ή τις ανεπιθύμητες. Καλά ανεκτές έως 10 mg/kg/ημέρα (έως 15 κάτω των 6 ετών). Κάτω από 30 kg χρειάζεται περίπου 40% μεγαλύτερη δόση ανά kg." + (f > 1 ? " Το παιδί είναι &lt; 30 kg." : "") + " Στόχος 5 = προεπιλογή της σελίδας." }; };
+BOOK.wyl.pgb = p => null;
+BOOK.pel.vit = p => ({ same: "Η σελίδα παίρνει ήδη τις δόσεις των βιταμινών από το Pellock (κεφ. 71)." });
+
+/* Γονείς */
+Object.assign(PARENT, {
+  acz: { ae: ["Μυρμηγκιάσματα στα χέρια και τα πόδια, νύστα, ζάλη, περισσότερα ούρα, δίψα, ναυτία."], watch: ["Εξάνθημα: επικοινωνήστε αμέσως.", "Πόνος στο πλάι ή αίμα στα ούρα (πέτρα): επικοινωνήστε.", "Πολλά υγρά."], tests: ["Γενική αίματος και ηλεκτρολύτες περιοδικά."] },
+  prm: { ae: ["Νύστα, ζάλη, αστάθεια, ιδίως στην αρχή.", "Ναυτία, θολή όραση."], watch: ["Εξάνθημα: επικοινωνήστε.", "Δίνεται στην αρχή το βράδυ. Μη διακόπτετε απότομα."], tests: ["Γενική αίματος περιοδικά."] },
+  czp: { ae: ["Νύστα, χαλαρότητα, αστάθεια.", "Στα μικρά παιδιά: περισσότερο σάλιο και εκκρίσεις στο στήθος.", "Ευερεθιστότητα ή ανησυχία."], watch: ["Δυσκολία στην αναπνοή ή πολλές εκκρίσεις: επικοινωνήστε.", "Μη διακόπτετε απότομα."], tests: ["Δεν χρειάζονται τακτικές εξετάσεις αίματος."] },
+  nzp: { ae: ["Νύστα, χαλαρότητα, περισσότερο σάλιο."], watch: ["Βήχας ή πνίξιμο στο φαγητό, δυσκολία στην κατάποση, συχνές λοιμώξεις στο στήθος: επικοινωνήστε αμέσως.", "Μη διακόπτετε απότομα."], tests: ["Δεν χρειάζονται τακτικές εξετάσεις αίματος."] },
+  clz: { ae: ["Νύστα, ζάλη, αστάθεια, ευερεθιστότητα."], watch: ["Μη διακόπτετε απότομα."], tests: ["Δεν χρειάζονται τακτικές εξετάσεις αίματος."] },
+  esl: { ae: ["Ζάλη, νύστα, πονοκέφαλος, ναυτία."], watch: ["Εξάνθημα: επικοινωνήστε αμέσως.", "Νωθρότητα, σύγχυση ή έμετοι (χαμηλό νάτριο): επικοινωνήστε."], tests: ["Νάτριο στο αίμα όταν το συστήσει ο γιατρός."] },
+  msm: { ae: ["Ναυτία, μειωμένη όρεξη, νύστα, ζάλη."], watch: ["Πυρετός, πονόλαιμος, μώλωπες ή εξάνθημα: επικοινωνήστε."], tests: ["Γενική αίματος και επίπεδα στο αίμα όπως σας είπαμε."] },
+  fbm: { ae: ["Μειωμένη όρεξη, απώλεια βάρους, έμετος, αϋπνία, πυρετός."], watch: ["Μώλωπες, αιμορραγίες, πυρετός, πονόλαιμος, χλωμάδα: επικοινωνήστε αμέσως.", "Κιτρίνισμα, σκούρα ούρα, πόνος στην κοιλιά: επικοινωνήστε αμέσως."], tests: ["Γενική αίματος και ηπατικές εξετάσεις πριν από την έναρξη, μετά από 1 μήνα και κάθε 2–3 μήνες."] },
+  gbp: { ae: ["Νύστα, ζάλη, αστάθεια, κούραση.", "Ευερεθιστότητα, νευρικότητα."], watch: ["Εξάνθημα ή πρήξιμο: επικοινωνήστε αμέσως.", "Τρεις δόσεις την ημέρα, όχι πάνω από 12 ώρες ανάμεσα."], tests: ["Δεν χρειάζονται τακτικές εξετάσεις αίματος."] },
+  pgb: { ae: ["Ζάλη, νύστα, αστάθεια, αύξηση όρεξης και βάρους."], watch: ["Μη διακόπτετε απότομα."], tests: ["Βάρος σε κάθε επίσκεψη."] },
+  tgb: { ae: ["Ζάλη, τρέμουλο, νευρικότητα, κούραση, ναυτία."], watch: ["Σύγχυση ή «θολωμένο» παιδί: επικοινωνήστε.", "Να δίνεται με φαγητό."], tests: ["Δεν χρειάζονται τακτικές εξετάσεις αίματος."] },
+  vit: { ae: ["Συνήθως καλά ανεκτό."], watch: ["Νέες κρίσεις ή αλλαγή συμπεριφοράς: επικοινωνήστε."], tests: ["Όπως σας είπαμε, ανάλογα με το μεταβολικό νόσημα."] }
+});
 
 /* ---------- Σύνοψη για το συγκεκριμένο παιδί: τιτλοποίηση, θεραπευτικό εύρος, μέγιστο ---------- */
 function drugSummary(d, p) {
@@ -2107,14 +2343,14 @@ function drugSummary(d, p) {
   const r = BOOKR || (D ? D.range(p) : rangeCore(d, p));
   if (!r) return "";
   const kg = r.unit === "mg/kg", w = p.w, cap = r.maxMg || Infinity;
-  const mg = v => fmt(Math.min(kg ? v * w : v, cap), 0);
+  const mgf = x => fmt(x, x < 1 ? 2 : x < 10 ? 1 : 0), mg = v => mgf(Math.min(kg ? v * w : v, cap));
   const u = kg ? " mg/kg/ημέρα" : " mg/ημέρα";
   let t = "";
   if (TITR) {
     const T = TITR, step = num("tStep") || T.step, every = Math.max(1, Math.round(num("tEvery") || T.every));
-    const tu = T.kg ? " mg/kg/ημέρα" : " mg/ημέρα", tm = v => T.kg ? " (" + fmt(Math.min(v * w, T.cap || Infinity), 0) + " mg)" : "";
-    if (!(T.goal > T.start + 1e-9)) t = "δόση έναρξης " + fmt(T.start, 2) + tu + tm(T.start) + " ίση με τον στόχο, χωρίς αυξήσεις. Αν χρειαστεί αύξηση: " + fmt(step, 2) + tu + tm(step) + " κάθε " + (every % 7 === 0 ? (every / 7 === 1 ? "εβδομάδα" : every / 7 + " εβδομάδες") : every + " ημέρες") + ".";
-    else t = "έναρξη " + fmt(T.start, 2) + tu + tm(T.start) + ", αύξηση κατά " + fmt(step, 2) + tu + tm(step) + " κάθε " + (every % 7 === 0 ? (every / 7 === 1 ? "εβδομάδα" : every / 7 + " εβδομάδες") : every + " ημέρες") + ", έως " + fmt(T.goal, 2) + tu + tm(T.goal) + ".";
+    const tu = T.kg ? " mg/kg/ημέρα" : " mg/ημέρα", tm = v => T.kg ? " (" + mgf(Math.min(v * w, T.cap || Infinity)) + " mg)" : "";
+    if (!(T.goal > T.start + 1e-9)) t = "δόση έναρξης " + fmt(T.start, 2) + tu + tm(T.start) + " ίση με τον στόχο, χωρίς αυξήσεις. Αν χρειαστεί αύξηση: " + fmt(step, 2) + tu + tm(step) + " κάθε " + (every % 7 === 0 ? (every / 7 === 1 ? "εβδομάδα" : every / 7 + " εβδομάδες") : every === 1 ? "ημέρα" : every + " ημέρες") + ".";
+    else t = "έναρξη " + fmt(T.start, 2) + tu + tm(T.start) + ", αύξηση κατά " + fmt(step, 2) + tu + tm(step) + " κάθε " + (every % 7 === 0 ? (every / 7 === 1 ? "εβδομάδα" : every / 7 + " εβδομάδες") : every === 1 ? "ημέρα" : every + " ημέρες") + ", έως " + fmt(T.goal, 2) + tu + tm(T.goal) + ".";
   } else if (r.step && r.step !== "—") t = r.step.charAt(0).toUpperCase() + r.step.slice(1).replace(/\.$/, "") + (r.noTitr ? "." : ". Αναλυτικά στο σχήμα παρακάτω.");
   else t = "Αναλυτικά στο σχήμα παρακάτω.";
   const rng = r.lo != null ? fmt(r.lo, 2) + (r.hi != null && r.hi !== r.lo ? "–" + fmt(r.hi, 2) : "") + u + (kg ? " = <b>" + mg(r.lo) + (r.hi != null && r.hi !== r.lo ? "–" + mg(r.hi) : "") + " mg/ημέρα</b>" : "") : "η πηγή δεν δίνει εύρος";
