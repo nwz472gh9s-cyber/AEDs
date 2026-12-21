@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#e4ecf8">
-<title>Αντιεπιληπτικά: παιδιατρικές δόσεις</title>
+<title>Παιδονευρολογικά φάρμακα: παιδιατρικές δόσεις</title>
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --mute:#5b6475; --line:#d9dde4; --acc:#1f5fbf; --warn:#a4461a; --bad:#b3261e; --ok:#2e7d32; --soft:#eef3fb; color-scheme: light; }
   * { box-sizing:border-box; }
@@ -102,12 +102,13 @@
 </head>
 <body>
 <main>
-  <h1>Αντιεπιληπτικά</h1>
+  <h1>Παιδονευρολογικά φάρμακα</h1>
   <p class="tag">Παιδιατρικές δόσεις κατά SmPC ή βιβλιογραφία</p>
 
   <form class="card" id="f" autocomplete="off" onsubmit="return false">
     <label for="drug">Φάρμακο</label>
     <select id="drug">
+      <optgroup label="Επιληψία">
       <option value="lev">Levetiracetam (Keppra)</option>
       <option value="vpa">Valproate (Depakine)</option>
       <option value="ltg">Lamotrigine (Lamictal)</option>
@@ -142,6 +143,29 @@
       <option value="vit">Βιταμίνες: πυριδοξίνη, PLP, φυλλινικό οξύ</option>
       <option value="hor">Βρεφικοί σπασμοί: πρεδνιζολόνη / ACTH</option>
       <option value="res">Rescue (Buccolam, διαζεπάμη ορθική)</option>
+      </optgroup>
+      <optgroup label="Ημικρανία · θεραπεία κρίσης">
+      <option value="ibu">Ibuprofen</option>
+      <option value="par">Παρακεταμόλη</option>
+      <option value="sum">Sumatriptan (Imigran)</option>
+      <option value="zol">Zolmitriptan (Zomig)</option>
+      <option value="riz">Rizatriptan (Maxalt)</option>
+      <option value="alm">Almotriptan (Almogran)</option>
+      <option value="mte">Σοβαρή κρίση στο νοσοκομείο (ΤΕΠ)</option>
+      </optgroup>
+      <optgroup label="Ημικρανία · πρόληψη">
+      <option value="prp">Προπρανολόλη (Inderal)</option>
+      <option value="ami">Αμιτριπτυλίνη (Saroten)</option>
+      <option value="cyp">Κυπροεπταδίνη (Periactin)</option>
+      <option value="flu">Φλουναριζίνη (Sibelium)</option>
+      <option value="tpmm">Topiramate για ημικρανία</option>
+      <option value="vpam">Valproate για ημικρανία</option>
+      <option value="levm">Levetiracetam για ημικρανία</option>
+      <option value="gbpm">Gabapentin για ημικρανία</option>
+      <option value="rib">Ριβοφλαβίνη (B2)</option>
+      <option value="mag">Μαγνήσιο</option>
+      <option value="q10">Συνένζυμο Q10</option>
+      </optgroup>
     </select>
 
     <div id="srcBox"><label>Πηγή δοσολογίας</label>
@@ -299,6 +323,7 @@
     <p class="note"><strong>Lamotrigine:</strong> 2–12 ετών κατά τον Πίνακα 2 (mg/kg/ημέρα), από 13 ετών κατά τον Πίνακα 1 (σταθερές δόσεις). Η δόση στρογγυλοποιείται προς τα κάτω σε ολόκληρα δισκία, χωριστά για κάθε λήψη. Το πρόγραμμα αύξησης προς τη δόση-στόχο χρησιμοποιεί το μέγιστο βήμα του SmPC ανά 2 εβδομάδες. Το SmPC επιτρέπει και ανά 1 εβδομάδα.</p>
     <p class="note"><strong>Υπόλοιπα φάρμακα:</strong> τα σχήματα ακολουθούν την ενότητα 4.2 κάθε SmPC (βλ. Βιβλιογραφία). Όπου το SmPC δίνει μόνο εύρος, η σελίδα δείχνει το εύρος και λέει ότι δεν ορίζεται βήμα. Για εθνικά σκευάσματα (Trileptal, Topamac, ethosuximide, Frisium, Gardenal, διαζεπάμη ορθική) χρησιμοποιήθηκαν τα SmPC του ΗΒ, γιατί το ελληνικό κείμενο του ΕΟΦ δεν ήταν προσβάσιμο από εδώ. Τα δισκία στρογγυλοποιούνται σε ολόκληρες μονάδες (topiramate προς τα κάτω, τα υπόλοιπα στο πλησιέστερο), τα υγρά στη διαβάθμιση της σύριγγας του SmPC.</p>
     <p class="note"><strong>Έλεγχος τρέχουσας δόσης:</strong> mg ανά λήψη × λήψεις = mg/ημέρα, διά βάρος = mg/kg/ημέρα, σε σύγκριση με τη συνήθη συντήρηση και το μέγιστο του SmPC. Η απόφαση για αύξηση μένει κλινική.</p>
+    <p class="note"><strong>Ημικρανία:</strong> η θεραπεία κρίσης δείχνει μία δόση (mg ανά κιλό ή σταθερή), το διάστημα επανάληψης και το μέγιστο του 24ώρου. Η πηγή διαλέγεται από τη λίστα «Πηγή» κάθε φαρμάκου (SmPC ή FDA όπου υπάρχουν, Nelson 2024, Fenichel 2019). Όσα βήματα δεν δίνει η πηγή σημειώνονται ως προεπιλογή της σελίδας.</p>
     <p class="note"><strong>Κουτιά:</strong> δόση-στόχος ή τρέχουσα δόση × ημέρες, διά το περιεχόμενο της συσκευασίας που γράφεις.</p>
     <p class="note"><strong>Παρακολούθηση:</strong> όπου το SmPC δεν ορίζει συχνότητα, η σελίδα το λέει ρητά και δεν προσθέτει δική της.</p>
     </details>
@@ -340,12 +365,16 @@
       <li>European Medicines Agency. Buccolam (midazolam): EPAR, Product Information. <a href="https://www.ema.europa.eu/en/documents/product-information/buccolam-epar-product-information_en.pdf" rel="noreferrer">ema.europa.eu</a></li>
       <li>electronic medicines compendium (ΗΒ). Diazepam Desitin 5 mg και 10 mg rectal solution: SmPC, αναθεώρηση 12/06/2025. <a href="https://www.medicines.org.uk/emc/product/2997/smpc" rel="noreferrer">medicines.org.uk</a></li>
       <li>Μορφές, περιεκτικότητες και συσκευασίες στην Ελλάδα: Σύστημα Ηλεκτρονικής Συνταγογράφησης, 18/12/2026.</li>
-    </ol>
+          <li>Kliegman RM, St Geme JW, et al. Nelson Textbook of Pediatrics, 22η έκδ. Elsevier, 2024. Κεφ. 635 Headaches, Πίνακας 635.10 (σ. 3646–3647).</li>
+      <li>Fenichel GM, Paciorkowski AR (επιμ.: Piña-Garza JE, James KC). Fenichel’s Clinical Pediatric Neurology: A Signs and Symptoms Approach, 8η έκδ. Elsevier, 2019. ISBN 9780323485289. Κεφ. 3 Headache (σ. 82–84), κεφ. 10 (επεισοδιακή αταξία).</li>
+      <li>electronic medicines compendium (ΗΒ). Boots Ibuprofen 3 Months Plus 100 mg/5 ml (emc 5162, 02/01/2025)· Ibuprofen 200 mg Tablets (emc 101276, 02/05/2025)· Calpol Infant (emc 260)· Paracetamol 10 mg/ml infusion (emc 100803, 23/12/2024)· Imigran 10 mg Nasal Spray (emc 2214) και Imigran 100 mg Tablets (emc 3355), 15/10/2025· Zomig Tablets (emc 1372)· Rizatriptan 10 mg (emc 13362, 08/05/2026)· Inderal 10 mg (emc 12858, 26/04/2022)· Amitriptyline 10 mg/5 ml (emc 2457, 23/11/2026)· Maxolon 10 mg (emc 6213, 02/02/2024)· Stemetil injection (emc 101335)· Toradol injection (emc 14193, 04/03/2024)· Topiramate 25 mg (emc 100613). <a href="https://www.medicines.org.uk/emc" rel="noreferrer">medicines.org.uk</a></li>
+      <li>FDA labels (DailyMed): Maxalt 007b4644-e0e7-4863-9ae3-fe09676b3f5f· almotriptan 6fa380c4-c885-4743-85bf-88819ae68645· Zomig nasal spray 2438c223-605b-4885-afc3-a6794f190f89· Topamax 21628112-0c47-11df-95b3-498d55d89593· cyproheptadine 029ed3b6-175e-4a1a-81ed-350bff5f6167. <a href="https://dailymed.nlm.nih.gov/" rel="noreferrer">dailymed.nlm.nih.gov</a></li>
+</ol>
     <p class="note">Το SmPC του Lamictal είναι εναρμονισμένο στην ΕΕ (παραπομπή άρθρου 30). Πριν από κλινική χρήση αξίζει διασταύρωση με το ελληνικό κείμενο του ΕΟΦ.</p>
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Τα σχήματα εκτός SmPC και από βιβλία σημειώνονται με την πηγή τους· επιβεβαίωσέ τα στο βιβλίο. Δεν καλύπτει νεογνά, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 4.1, 20/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Τα σχήματα εκτός SmPC και από βιβλία σημειώνονται με την πηγή τους· επιβεβαίωσέ τα στο βιβλίο. Δεν καλύπτει νεογνά, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 4.2, 21/12/2026.</p>
 </main>
 
 <script>
@@ -416,8 +445,8 @@ function phase(title, sub, freq, perV, perS, dayV, daySub, cls) {
   }
   if (fn) { const x = " ×" + fn[1]; perV = perV.replace(/^((?:Sachets )?[\d.,]+ mg)/, "$1" + x).replace(/(<div class="ml">[\d.,]+ ml)<\/div>/, "$1" + x + "</div>"); }
   return '<div class="ph' + (cls ? " " + cls : "") + '"><div class="phl">' + title + (sub ? " <small>" + sub + "</small>" : "") + "</div>" +
-    '<div class="cols"><div><div class="k">' + (fn ? "Κάθε λήψη" : "Ανά λήψη" + (freq ? ", " + freq : "")) + '</div><div class="v">' + perV + "</div>" + (perS ? '<div class="s">' + perS + "</div>" : "") + "</div>" +
-    '<div><div class="k">' + (freq === "εφάπαξ" ? "Ποσότητα" : "Σύνολο ημέρας") + '</div><div class="v">' + dayV + "</div>" + (daySub ? '<div class="s">' + daySub + "</div>" : "") + "</div></div></div>";
+    '<div class="cols"><div><div class="k">' + (fn ? "Κάθε λήψη" : freq === "κρίση" ? "Ανά δόση" : freq === "iv" ? "Δόση" : "Ανά λήψη" + (freq ? ", " + freq : "")) + '</div><div class="v">' + perV + "</div>" + (perS ? '<div class="s">' + perS + "</div>" : "") + "</div>" +
+    '<div><div class="k">' + (freq === "εφάπαξ" ? "Ποσότητα" : freq === "κρίση" ? "Μέγιστο 24ώρου" : freq === "iv" ? "Φύσιγγα, επανάληψη" : "Σύνολο ημέρας") + '</div><div class="v">' + dayV + "</div>" + (daySub ? '<div class="s">' + daySub + "</div>" : "") + "</div></div></div>";
 }
 function det(title, items, open) {
   return "<details" + (open ? " open" : "") + "><summary>" + title + '</summary><ul class="w">' + items.map(i => "<li>" + i + "</li>").join("") + "</ul></details>";
@@ -1758,7 +1787,7 @@ function phRows() {
 }
 function prDefault(r, all) {
   if (!/^([\d+]|Sachets)/.test(r.perV) && state.drug !== "res") return false; /* «Δεν βγαίνει…», «Να μη χορηγηθεί» */
-  if (state.mode === "chk" || state.drug === "res") return r.tgt || state.drug === "res";
+  if (state.mode === "chk" || isAcute(state.drug)) return r.tgt || isAcute(state.drug);
   const T = /^(Εβδομάδ|Ημέρ|Έναρξη$|Από την|\d+η ημέρα)/, tg = all.find(x => x.tgt);
   if (tg && tg.dayMg) return r.tgt || (T.test(r.t) && r.dayMg !== null && r.dayMg < tg.dayMg - 0.5);
   const TT = /^(Εβδομάδ|Ημέρ|Από την|\d+η ημέρα)/, titr = all.some(x => TT.test(x.t));
@@ -1785,6 +1814,7 @@ function addDays(start, n) { const d = new Date(start.getTime()); d.setDate(d.ge
 function timesTxt(r) {
   if (/το βράδυ/.test(r.t)) return "το βράδυ";
   if (r.freq === "εφάπαξ") return "μία δόση";
+  if (r.freq === "Ανά δόση") return "στην κρίση";
   const n = /×(\d)/.exec(r.freq);
   if (!n) return r.freq;
   return { 1: "μία φορά την ημέρα", 2: "πρωί και βράδυ", 3: "πρωί, μεσημέρι και βράδυ", 4: "4 φορές την ημέρα" }[n[1]] || r.freq;
@@ -1797,6 +1827,7 @@ function doPrint(noPrint) {
   if (!$("prStart").value.trim() || start) $("prMsg").textContent = ""; else { $("prMsg").textContent = "Γράψε την ημερομηνία ως ΗΗ/ΜΜ/ΕΕΕΕ."; return false; }
   const drugName = $("drug").selectedOptions[0].textContent;
   const S = d === "res" ? null : (d === "pb" ? { label: "Gardenal δισκία 100 mg" } : supplyForm(d));
+  if (S && GEN[d] && GEN[d].forms && !curForm(d).liq && !curForm(d).units) S.label = "";
   const sel0 = rows.filter(r => pick.has(r.i));
   const pbOdd = d === "pb" && sel0.some(r => { const q = /([\d.,]+) mg/.exec(r.pl[0] || ""); return q && Number(q[1].replace(",", ".")) % 50 !== 0; });
   if (pbOdd) S.label = "";
@@ -1808,12 +1839,12 @@ function doPrint(noPrint) {
     if (r.tgt) { const nx = rows.find(x => !x.tgt && offFor(x.t) !== null && x.dayMg !== null && r.dayMg !== null && x.dayMg >= r.dayMg - 0.5); r.off = nx ? offFor(nx.t) : (k ? null : 0); }
     if (r.off === null && sel.length === 1) r.off = 0;
   });
-  const R = d === "res";
-  let h = R ? "<h2>Τι κάνω σε παρατεταμένη κρίση</h2>" : "<h2>Οδηγίες χορήγησης φαρμάκου</h2>";
+  const R = isAcute(d);
+  let h = d === "res" ? "<h2>Τι κάνω σε παρατεταμένη κρίση</h2>" : R ? "<h2>Τι δίνω στον πονοκέφαλο (κρίση ημικρανίας)</h2>" : "<h2>Οδηγίες χορήγησης φαρμάκου</h2>";
   h += '<p class="big"><strong>' + esc(drugName) + "</strong>" + (S && S.label ? "<br>" + esc(S.label) : "") + "</p>";
   h += '<p>Όνομα παιδιού: ______________________________ &nbsp;&nbsp; Βάρος: ' + esc($("w").value) + " kg &nbsp;&nbsp; Ημερομηνία: " + ddmmyyyy(new Date()) + "</p>";
   if (sel.length) {
-    if (R) h += "<p>Δίνω το φάρμακο όταν η κρίση κρατά πάνω από ____ λεπτά.</p>";
+    if (d === "res") h += "<p>Δίνω το φάρμακο όταν η κρίση κρατά πάνω από ____ λεπτά.</p>";
     h += '<table><tr><th style="width:42%">' + (R ? "Φάρμακο" : "Από – έως") + "</th><th>Δόση</th></tr>";
     sel.forEach((r, k) => {
       const nxt = sel[k + 1], last = k === sel.length - 1;
@@ -1844,7 +1875,7 @@ function doPrint(noPrint) {
     h += "<h3>Τι να προσέξετε</h3><ul>" + P.watch.map(x => "<li>" + x + "</li>").join("") + "</ul>";
     if (P.tests.length) h += "<h3>Εξετάσεις παρακολούθησης</h3><ul>" + P.tests.map(x => "<li>" + x + "</li>").join("") + "</ul>";
   }
-  if (d !== "res") h += "<p>Μη σταματάτε ποτέ το φάρμακο απότομα. Αν ξεχάσετε μια δόση, ρωτήστε τον γιατρό σας τι να κάνετε.</p>";
+  if (!R) h += "<p>Μη σταματάτε ποτέ το φάρμακο απότομα. Αν ξεχάσετε μια δόση, ρωτήστε τον γιατρό σας τι να κάνετε.</p>";
   h += '<p style="margin-top:32px">Γιατρός: ______________________________ &nbsp;&nbsp; Τηλέφωνο: ________________</p>';
   $("sheet").innerHTML = h;
   if (noPrint !== true) window.print();
@@ -2070,12 +2101,12 @@ BOOK.wyl.hor = p => ({ html: "<h3>Wyllie (κεφ. 64)</h3>" +
 
 function bookSpec(d, p) {
   const s = state.src;
-  if (!s || s === "smpc" || d === "res" || !BOOK[s]) return undefined;
+  if (!s || s === "smpc" || d === "res" || !BOOK[s] || (GEN[d] && GEN[d].cat)) return undefined;
   const f = BOOK[s][d];
   return f ? f(p, $("gReg").value) : null;
 }
 function bookRange(b) {
-  if (!b || b.same || b.html || b.err) return null;
+  if (!b || b.same || b.html || b.err || b.once) return null;
   return { unit: b.kg ? "mg/kg" : "mg", lo: b.lo, hi: b.hi, max: b.max, maxMg: b.maxMg, maxNote: b.maxNote,
     noTitr: b.noTitr, step: b.stepTxt || (b.noTitr ? (b.noTitrTxt || "η πηγή δεν δίνει σχήμα τιτλοποίησης· δες SmPC ή την άλλη πηγή") : "+" + fmt(b.step, 2) + (b.kg ? " mg/kg/ημέρα" : " mg/ημέρα") + " ανά " + (b.every === 1 ? "ημέρα" : b.every + " ημέρες")) };
 }
@@ -2121,9 +2152,11 @@ function specRender(p, F, n, s, title) {
   if (s.cite) h += '<p class="note">' + s.cite + "</p>";
   if (s.notes) h += s.notes.filter(Boolean).map(x => '<p class="note">' + x + "</p>").join("");
   if (s.html) return h + s.html;
+  if (s.kg === false && !s.once && p.w < 20 && s.goal) h += '<p class="warn">Η πηγή δίνει σταθερή δόση σε mg, χωρίς βάρος. Για ' + fmt(p.w) + " kg η δόση " + fmt(s.goal, 1) + " mg/ημέρα αντιστοιχεί σε " + fmt(s.goal / p.w, 2) + " mg/kg/ημέρα.</p>";
+  if (s.once) return h + onceHtml(p, F, s);
   const row = trow(F, p.w), cap = s.cap || s.maxMg || Infinity;
   const goal = p.tgt && !s.tgtDone ? p.tgt : s.goal;
-  if (s.noTitr) h += "<h3>Δόση</h3>" + row("Δόση συντήρησης", fmt(goal, 2) + (s.kg ? " mg/kg/ημέρα" : " mg/ημέρα"), Math.min(s.kg ? goal * p.w : goal, cap), n) + '<p class="dur">' + s.tsrc + "</p>";
+  if (s.noTitr) h += "<h3>Δόση</h3>" + row(s.rowT || "Δόση συντήρησης", fmt(goal, 2) + (s.kg ? " mg/kg/ημέρα" : " mg/ημέρα"), Math.min(s.kg ? goal * p.w : goal, cap), n) + '<p class="dur">' + s.tsrc + "</p>";
   else { const o = { kg: s.kg, w: p.w, start: s.start, step: s.step, every: s.every, goal: Math.max(goal, s.start), cap: cap, n: n, row: row, src: s.tsrc, t1: s.t1, n1: s.n1 };
     titrDefaults(o); h += "<h3>Σχήμα</h3>" + titrRows(o); }
   return h;
@@ -2134,7 +2167,7 @@ function mkGen(d) {
     tgtMg(p) { const s = this.spec(p, $("gReg").value); return !!(s && s.kg === false); },
     render(p, F, n) {
       const reg = $("gReg").value, s = this.spec(p, reg);
-      let h = specRender(p, F, n, s, this.title + (this.regs ? " · " + this.regs[reg].toLowerCase() : ""));
+      let h = specRender(p, F, n, s, this.title + (this.regs ? " · " + (this.regKeep ? this.regs[reg] : this.regs[reg].toLowerCase()) : ""));
       if (this.extra) h += this.extra(p);
       h += det("Ανεπιθύμητες ενέργειες", this.ae);
       h += det("Τι παρακολουθώ", this.mon);
@@ -2335,10 +2368,317 @@ Object.assign(PARENT, {
   vit: { ae: ["Συνήθως καλά ανεκτό."], watch: ["Νέες κρίσεις ή αλλαγή συμπεριφοράς: επικοινωνήστε."], tests: ["Όπως σας είπαμε, ανάλογα με το μεταβολικό νόσημα."] }
 });
 
+
+/* ======================= Ημικρανία (v4.2): θεραπεία κρίσης και πρόληψη ======================= */
+/* Πηγές: Nelson Textbook of Pediatrics 22η έκδ. (2024), κεφ. 635, Πίνακας 635.10 (σ. 3646–3647)·
+   Fenichel's Clinical Pediatric Neurology 8η έκδ. (2019), κεφ. 3 (σ. 82–84)· SmPC (emc) και FDA όπου υπάρχουν. */
+const NEL = "Nelson Textbook of Pediatrics, 22η έκδ. (2024), κεφ. 635, Πίνακας 635.10 (σ. 3646–3647)";
+const FEN = "Fenichel’s Clinical Pediatric Neurology, 8η έκδ. (2019), κεφ. 3 (σ. 82–84)";
+const SRCREG = { nel: "Nelson 2024", fen: "Fenichel 2019" };
+const GRCHK = '<span class="warn">Επιβεβαίωσε τις μορφές που κυκλοφορούν στην Ελλάδα.</span>';
+function isAcute(d) { return d === "res" || !!(GEN[d] && GEN[d].acute); }
+/* Μία δόση (κρίση): mg ανά δόση, ml ή ολόκληρες μονάδες· αλλιώς sachets (κανόνας της σελίδας). */
+function onceRow(title, sub, mg, F, dayV, daySub) {
+  let pv, ps = "";
+  if (!F || (!F.liq && !F.units)) pv = fmt(mg, 1) + " mg";
+  else if (F.liq) {
+    const st = typeof F.step === "function" ? F.step(mg / F.conc) : F.step, v = roundTo(mg / F.conc, st), mgv = v * F.conc;
+    pv = fmt(mg, 1) + " mg"; ps = fmt(v, 2) + " ml" + (Math.abs(mgv - mg) > Math.max(0.5, mg * 0.005) ? " (= " + fmt(mgv, 1) + " mg)" : "");
+  } else {
+    const c = combo(mg, F.units, F.mode || "near");
+    if (c && Math.abs(c.sum - mg) <= mg * 0.1 + 1e-9) { pv = fmt(c.sum, 1) + " mg"; ps = c.text + (Math.abs(c.sum - mg) > 0.05 ? " · υπολογ. " + fmt(mg, 1) + " mg" : ""); }
+    else if (!F.noSplit) { const sm = sachetMg(mg); pv = "Sachets " + fmt(sm, 1) + " mg"; ps = SACH_S + " · υπολογ. " + fmt(mg, 1) + " mg"; }
+    else { pv = '<span class="err">Δεν βγαίνει με ολόκληρες μονάδες</span>'; ps = "υπολογ. " + fmt(mg, 1) + " mg"; }
+  }
+  return phase(title, sub, "κρίση", pv, ps, dayV, daySub, "");
+}
+/* spec με once:true → { dose, kg, maxDose, maxDay, maxDayMg, rep, alt:[{t, mg}] } */
+function onceCalc(s, w) {
+  const per = Math.min(s.kg ? s.dose * w : s.dose, s.maxDose || Infinity);
+  const day = s.maxDay != null ? Math.min(s.kg ? s.maxDay * w : s.maxDay, s.maxDayMg || Infinity) : (s.maxDayMg || null);
+  return { per, day };
+}
+function onceHtml(p, F, s) {
+  const c = onceCalc(s, p.w);
+  const sub = s.kg ? fmt(s.dose, 2) + " mg/kg" + (s.maxDose && s.dose * p.w > s.maxDose ? " · έως " + fmt(s.maxDose, 1) + " mg ανά δόση" : "") : "";
+  const dv = c.day != null ? fmt(c.day, 1) + " mg" : "—";
+  const ds = (s.kg && s.maxDay != null ? fmt(s.maxDay, 2) + " mg/kg/ημέρα" + (s.maxDayMg && s.maxDay * p.w > s.maxDayMg ? " · έως " + fmt(s.maxDayMg, 0) + " mg" : "") : "") + (s.nMax ? (s.kg && s.maxDay != null ? "<br>" : "") + s.nMax : "");
+  let h = "<h3>Δόση στην κρίση</h3>" + onceRow(s.rowT || "Δόση στην κρίση", sub, c.per, F, dv, ds);
+  if (s.alt) s.alt.forEach(a => { h += onceRow(a.t, a.sub || "", a.mg, F, a.day != null ? fmt(a.day, 1) + " mg" : dv, a.ds || ""); });
+  if (s.rep) h += '<p class="dur"><strong>Επανάληψη:</strong> ' + s.rep + "</p>";
+  if (s.tsrc) h += '<p class="dur">' + s.tsrc + "</p>";
+  return h;
+}
+function onceSummary(p, s) {
+  const c = onceCalc(s, p.w), mgf = x => fmt(x, Number.isInteger(x) ? 0 : Math.abs(x * 10 - Math.round(x * 10)) > 1e-6 ? 2 : 1);
+  return '<p><strong>Για ' + fmt(p.w) + ' kg</strong></p><p>Δόση στην κρίση: ' + (s.kg ? fmt(s.dose, 2) + " mg/kg = " : "") + "<b>" + mgf(c.per) + " mg</b>" + (s.alt ? " (ή " + s.alt.map(a => mgf(a.mg) + " mg").join(", ") + ")" : "") + ".</p>" +
+    (s.rep ? "<p>Επανάληψη: " + s.rep.replace(/\.$/, "") + ".</p>" : "") +
+    "<p>Μέγιστο 24ώρου: " + (c.day != null ? "<b>" + mgf(c.day) + " mg</b>" + (s.nMax ? " (" + s.nMax.replace(/\.$/, "") + ")" : "") : (s.nMax || "η πηγή δεν ορίζει")) + ".</p>";
+}
+/* Πρωτόκολλο ΤΕΠ: γραμμή ενδοφλέβιου φαρμάκου με ml για δεδομένη περιεκτικότητα */
+function ivRow(t, mgkg, max, w, conc, concTxt, note) {
+  const mg = Math.min(mgkg * w, max || Infinity);
+  return phase(t, fmt(mgkg, 2) + " mg/kg" + (max ? " · έως " + fmt(max, 1) + " mg" : ""), "iv", fmt(mg, 2) + " mg", conc ? fmt(mg / conc, 2) + " ml" : "", conc ? concTxt : "—", note || "", "");
+}
+
+/* ---- Θεραπεία κρίσης ---- */
+GEN.ibu = mkGen({ name: "Ibuprofen", title: "Ibuprofen", cat: "migA", acute: true, noTarget: true, regKeep: true, regLabel: "Πηγή",
+  regs: { smpc: "SmPC", nel: "Nelson 2024", fen: "Fenichel 2019" },
+  forms: { s20: { label: "Πόσιμο εναιώρημα 100 mg/5 ml", liq: true, conc: 20, step: 0.25 }, s40: { label: "Πόσιμο εναιώρημα 200 mg/5 ml", liq: true, conc: 40, step: 0.25 }, tab: { label: "Δισκία 200 / 400 mg", units: [200, 400], mode: "near" } }, freqs: [1], defFreq: 1,
+  spec: (p, reg) => {
+    if (p.ageM < 3 || p.w < 5) return { err: "Το SmPC δεν δίνει δόση κάτω των 3 μηνών ή κάτω των 5 kg." };
+    const big = p.y >= 12 || p.w > 40;
+    const base = { once: true, kg: !big, dose: big ? 400 : 10, maxDose: 400, maxDay: big ? null : 30, maxDayMg: 1200, nMax: big ? "έως 3 δόσεις, τουλάχιστον 4 ώρες μεταξύ τους" : "3–4 δόσεις ανά 6–8 ώρες, τουλάχιστον 4 ώρες μεταξύ τους",
+      rep: "αν χρειαστεί, κάθε 6–8 ώρες (τουλάχιστον 4 ώρες). Nelson: όχι περισσότερο από 2–3 φορές την εβδομάδα (κεφαλαλγία από υπερβολική χρήση φαρμάκων)." };
+    if (reg === "nel") return Object.assign(base, big ? {} : { dose: 10 }, { cite: "Πηγή: " + NEL + ": 7,5–10 mg/kg ανά δόση.", tsrc: "Nelson: 7,5–10 mg/kg ανά δόση· η σελίδα δείχνει 10 mg/kg. Μέγιστο 24ώρου και διαστήματα από το SmPC." });
+    if (reg === "fen") return Object.assign(base, big ? {} : { dose: 10 }, { cite: "Πηγή: " + FEN + ": ibuprofen ή naproxen 10 mg/kg νωρίς στην κρίση.", tsrc: "Fenichel: 10 mg/kg όσο νωρίτερα στην κρίση· το φάρμακο να υπάρχει στο σπίτι και στο σχολείο. Μέγιστο 24ώρου από το SmPC." });
+    return Object.assign(base, { cite: big ? SMPC("Ibuprofen 200 mg Tablets", 101276, "02/05/2025") + " Από 12 ετών: 200–400 mg έως 3 φορές την ημέρα, όχι πάνω από 1200 mg/24ωρο." : SMPC("Boots Ibuprofen 3 Months Plus 100 mg/5 ml", 5162, "02/01/2025") + " 20–30 mg/kg/ημέρα σε δόσεις ανά 6–8 ώρες.",
+      tsrc: big ? "SmPC: 1–2 δισκία 200 mg έως 3 φορές την ημέρα, τουλάχιστον 4 ώρες μεταξύ τους." : "SmPC: 20–30 mg/kg/ημέρα, δόσεις ανά 6–8 ώρες. Η δόση 10 mg/kg ανά λήψη είναι το 30 mg/kg/ημέρα σε 3 δόσεις (ίδια με Nelson, Fenichel). Ο πίνακας του SmPC ανά ηλικία δίνει περίπου 7–10 mg/kg." });
+  },
+  ae: ["Δυσπεψία, κοιλιακό άλγος, ναυτία. Σπάνια: γαστρεντερική αιμορραγία, έλκος.", "Νεφρική βλάβη (ιδίως με αφυδάτωση: σε έμετο, πρόσεξε την ενυδάτωση).", "Βρογχόσπασμος σε ευαίσθητους (άσθμα με ευαισθησία στην ασπιρίνη), αντιδράσεις υπερευαισθησίας."],
+  mon: ["<strong>Συχνότητα χρήσης:</strong> πάνω από 2–3 φορές την εβδομάδα προκαλεί κεφαλαλγία από υπερβολική χρήση φαρμάκων (Nelson). Τότε σκέψου προφύλαξη.", "Ημερολόγιο κεφαλαλγίας."],
+  care: ["Αντένδειξη: ενεργό έλκος ή αιμορραγία, σοβαρή καρδιακή, νεφρική ή ηπατική ανεπάρκεια, ιστορικό βρογχόσπασμου με ΜΣΑΦ (SmPC 4.3)."],
+  adult: "200–400 mg έως 3 φορές την ημέρα, έως 1200 mg/24ωρο χωρίς συνταγή (SmPC)." });
+
+GEN.par = mkGen({ name: "Παρακεταμόλη", title: "Παρακεταμόλη", cat: "migA", acute: true, noTarget: true,
+  forms: { s24: { label: "Πόσιμο εναιώρημα 120 mg/5 ml", liq: true, conc: 24, step: 0.25 }, s50: { label: "Πόσιμο εναιώρημα 250 mg/5 ml", liq: true, conc: 50, step: 0.25 }, tab: { label: "Δισκία 500 mg", units: [500], mode: "near" } }, freqs: [1], defFreq: 1,
+  spec: p => p.ageM < 2 ? { err: "Τα SmPC δεν δίνουν δόση κάτω των 2 μηνών." } : ({ once: true, kg: true, dose: 15, maxDose: 1000, maxDay: 60, maxDayMg: p.w > 50 ? 4000 : p.w > 33 ? 3000 : 2000,
+    nMax: "έως 4 δόσεις, τουλάχιστον 4 ώρες μεταξύ τους",
+    rep: "αν χρειαστεί, κάθε 4–6 ώρες, έως 4 δόσεις το 24ωρο.",
+    cite: "Δόση ανά κιλό: " + NEL + " (15 mg/kg/δόση) και " + FEN + " (15 mg/kg). Τα πόσιμα SmPC του ΗΒ (π.χ. Calpol, emc 260) δίνουν δόσεις ανά ηλικία· το SmPC της ενδοφλέβιας (emc 100803) δίνει 15 mg/kg ανά δόση άνω των 10 kg, έως 60 mg/kg/ημέρα (έως 2 g μέχρι 33 kg, 3 g μέχρι 50 kg).",
+    tsrc: "Nelson: η αποτελεσματικότητα στην ημικρανία είναι περιορισμένη· Fenichel: πρώτη γραμμή μαζί με ibuprofen. Τα όρια του 24ώρου είναι από τα SmPC." }),
+  ae: ["Σπάνια: εξάνθημα, θρομβοπενία.", "Υπερδοσολογία: ηπατική νέκρωση, που μπορεί να είναι θανατηφόρα (Nelson)."],
+  mon: ["<strong>Άθροισμα όλων των σκευασμάτων</strong> με παρακεταμόλη μέσα στο 24ωρο.", "Συχνότητα χρήσης (κεφαλαλγία από υπερβολική χρήση φαρμάκων)."],
+  care: ["Χαμηλότερο μέγιστο σε ηπατική νόσο, υποσιτισμό, αφυδάτωση (SmPC)."],
+  adult: "500–1000 mg ανά 4–6 ώρες, έως 4 g/24ωρο (SmPC)." });
+
+function triptanCommon(o) {
+  return Object.assign({ cat: "migA", acute: true, noTarget: true, regKeep: true, regLabel: "Πηγή", freqs: [1], defFreq: 1,
+    ae: ["Κόπωση, υπνηλία, ζάλη, ναυτία.", "Αίσθημα σφιξίματος ή βάρους στον λαιμό, στο θώρακα, στη γνάθο και στα δάχτυλα, μυρμηγκιάσματα, εξάψεις (Nelson: από την αγγειοσύσπαση· βοηθά η καλή ενυδάτωση).", "Ρινικό: διαταραχή γεύσης, ερεθισμός μύτης."],
+    mon: ["<strong>Όχι πάνω από 4–6 κρίσεις τον μήνα</strong> με τριπτάνη (Nelson): κίνδυνος κεφαλαλγίας από υπερβολική χρήση φαρμάκων.", "Αν δεν απαντά σε μία τριπτάνη, αξίζει δοκιμή άλλης (Nelson).", "Αρτηριακή πίεση."],
+    care: ["Αντένδειξη: ισχαιμική καρδιοπάθεια, ΑΕΕ/TIA, μέτρια ή σοβαρή υπέρταση, σοβαρή ηπατική ανεπάρκεια· όχι μαζί με εργοταμίνη, DHE ή άλλη τριπτάνη μέσα στο 24ωρο (SmPC 4.3).", "Σύνδρομο σεροτονίνης με SSRI ή SNRI (SmPC 4.4).", "Όχι για προφύλαξη. Δεύτερη δόση μόνο αν η πρώτη βοήθησε και ο πόνος επανήλθε."] }, o);
+}
+GEN.sum = mkGen(triptanCommon({ name: "Sumatriptan (Imigran)", title: "Sumatriptan",
+  regs: { smpc: "SmPC (ρινικό 10 mg)", nel: "Nelson 2024", fen: "Fenichel 2019" },
+  forms: { nas: { label: "Ρινικό εκνέφωμα 10 / 20 mg", units: [10, 20], mode: "near", noSplit: true }, tab: { label: "Δισκία 50 / 100 mg", units: [50, 100], mode: "near", noSplit: true }, sc: { label: "Υποδόρια ένεση 6 mg", units: [6], mode: "near", noSplit: true } },
+  spec: (p, reg) => {
+    const f = $("gForm").value;
+    if (reg === "smpc") {
+      if (f !== "nas") return { err: "Το SmPC δεν συνιστά δισκία sumatriptan κάτω των 18 ετών (emc 3355: η αποτελεσματικότητα στις ηλικίες 10–17 δεν αποδείχθηκε). Για εφήβους 12–17 ετών το SmPC δίνει μόνο το ρινικό 10 mg. Για δισκία ή υποδόρια διάλεξε Nelson ή Fenichel." };
+      if (p.y < 12) return { err: "Το SmPC (Imigran ρινικό, emc 2214) δεν το συνιστά κάτω των 12 ετών. Τα βιβλία (Nelson, Fenichel) δεν δίνουν ηλικιακό όριο." };
+      return { once: true, kg: false, dose: 10, maxDayMg: 20, nMax: "έως 2 δόσεις, τουλάχιστον 2 ώρες μεταξύ τους", rep: "μόνο αν η πρώτη δόση βοήθησε και ο πόνος επανήλθε, τουλάχιστον 2 ώρες μετά. Αν η πρώτη δεν βοήθησε, όχι δεύτερη για την ίδια κρίση.",
+        cite: SMPC("Imigran 10 mg Nasal Spray", 2214, "15/10/2025") + " Έφηβοι 12–17 ετών: 10 mg σε ένα ρουθούνι, με σύσταση ειδικού.", tsrc: "SmPC: έφηβοι 12–17 ετών 10 mg (ενήλικες 20 mg)." };
+    }
+    if (p.y < 6) return { err: "Τα βιβλία δεν δίνουν δόση τριπτάνης για αυτή την ηλικία. Η μικρότερη εγκεκριμένη ηλικία για τριπτάνη είναι τα 6 έτη (rizatriptan, FDA)." };
+    const off = "Οι τριπτάνες δεν έχουν εγκριθεί από το FDA για παιδιά (Fenichel)· η χρήση είναι εκτός ένδειξης.";
+    if (reg === "nel") return f === "tab" ? { once: true, kg: false, dose: 50, alt: [{ t: "Εναλλακτικά", mg: 25 }, { t: "Εναλλακτικά", mg: 100 }], maxDayMg: null, rep: "τουλάχιστον 2 ώρες μετά, αν ο πόνος επανέλθει (SmPC ενηλίκων).", off, cite: "Πηγή: " + NEL + ": από το στόμα 25, 50 ή 100 mg· ρινικό 10 mg· υποδόρια 6 mg.", tsrc: "Nelson: δεν δίνει βάρος ή ηλικία για κάθε δόση." }
+      : f === "sc" ? { once: true, kg: false, dose: 6, rep: "κατά SmPC ενηλίκων.", off, cite: "Πηγή: " + NEL + ": υποδόρια 6 mg." }
+      : { once: true, kg: false, dose: 10, rep: "τουλάχιστον 2 ώρες μετά, αν ο πόνος επανέλθει.", maxDayMg: 20, off, cite: "Πηγή: " + NEL + ": ρινικό 10 mg." };
+    return f === "tab" ? { once: true, kg: false, dose: 50, alt: [{ t: "Εναλλακτικά", mg: 100 }], off, cite: "Πηγή: " + FEN + ": από το στόμα 50–100 mg.", rep: "κατά SmPC ενηλίκων, τουλάχιστον 2 ώρες μετά." }
+      : f === "sc" ? { once: true, kg: false, dose: 3, alt: [{ t: "Εναλλακτικά", mg: 6 }], off, cite: "Πηγή: " + FEN + ": υποδόρια 3–6 mg, όταν ο έμετος δεν επιτρέπει λήψη από το στόμα." }
+      : { once: true, kg: false, dose: 5, alt: [{ t: "Εναλλακτικά", mg: 20 }], off, cite: "Πηγή: " + FEN + ": ρινικό 5 ή 20 mg (ανεκτό, αποτελεσματικότερο από εικονικό φάρμακο, συνιστάται).", notes: ["Το ρινικό 5 mg δεν βγαίνει από εκνέφωμα 10 / 20 mg."] };
+  },
+  adult: "Από το στόμα 50 mg (ορισμένοι 100 mg), έως 300 mg/24ωρο· ρινικό 20 mg, έως 2 δόσεις/24ωρο (SmPC)." }));
+
+GEN.zol = mkGen(triptanCommon({ name: "Zolmitriptan (Zomig)", title: "Zolmitriptan",
+  regs: { fda: "FDA (ρινικό, από 12 ετών)", nel: "Nelson 2024" },
+  forms: { nas: { label: "Ρινικό εκνέφωμα 2,5 / 5 mg", units: [2.5, 5], mode: "near", noSplit: true }, tab: { label: "Δισκία ή διασπειρόμενα 2,5 / 5 mg", units: [2.5, 5], mode: "near", noSplit: true } },
+  spec: (p, reg) => {
+    const f = $("gForm").value, uk = "Το SmPC του ΗΒ (Zomig δισκία, emc 1372) δεν το συνιστά κάτω των 18 ετών: η αποτελεσματικότητα στους 12–17 ετών δεν αποδείχθηκε.";
+    if (reg === "fda") {
+      if (f !== "nas") return { err: "Το FDA εγκρίνει μόνο το ρινικό από 12 ετών. " + uk };
+      if (p.y < 12) return { err: "Το FDA (Zomig ρινικό) το εγκρίνει από 12 ετών." };
+      return { once: true, kg: false, dose: 2.5, alt: [{ t: "Μέγιστη εφάπαξ δόση", mg: 5 }], maxDayMg: 10, nMax: "τουλάχιστον 2 ώρες μεταξύ των δόσεων", rep: "αν η κρίση δεν υποχώρησε σε 2 ώρες ή επανήλθε, νέα δόση τουλάχιστον 2 ώρες μετά.",
+        cite: FDA("Zomig nasal spray", "2438c223") + " Από 12 ετών: έναρξη 2,5 mg, μέγιστη εφάπαξ δόση 5 mg, έως 10 mg/24ωρο.", notes: [uk] };
+    }
+    if (p.y < 6) return { err: "Το Nelson δεν δίνει ηλικία για τα δισκία· το ρινικό το αναφέρει από 12 ετών. Η μικρότερη εγκεκριμένη ηλικία για τριπτάνη είναι τα 6 έτη (rizatriptan, FDA)." };
+    return { once: true, kg: false, dose: 2.5, alt: [{ t: "Εναλλακτικά", mg: 5 }], maxDayMg: 10, rep: "τουλάχιστον 2 ώρες μετά (SmPC).", off: "Εκτός SmPC κάτω των 18 ετών.",
+      cite: "Πηγή: " + NEL + ": από το στόμα 2,5 ή 5 mg· ρινικό 5 mg από 12 ετών (εγκεκριμένο από FDA).", notes: [uk] };
+  },
+  adult: "2,5 mg (ή 5 mg), δεύτερη δόση τουλάχιστον 2 ώρες μετά, έως 10 mg/24ωρο (SmPC)." }));
+
+GEN.riz = mkGen(triptanCommon({ name: "Rizatriptan (Maxalt)", title: "Rizatriptan",
+  regs: { fda: "FDA (6–17 ετών)", fen: "Fenichel 2019" },
+  forms: { tab: { label: "Δισκία ή διασπειρόμενα 5 / 10 mg", units: [5, 10], mode: "near", noSplit: true } },
+  spec: (p, reg) => {
+    const uk = "Το SmPC του ΗΒ (emc 13362) δεν δίνει δοσολογία κάτω των 18 ετών.";
+    if (reg === "fda") {
+      if (p.y < 6) return { err: "Το FDA (Maxalt) το εγκρίνει από 6 ετών." };
+      return { once: true, kg: false, dose: p.w < 40 ? 5 : 10, maxDayMg: p.w < 40 ? 5 : 10, nMax: "1 δόση", rep: "η ασφάλεια και η αποτελεσματικότητα περισσότερων από 1 δόσης μέσα σε 24 ώρες στις ηλικίες 6–17 δεν έχουν τεκμηριωθεί (FDA).",
+        cite: FDA("Maxalt", "007b4644") + " 6–17 ετών: κάτω των 40 kg 5 mg, από 40 kg 10 mg.", notes: [uk, "Με προπρανολόλη: στους ενήλικες μόνο 5 mg (FDA 2.4, SmPC). Δόσεις τουλάχιστον 2 ώρες μετά την προπρανολόλη."] };
+    }
+    if (p.y < 6) return { err: "Το FDA το εγκρίνει από 6 ετών· το Fenichel δεν δίνει ηλικία." };
+    return { once: true, kg: false, dose: p.w < 40 ? 5 : 10, alt: [{ t: "Εναλλακτικά", mg: p.w < 40 ? 10 : 5 }], rep: "κατά FDA, 1 δόση στο 24ωρο στα παιδιά.", off: "Εκτός SmPC κάτω των 18 ετών.", cite: "Πηγή: " + FEN + ": rizatriptan 5–10 mg.", notes: [uk] };
+  },
+  adult: "10 mg, δεύτερη δόση τουλάχιστον 2 ώρες μετά, έως 2 δόσεις/24ωρο· με προπρανολόλη 5 mg (SmPC)." }));
+
+GEN.alm = mkGen(triptanCommon({ name: "Almotriptan (Almogran)", title: "Almotriptan",
+  regs: { fda: "FDA (12–17 ετών)", nel: "Nelson 2024" },
+  forms: { tab: { label: "Δισκία 6,25 / 12,5 mg", units: [6.25, 12.5], mode: "near", noSplit: true } },
+  spec: (p, reg) => {
+    if (p.y < 12) return { err: "Το FDA το εγκρίνει από 12 ετών· το Nelson το αναφέρει για 12–17 ετών." };
+    return reg === "fda" ? { once: true, kg: false, dose: 12.5, alt: [{ t: "Χαμηλότερη δόση", mg: 6.25 }], maxDayMg: 25, nMax: "2 δόσεις", rep: "αν ο πόνος επανέλθει, τουλάχιστον 2 ώρες μετά· το όφελος δεύτερης δόσης όταν η πρώτη δεν βοήθησε δεν έχει τεκμηριωθεί.",
+      cite: FDA("almotriptan", "6fa380c4") + " Ενήλικες και έφηβοι 12–17 ετών: 6,25 ή 12,5 mg, έως 25 mg/24ωρο." }
+      : { once: true, kg: false, dose: 12.5, maxDayMg: 25, rep: "τουλάχιστον 2 ώρες μετά (FDA).", cite: "Πηγή: " + NEL + ": 12,5 mg (12–17 ετών, εγκεκριμένο από FDA)." };
+  },
+  adult: "12,5 mg, δεύτερη δόση τουλάχιστον 2 ώρες μετά, έως 25 mg/24ωρο." }));
+
+/* Σοβαρή, παρατεταμένη κρίση στα ΤΕΠ: Nelson Πίνακας 635.10 «Severe intractable» και Fenichel σ. 83 */
+GEN.mte = mkGen({ name: "Σοβαρή κρίση ημικρανίας (ΤΕΠ)", title: "Σοβαρή κρίση ημικρανίας στο νοσοκομείο", cat: "migA", acute: true, noTarget: true, regKeep: true, regLabel: "Πηγή",
+  regs: { nel: "Nelson 2024", fen: "Fenichel 2019" }, forms: {}, freqs: [1], defFreq: 1,
+  spec: (p, reg) => {
+    const w = p.w, preg = p.y >= 12 ? "<p class=\"note\">Κορίτσια άνω των 12 ετών: τεστ κύησης πριν από DHE (Fenichel).</p>" : "";
+    const epi = '<p class="note"><strong>Μετοκλοπραμίδη:</strong> το SmPC την αντενδείκνυει στην επιληψία και κάτω του 1 έτους, και στα παιδιά την εγκρίνει μόνο για ναυτία από χημειοθεραπεία ή μετεγχειρητική (0,1–0,15 mg/kg, έως 0,5 mg/kg/ημέρα, έως 5 ημέρες· emc 6213).</p>';
+    const dhe = w < 40 || (reg === "fen" && p.y < 9);
+    if (reg === "fen") return { off: "Όλα εκτός ένδειξης για ημικρανία στα παιδιά.", cite: "Πηγή: " + FEN + " (πρωτόκολλο για ΤΕΠ και νοσοκομείο).",
+      html: "<h3>Βήματα (Fenichel)</h3>" +
+        ivRow("1. Προχλωρπεραζίνη IV", 0.15, 10, w, 12.5, "φύσιγγα 12,5 mg/ml", "") +
+        phase("2. DHE IV, αν δεν υποχωρήσει πλήρως", p.y < 9 ? "κάτω των 9 ετών" : "από 9 ετών", "iv", (p.y < 9 ? "0,5" : "1") + " mg", "", "επανάληψη ανά 6–8 ώρες", "", "") +
+        ivRow("3. Valproate IV, αν αποτύχει η DHE: εφόδου", 15, null, w, 100, "100 mg/ml", "μετά 5 mg/kg κάθε 8 ώρες = " + fmt(5 * w, 0) + " mg") + preg +
+        '<p class="note">Fenichel: πρόσθετα, προμεθαζίνη ορθικά 12,5–25 mg ή προχλωρπεραζίνη ενέσιμη 5–10 mg όταν ο έμετος εμποδίζει τη λήψη από το στόμα (καταστολή σε περίπου 90%). DHE ρινικό ή ενέσιμο 0,5–1 mg, υποδόριο sumatriptan 3–6 mg.</p>' + epi };
+    return { off: "Όλα εκτός ένδειξης για ημικρανία στα παιδιά.", cite: "Πηγή: " + NEL + ", «Severe intractable».",
+      html: "<h3>Φάρμακα (Nelson)</h3>" +
+        ivRow("Προχλωρπεραζίνη IV", 0.15, 10, w, 12.5, "φύσιγγα 12,5 mg/ml", "Nelson: ίσως πιο αποτελεσματική με κετορολάκη και ενυδάτωση· προσοχή στο άσθμα") +
+        ivRow("Μετοκλοπραμίδη IV", 0.2, 10, w, 5, "φύσιγγα 5 mg/ml", p.ageM < 12 ? '<span class="bad">Αντένδειξη κάτω του 1 έτους (SmPC)</span>' : "") +
+        ivRow("Κετορολάκη IV", 0.5, 15, w, 30, "φύσιγγα 30 mg/ml", "το SmPC (Toradol, emc 14193) δεν τη συνιστά κάτω των 16 ετών") +
+        ivRow("Valproate IV", 15, 1000, w, 100, "100 mg/ml", "όχι σε ηπατική νόσο") +
+        phase("DHE IV", dhe ? "κάτω των 40 kg" : "από 40 kg", "iv", (dhe ? "0,5" : "1") + " mg", "", "κάθε 8 ώρες", "ρινικό 0,5–1 mg ανά δόση (0,5 mg ανά ψεκασμό)", "") + preg +
+        '<p class="note">Παρενέργειες (Nelson): προχλωρπεραζίνη και μετοκλοπραμίδη, ακαθησία, δυστονία, υπνηλία· κετορολάκη, γαστρεντερικές διαταραχές και αιμορραγία· valproate, ναυτία, θρομβοπενία· DHE, ναυτία, έμετος, αγγειοσύσπαση, φλεβίτιδα. Η DHE δεν δίνεται αν έχει ληφθεί τριπτάνη μέσα στο 24ωρο (SmPC τριπτανών 4.3).</p>' + epi };
+  },
+  ae: ["Αντιντοπαμινεργικά (προχλωρπεραζίνη, μετοκλοπραμίδη): οξεία δυστονία, ακαθησία, υπνηλία.", "Κετορολάκη: γαστρεντερική αιμορραγία, νεφρική βλάβη.", "DHE: ναυτία, έμετος, αγγειοσύσπαση."],
+  mon: ["Αρτηριακή πίεση, ενυδάτωση.", "Εξωπυραμιδικά συμπτώματα για 24 ώρες μετά από αντιντοπαμινεργικό."],
+  care: ["Η σελίδα δεν αντικαθιστά το πρωτόκολλο του νοσοκομείου.", "Έλεγξε την περιεκτικότητα της φύσιγγας που έχεις· τα ml βγαίνουν για τις περιεκτικότητες που γράφονται."] });
+
+/* ---- Πρόληψη ---- */
+GEN.prp = mkGen({ name: "Προπρανολόλη (Inderal)", title: "Προπρανολόλη", cat: "migP", regKeep: true, regLabel: "Πηγή",
+  regs: { smpc: "SmPC", nel: "Nelson 2024", fen: "Fenichel 2019" },
+  forms: { tab: { label: "Δισκία 10 / 40 mg", units: [10, 40], mode: "near" } }, freqs: [2, 3], defFreq: 3,
+  spec: (p, reg) => {
+    if (reg === "nel") return { kg: false, start: 10, step: 10, every: 7, goal: 30, lo: 30, hi: 60, max: null, n1: 1, cite: "Πηγή: " + NEL + ": 10–20 mg ×3· έναρξη 10 mg/24ωρο, αύξηση 10 mg ανά εβδομάδα.", tsrc: "Nelson: έναρξη 10 mg/ημέρα, +10 mg ανά εβδομάδα, συντήρηση 10–20 mg ×3 (30–60 mg/ημέρα). Η σελίδα σταματά στα 30 mg· για υψηλότερη δόση γράψε στόχο. Αντένδειξη: άσθμα, κατάθλιψη." };
+    if (reg === "fen") return { kg: true, start: 1, step: 0.5, every: 7, goal: 2, lo: 1, hi: 2, max: null, cite: "Πηγή: " + FEN + ": 2 mg/kg/ημέρα σε 3 δόσεις· έναρξη 1 mg/kg/ημέρα.", tsrc: "Fenichel: έναρξη 1 mg/kg/ημέρα (η κατάθλιψη εξαρτάται από τη δόση και μικρότερες δόσεις μπορεί να αρκούν), στόχος 2 mg/kg/ημέρα σε 3 δόσεις. Το βήμα (+0,5 mg/kg/ημέρα ανά εβδομάδα) είναι προεπιλογή της σελίδας, γιατί το βιβλίο δεν το δίνει." };
+    if (p.y < 12) return { kg: false, noTitr: true, goal: 20 * state.gFreq, lo: 40, hi: 60, max: 60, noTitrTxt: "το SmPC δίνει σταθερή δόση 20 mg ×2 ή ×3, χωρίς τιτλοποίηση", cite: SMPC("Inderal 10 mg", 12858, "26/04/2022") + " Ημικρανία, κάτω των 12 ετών: 20 mg 2 ή 3 φορές την ημέρα.", tsrc: "SmPC: 20 mg ×2 ή ×3, χωρίς σχήμα τιτλοποίησης." };
+    return { kg: false, start: 80, step: 80, every: 7, goal: 80, lo: 80, hi: 160, max: null, cite: SMPC("Inderal 10 mg", 12858, "26/04/2022") + " Από 12 ετών όπως οι ενήλικες: 40 mg ×2–3, αύξηση κατά το ίδιο ποσό ανά εβδομάδα· συνήθης δόση 80–160 mg/ημέρα.", tsrc: "SmPC: έναρξη 40 mg ×2 ή ×3, αύξηση κατά 40 mg ανά λήψη ανά εβδομάδα, ανάλογα με την ανταπόκριση· επαρκής απάντηση συνήθως με 80–160 mg/ημέρα. Η σελίδα υπολογίζει με 40 mg ×2." };
+  },
+  ae: ["Κόπωση, ψυχρά άκρα, βραδυκαρδία, υπόταση, ζάλη, λήθαργος (Nelson).", "Διαταραχές ύπνου, εφιάλτες, κατάθλιψη (Fenichel: δοσοεξαρτώμενη, συχνός λόγος να μη χρησιμοποιείται στα παιδιά), δυσανεξία στην άσκηση.", "Βρογχόσπασμος. Υπογλυκαιμία, ιδίως σε νηστεία."],
+  mon: ["<strong>Σφύξεις και αρτηριακή πίεση</strong> πριν από κάθε αύξηση.", "<strong>Διάθεση</strong> (κατάθλιψη).", "Ημερολόγιο κεφαλαλγίας: εκτίμηση μετά από 2–3 μήνες στη δόση-στόχο.", "Τα επίπεδα στο αίμα δεν βοηθούν (Fenichel)."],
+  care: ["Αντένδειξη: άσθμα ή βρογχόσπασμος, βραδυκαρδία, κολποκοιλιακός αποκλεισμός, υπόταση, τάση για υπογλυκαιμία (παρατεταμένη νηστεία), μεταβολική οξέωση (SmPC 4.3)· Fenichel: άσθμα και διαβήτης.", "Μη διακοπή απότομα: Fenichel, επανεμφάνιση κεφαλαλγιών μετά από 6–12 μήνες θεραπείας.", "Rizatriptan: μόνο 5 mg, τουλάχιστον 2 ώρες μετά (SmPC rizatriptan).", "Το βραδείας αποδέσμευσης χρειάζεται κατά ένα τρίτο μεγαλύτερη δόση (Fenichel)."],
+  adult: "Ημικρανία: 40 mg ×2–3, αύξηση ανά εβδομάδα, συνήθως 80–160 mg/ημέρα (SmPC)." });
+
+GEN.ami = mkGen({ name: "Αμιτριπτυλίνη (Saroten)", title: "Αμιτριπτυλίνη", cat: "migP", regKeep: true, regLabel: "Πηγή",
+  regs: { nel: "Nelson 2024", fen: "Fenichel 2019" },
+  forms: { tab: { label: "Δισκία 10 / 25 mg", units: [10, 25], mode: "near" }, sol: { label: "Πόσιμο διάλυμα 10 mg/5 ml", liq: true, conc: 2, step: 0.25 } }, freqs: [1, 2], defFreq: 1,
+  spec: (p, reg) => {
+    const off = "Το SmPC (emc 2457, 23/11/2026) δεν τη συνιστά κάτω των 18 ετών και την <strong>αντενδείκνυει κάτω των 6 ετών</strong>· στους ενήλικες έχει ένδειξη προφύλαξης ημικρανίας (έναρξη 10–25 mg το βράδυ, +10–25 mg ανά 3–7 ημέρες, 25–75 mg/ημέρα).";
+    const u6 = p.y < 6 ? ['<span class="bad">Κάτω των 6 ετών: αντένδειξη κατά το SmPC.</span>'] : [];
+    if (reg === "fen") return { kg: true, start: 0.25, step: 0.25, every: 14, goal: 0.5, lo: 0.5, hi: 1, max: 1, maxMg: 50, cap: 50, off, t1: "", notes: u6, cite: "Πηγή: " + FEN + ": 0,5–1 mg/kg έως 50 mg το βράδυ.", tsrc: "Fenichel: 0,5–1 mg/kg έως 50 mg, το βράδυ. Το βήμα (+0,25 mg/kg ανά 2 εβδομάδες) είναι από το Nelson. Η νορτριπτυλίνη προκαλεί λιγότερη καταστολή." };
+    return { kg: true, start: 0.25, step: 0.25, every: 14, goal: 1, lo: 1, hi: 1, max: null, off, notes: u6, cite: "Πηγή: " + NEL + ": 1 mg/kg/ημέρα, αύξηση 0,25 mg/kg ανά 2 εβδομάδες.", tsrc: "Nelson: στόχος 1 mg/kg/ημέρα, αύξηση κατά 0,25 mg/kg ανά 2 εβδομάδες· η πρωινή υπνηλία μειώνεται αν δίνεται με το βραδινό φαγητό. Η έναρξη 0,25 mg/kg/ημέρα είναι το πρώτο βήμα του σχήματος." };
+  },
+  ae: ["Υπνηλία, ξηροστομία, δυσκοιλιότητα, σύγχυση (Nelson), αύξηση βάρους, ζάλη.", "Διαταραχές καρδιακής αγωγής, παράταση QT, αρρυθμίες (SmPC 4.4).", "Αυτοκτονικός ιδεασμός σε νέους (SmPC 4.4)."],
+  mon: ["<strong>ΗΚΓ πριν από την έναρξη</strong> (QTc), ιδίως σε καρδιοπάθεια ή φάρμακα που παρατείνουν το QT. Το SmPC συνιστά προσοχή σε βραδυκαρδία και παράταση QT· δεν ορίζει συχνότητα.", "<strong>Διάθεση και αυτοκτονικός ιδεασμός.</strong>", "Ημερολόγιο κεφαλαλγίας."],
+  care: ["Αντένδειξη: πρόσφατο έμφραγμα, κολποκοιλιακός αποκλεισμός ή αρρυθμία, συγχορήγηση MAO αναστολέων, σοβαρή ηπατική νόσος, <strong>ηλικία κάτω των 6 ετών</strong> (SmPC 4.3).", "Σε κεφαλαλγία από υπερβολική χρήση φαρμάκων, βραδινή αμιτριπτυλίνη 0,5–1 mg/kg έως 50 mg βοηθά τη μετάβαση χωρίς αναλγητικά (Fenichel).", "Διακοπή σταδιακά."],
+  adult: "Προφύλαξη ημικρανίας: έναρξη 10–25 mg το βράδυ, +10–25 mg ανά 3–7 ημέρες, συνήθως 25–75 mg/ημέρα (SmPC)." });
+
+GEN.cyp = mkGen({ name: "Κυπροεπταδίνη (Periactin)", title: "Κυπροεπταδίνη", cat: "migP",
+  forms: { tab: { label: "Δισκία 4 mg", units: [4], mode: "near" }, syr: { label: "Σιρόπι 2 mg/5 ml", liq: true, conc: 0.4, step: 0.25 } }, freqs: [2, 3], defFreq: 2,
+  spec: p => {
+    if (p.y < 2) return { err: "Το FDA δεν δίνει δόση κάτω των 2 ετών (αντένδειξη στα νεογνά)." };
+    const mx = p.y < 7 ? 12 : p.y < 15 ? 16 : 32;
+    return { kg: true, noTitr: true, goal: 0.2, lo: 0.2, hi: 0.4, max: 0.5, maxMg: mx, cap: mx, noTitrTxt: "το Nelson δεν δίνει σχήμα τιτλοποίησης· η σελίδα δείχνει το κατώτερο όριο, γράψε στόχο για άλλη δόση",
+      off: "Η ένδειξη του FDA είναι αλλεργικές καταστάσεις (2–6 ετών 2 mg ×2–3, έως 12 mg/ημέρα· 7–14 ετών 4 mg ×2–3, έως 16 mg/ημέρα· περίπου 0,25 mg/kg/ημέρα). Η προφύλαξη ημικρανίας είναι εκτός ένδειξης.",
+      cite: "Πηγή: " + NEL + ": 0,2–0,4 mg/kg/ημέρα σε 2 δόσεις, μέγιστο 0,5 mg/kg/ημέρα. Όρια σε mg από FDA (DailyMed 029ed3b6).",
+      tsrc: "Nelson: 0,2–0,4 mg/kg/ημέρα σε 2 λήψεις, μέγιστο 0,5 mg/kg/24ωρο· προτιμάται σε παιδιά που δεν καταπίνουν χάπια, όχι καλά ανεκτή στους εφήβους. Fenichel: ελάχιστα καλύτερη από το εικονικό φάρμακο σε ελεγχόμενες μελέτες. Το βιβλίο δεν δίνει σχήμα τιτλοποίησης." };
+  },
+  ae: ["Υπνηλία, παχύρρευστες βρογχικές εκκρίσεις (Nelson).", "Αύξηση όρεξης και βάρους.", "Αντιχολινεργικά: ξηροστομία, δυσκοιλιότητα. Στα μικρά παιδιά, διέγερση."],
+  mon: ["Βάρος.", "Ημερολόγιο κεφαλαλγίας."],
+  care: ["Αντένδειξη στα νεογνά και με MAO αναστολείς (FDA)."],
+  adult: "4–20 mg/ημέρα (αλλεργία, FDA), έως 0,5 mg/kg/ημέρα." });
+
+GEN.flu = mkGen({ name: "Φλουναριζίνη (Sibelium)", title: "Φλουναριζίνη", cat: "migP", regKeep: true, regLabel: "Πηγή",
+  regs: { nel: "Nelson 2024", fen: "Fenichel 2019" },
+  forms: { cap: { label: "Καψάκια 5 mg", units: [5], mode: "near" } }, freqs: [1], defFreq: 1,
+  spec: (p, reg) => ({ kg: false, start: 5, step: 5, every: 28, goal: 5, lo: 5, hi: 10, max: 10, t1: ", το βράδυ",
+    off: "Δεν βρέθηκε προσβάσιμο SmPC (δεν κυκλοφορεί στο ΗΒ και στις ΗΠΑ). Δοσολογία από τα βιβλία· έλεγξε το ελληνικό SmPC.",
+    cite: reg === "fen" ? "Πηγή: " + FEN.replace("κεφ. 3 (σ. 82–84)", "κεφ. 10 (επεισοδιακή αταξία)") + ": 5–10 mg/ημέρα, εναλλακτική όταν δεν είναι ανεκτή η ακεταζολαμίδη." : "Πηγή: " + NEL + ": 5 mg το βράδυ, αύξηση έως 10 mg (κυκλοφορεί στην Ευρώπη).",
+    tsrc: (reg === "fen" ? "Fenichel: 5–10 mg/ημέρα." : "Nelson: 5 mg το βράδυ, μπορεί να αυξηθεί σε 10 mg το βράδυ.") + " Το διάστημα πριν από την αύξηση (4 εβδομάδες) είναι προεπιλογή της σελίδας. Βάλε στόχο 10 mg για το σχήμα αύξησης." }),
+  ae: ["Κεφαλαλγία, λήθαργος, ζάλη (Nelson).", "Τις υπόλοιπες ανεπιθύμητες ενέργειες δες στο ελληνικό SmPC (δεν ήταν προσβάσιμο από εδώ)."],
+  mon: ["Βάρος, διάθεση.", "Ημερολόγιο κεφαλαλγίας."],
+  care: ["Χωρίς προσβάσιμο SmPC: οι αντενδείξεις να ελεγχθούν στο ελληνικό SmPC."] });
+
+GEN.tpmm = mkGen({ name: "Topiramate για ημικρανία", title: "Topiramate (προφύλαξη ημικρανίας)", cat: "migP", regKeep: true, regLabel: "Πηγή",
+  regs: { fda: "FDA (από 12 ετών)", nel: "Nelson 2024", fen: "Fenichel 2019" },
+  forms: { tab: { label: "Δισκία 25 / 50 / 100 mg", units: [25, 50, 100], mode: "down" }, cap: { label: "Καψάκια 15 / 25 mg", units: [15, 25], mode: "down" } }, freqs: [2], defFreq: 2,
+  spec: (p, reg) => {
+    const uk = "Το SmPC του ΗΒ (emc 100613) δεν το συνιστά για ημικρανία στα παιδιά. Στα κορίτσια και τις γυναίκες αναπαραγωγικής ηλικίας να εξετάζονται εναλλακτικές και να επανεκτιμάται κάθε χρόνο (πρόγραμμα πρόληψης κύησης).";
+    if (reg === "fda") { if (p.y < 12) return { err: "Το FDA το εγκρίνει για ημικρανία από 12 ετών. " + uk };
+      return { kg: false, start: 25, step: 25, every: 7, goal: 100, lo: 100, hi: 100, max: null, n1: 1, t1: ", το βράδυ", cite: FDA("Topamax", "21628112") + " Από 12 ετών: 100 mg/ημέρα σε 2 δόσεις.", notes: [uk], tsrc: "FDA (Πίνακας 3): εβδομάδα 1 25 mg το βράδυ, εβδομάδα 2 25 mg ×2, εβδομάδα 3 25 mg πρωί και 50 mg βράδυ, εβδομάδα 4 50 mg ×2. Μεγαλύτερα διαστήματα αν χρειαστεί." }; }
+    if (reg === "fen") return { kg: false, start: 25, step: 25, every: 7, goal: 50, lo: 50, hi: 100, max: null, n1: 1, t1: ", το βράδυ", off: "Εκτός ένδειξης κάτω των 12 ετών.", notes: [uk], cite: "Πηγή: " + FEN + ": στα παιδιά 50–100 mg ημερησίως, σε 1 ή 2 δόσεις.", tsrc: "Fenichel: 50–100 mg/ημέρα· προτιμά topiramate σε υπέρβαρα παιδιά. Το σχήμα αύξησης (+25 mg ανά εβδομάδα) είναι από το FDA." };
+    return { kg: false, start: 25, step: 25, every: 14, goal: 100, lo: 100, hi: 200, max: null, n1: 1, t1: ", το βράδυ", off: p.y < 12 ? "Το Nelson το αναφέρει για 12–17 ετών." : "", notes: [uk], cite: "Πηγή: " + NEL + ": 100–200 mg σε 2 δόσεις (12–17 ετών), αργή αύξηση σε 12–16 εβδομάδες.", tsrc: "Nelson: αργή αύξηση σε 12–16 εβδομάδες έως 100–200 mg/ημέρα. Το βήμα (+25 mg ανά 2 εβδομάδες) είναι προεπιλογή της σελίδας που ταιριάζει με αυτή τη διάρκεια." };
+  },
+  ae: ["Κόπωση, νευρικότητα (Nelson), μυρμηγκιάσματα, απώλεια όρεξης και βάρους, δυσκολία συγκέντρωσης ή λόγου.", "Μεταβολική οξέωση, νεφρολιθίαση, ολιγοϊδρωσία με υπερθερμία, οξύ γλαύκωμα κλειστής γωνίας.", "Τερατογόνο (σχιστίες, μικρό βάρος γέννησης)."],
+  mon: ["<strong>Διττανθρακικά</strong> στην έναρξη και περιοδικά (SmPC).", "Βάρος, ενυδάτωση, εφίδρωση το καλοκαίρι.", "Ημερολόγιο κεφαλαλγίας."],
+  care: ["Διακοπή σταδιακά: στις μελέτες ημικρανίας μείωση 25–50 mg ανά εβδομάδα (SmPC).", "Κορίτσια: συζήτηση αντισύλληψης, ετήσια επανεκτίμηση."],
+  adult: "25 mg το βράδυ, +25 mg ανά εβδομάδα έως 100 mg/ημέρα σε 2 δόσεις (SmPC ενηλίκων)." });
+
+GEN.vpam = mkGen({ name: "Valproate για ημικρανία", title: "Valproate (προφύλαξη ημικρανίας)", cat: "migP", regKeep: true, regLabel: "Πηγή",
+  regs: { nel: "Nelson 2024", fen: "Fenichel 2019" },
+  forms: { sol: { label: "Πόσιμο διάλυμα 200 mg/ml", liq: true, conc: 200, step: 0.05 }, gr: { label: "Γαστροανθεκτικά δισκία 200 / 500 mg", units: [200, 500], mode: "near", noSplit: true } }, freqs: [2, 3], defFreq: 2,
+  spec: (p, reg) => {
+    const off = "Η προφύλαξη ημικρανίας δεν είναι ένδειξη του Depakine. Στα κορίτσια ισχύει το πρόγραμμα πρόληψης κύησης· Fenichel: προσοχή στις έφηβες λόγω τερατογένεσης.";
+    return reg === "fen" ? { kg: false, noTitr: true, goal: 500, lo: 500, hi: 1000, max: null, off, noTitrTxt: "το Fenichel δεν δίνει σχήμα τιτλοποίησης", cite: "Πηγή: " + FEN + ": valproate 250–500 mg ×2.", tsrc: "Fenichel: 250–500 mg ×2· το προτιμά σε λιποβαρή παιδιά ή με διπολικά στοιχεία. Χωρίς σχήμα τιτλοποίησης στο βιβλίο· αυξήσεις όπως στην επιληψία." }
+      : { kg: true, start: 5, step: 5, every: 14, goal: 20, lo: 20, hi: 20, max: null, off, cite: "Πηγή: " + NEL + ": 20 mg/kg/24ωρο, έναρξη 5 mg/kg/24ωρο, +5 mg/kg ανά 2 εβδομάδες.", tsrc: "Nelson: έναρξη 5 mg/kg/ημέρα, +5 mg/kg/ημέρα ανά 2 εβδομάδες έως 20 mg/kg/ημέρα." };
+  },
+  ae: ["Ναυτία, αύξηση βάρους, τρόμος, τριχόπτωση.", "Παγκρεατίτιδα, θανατηφόρος ηπατοτοξικότητα (Nelson), θρομβοπενία, υπεραμμωνιαιμία.", "Τερατογόνο."],
+  mon: ["Ηπατικά, γενική αίματος πριν και στους πρώτους 6 μήνες (SmPC Depakine).", "Βάρος. Ημερολόγιο κεφαλαλγίας."],
+  care: ["Όλες οι προφυλάξεις του Depakine ισχύουν (δες το φάρμακο Valproate στην ενότητα επιληψίας)."] });
+
+GEN.levm = mkGen({ name: "Levetiracetam για ημικρανία", title: "Levetiracetam (προφύλαξη ημικρανίας)", cat: "migP",
+  forms: { sol: { label: "Πόσιμο διάλυμα 100 mg/ml", liq: true, conc: 100, step: 0.1 }, tab: { label: "Δισκία 250 / 500 / 1000 mg", units: [250, 500, 1000], mode: "near" } }, freqs: [2], defFreq: 2,
+  spec: p => ({ kg: true, start: 20, step: 20, every: 14, goal: 20, lo: 20, hi: 60, max: 60, maxMg: 3000, cap: 3000, off: "Η προφύλαξη ημικρανίας δεν είναι ένδειξη του SmPC.",
+    cite: "Πηγή: " + NEL + ": 20–60 mg/kg σε 2 δόσεις, έναρξη 20 mg/kg, αύξηση ανά 2 εβδομάδες.", tsrc: "Nelson: έναρξη 20 mg/kg/ημέρα σε 2 δόσεις, αύξηση ανά 2 εβδομάδες έως 20–60 mg/kg/ημέρα. Το βήμα (+20 mg/kg) και το όριο 3000 mg/ημέρα είναι από το SmPC της επιληψίας. Βάλε στόχο για σχήμα αυξήσεων." }),
+  ae: ["Ευερεθιστότητα, κόπωση (Nelson), υπνηλία.", "Αλλαγές συμπεριφοράς και διάθεσης."],
+  mon: ["Συμπεριφορά, διάθεση.", "Ημερολόγιο κεφαλαλγίας."] });
+
+GEN.gbpm = mkGen({ name: "Gabapentin για ημικρανία", title: "Gabapentin (προφύλαξη ημικρανίας)", cat: "migP",
+  forms: { cap: { label: "Καψάκια 100 / 300 / 400 mg", units: [100, 300, 400], mode: "near" }, tab: { label: "Δισκία 600 / 800 mg", units: [600, 800], mode: "near" } }, freqs: [2, 3], defFreq: 2,
+  spec: p => ({ kg: false, start: 300, step: 300, every: 7, goal: 900, lo: 900, hi: 1800, max: null, n1: 1, off: "Η προφύλαξη ημικρανίας δεν είναι ένδειξη του SmPC.",
+    cite: "Πηγή: " + NEL + ": 900–1800 mg σε 2 δόσεις, έναρξη 300 mg, +300 mg ανά εβδομάδα.", tsrc: "Nelson: έναρξη 300 mg, +300 mg ανά εβδομάδα, συντήρηση 900–1800 mg/ημέρα σε 2 δόσεις. Δεν δίνει ηλικία ή βάρος." }),
+  ae: ["Υπνηλία, κόπωση, επιθετικότητα, αύξηση βάρους (Nelson).", "Ζάλη, αταξία."],
+  mon: ["Συμπεριφορά.", "Νεφρική λειτουργία (η δόση μειώνεται σε νεφρική ανεπάρκεια, SmPC)."] });
+
+function suppSpec(o) { return Object.assign({ noTitr: true, noTitrTxt: "δεν χρειάζεται τιτλοποίηση κατά την πηγή", off: "Συμπλήρωμα· όχι φάρμακο με SmPC." }, o); }
+GEN.rib = mkGen({ name: "Ριβοφλαβίνη (B2)", title: "Ριβοφλαβίνη", cat: "migP", forms: { mg: { label: "Σε mg (σκεύασμα της επιλογής σου)" } }, freqs: [1], defFreq: 1,
+  spec: p => suppSpec({ kg: false, goal: 50, lo: 50, hi: 400, max: 400, rowT: "Κατώτερη δόση του εύρους", cite: "Πηγή: " + NEL + ": 50–400 mg ημερησίως.", tsrc: "Nelson: 50–400 mg/ημέρα, χωρίς διαχωρισμό ανά ηλικία. Βάλε στόχο σε mg/ημέρα για άλλη δόση." }),
+  ae: ["Έντονα κίτρινα ούρα, πολυουρία, διάρροια (Nelson)."], mon: ["Ημερολόγιο κεφαλαλγίας: εκτίμηση μετά από 3 μήνες."] });
+GEN.mag = mkGen({ name: "Μαγνήσιο", title: "Μαγνήσιο", cat: "migP", forms: { mg: { label: "Σε mg (σκεύασμα της επιλογής σου)" } }, freqs: [3], defFreq: 3,
+  spec: p => suppSpec({ kg: true, goal: 9, lo: 9, hi: 9, max: null, cite: "Πηγή: " + NEL + ": 9 mg/kg σε 3 δόσεις.", tsrc: "Nelson: 9 mg/kg/ημέρα σε 3 δόσεις. Το βιβλίο δεν λέει αν πρόκειται για στοιχειακό μαγνήσιο ή για το άλας· έλεγξε το σκεύασμα." }),
+  ae: ["Διάρροια ή μαλακά κόπρανα (Nelson)."], mon: ["Νεφρική λειτουργία (σε νεφρική ανεπάρκεια κίνδυνος υπερμαγνησιαιμίας)."] });
+GEN.q10 = mkGen({ name: "Συνένζυμο Q10", title: "Συνένζυμο Q10", cat: "migP", forms: { mg: { label: "Σε mg (σκεύασμα της επιλογής σου)" } }, freqs: [1, 2], defFreq: 1,
+  spec: p => suppSpec({ kg: true, goal: 1, lo: 1, hi: 3, max: null, rowT: "Κατώτερη δόση του εύρους", cite: "Πηγή: " + NEL + ": 1–3 mg/kg/ημέρα.", tsrc: "Nelson: 1–3 mg/kg/ημέρα· λιποδιαλυτό, να περιέχει λίγη βιταμίνη Ε για την απορρόφηση. Στα μιτοχονδριακά νοσήματα το Fenichel δίνει 10–20 mg/kg/ημέρα (άλλη ένδειξη)." }),
+  ae: ["Δεν έχουν αναφερθεί ανεπιθύμητες ενέργειες (Nelson)."], mon: ["Ημερολόγιο κεφαλαλγίας."] });
+
+Object.assign(PARENT, {
+  ibu: { ae: ["Στομαχόπονος, ναυτία."], watch: ["Δίνεται με φαγητό ή γάλα.", "Επανάληψη μετά από 6–8 ώρες, έως 3 δόσεις το 24ωρο.", "Όχι πάνω από 2–3 ημέρες την εβδομάδα: πιο συχνή χρήση φέρνει περισσότερους πονοκεφάλους.", "Σε έμετο ή αφυδάτωση: πολλά υγρά."], tests: [] },
+  par: { ae: ["Σπάνια εξάνθημα."], watch: ["Επανάληψη μετά από 4–6 ώρες, έως 4 δόσεις το 24ωρο.", "Μη δίνετε άλλο σκεύασμα με παρακεταμόλη την ίδια ημέρα.", "Όχι πάνω από 2–3 ημέρες την εβδομάδα."], tests: [] },
+  sum: { ae: ["Σφίξιμο ή βάρος στον λαιμό ή στο στήθος, μυρμηγκιάσματα, κούραση, πικρή γεύση (ρινικό)."], watch: ["Δίνεται όσο πιο νωρίς στον πονοκέφαλο.", "Δεύτερη δόση μόνο αν η πρώτη βοήθησε και ο πόνος γύρισε, τουλάχιστον 2 ώρες μετά.", "Όχι πάνω από 4 κρίσεις τον μήνα χωρίς να το πείτε στον γιατρό.", "Πόνος στο στήθος που δεν περνά: επικοινωνήστε άμεσα."], tests: [] },
+  prp: { ae: ["Κούραση, κρύα χέρια και πόδια, ζάλη, κακός ύπνος ή εφιάλτες, πιο αργός σφυγμός."], watch: ["Βήχας με σφύριγμα ή δύσπνοια: επικοινωνήστε άμεσα.", "Μην το δίνετε αν το παιδί δεν τρώει για πολλές ώρες (κίνδυνος υπογλυκαιμίας).", "Θλίψη ή αλλαγή διάθεσης: πείτε το στον γιατρό.", "Κρατήστε ημερολόγιο πονοκεφάλων."], tests: ["Σφύξεις και πίεση στις επισκέψεις."] },
+  ami: { ae: ["Νύστα το πρωί, ξηροστομία, δυσκοιλιότητα, αύξηση βάρους."], watch: ["Δίνεται το βράδυ, με το βραδινό φαγητό.", "Αίσθημα παλμών ή λιποθυμία: επικοινωνήστε άμεσα.", "Αλλαγή διάθεσης ή σκέψεις αυτοτραυματισμού: επικοινωνήστε άμεσα.", "Φυλάξτε το μακριά από τα παιδιά (επικίνδυνο σε κατάποση)."], tests: ["Καρδιογράφημα πριν από την έναρξη."] },
+  cyp: { ae: ["Νύστα, περισσότερη όρεξη και βάρος."], watch: ["Κρατήστε ημερολόγιο πονοκεφάλων."], tests: [] },
+  flu: { ae: ["Νύστα, αύξηση βάρους, κούραση."], watch: ["Δίνεται το βράδυ.", "Θλίψη ή ασυνήθιστες κινήσεις: πείτε το στον γιατρό."], tests: [] },
+  tpmm: { ae: ["Μυρμηγκιάσματα, λιγότερη όρεξη, κούραση, δυσκολία συγκέντρωσης."], watch: ["Πολλά υγρά, ιδίως το καλοκαίρι (λιγότερος ιδρώτας, πέτρες στα νεφρά).", "Πόνος στα μάτια ή θολή όραση: επικοινωνήστε άμεσα."], tests: ["Διττανθρακικά στο αίμα."] },
+  vpam: { ae: ["Ναυτία, αύξηση βάρους, τρέμουλο, τριχόπτωση."], watch: ["Κοιλιακός πόνος, έμετοι, κίτρινο δέρμα ή μώλωπες: επικοινωνήστε άμεσα."], tests: ["Ηπατικά και γενική αίματος."] },
+  levm: { ae: ["Ευερεθιστότητα, κούραση."], watch: ["Αλλαγές συμπεριφοράς: πείτε το στον γιατρό."], tests: [] },
+  gbpm: { ae: ["Νύστα, κούραση, αύξηση βάρους."], watch: ["Επιθετικότητα: πείτε το στον γιατρό."], tests: [] },
+  rib: { ae: ["Έντονα κίτρινα ούρα (αναμενόμενο, αβλαβές)."], watch: ["Κρατήστε ημερολόγιο πονοκεφάλων."], tests: [] },
+  mag: { ae: ["Μαλακά κόπρανα ή διάρροια."], watch: ["Κρατήστε ημερολόγιο πονοκεφάλων."], tests: [] },
+  q10: { ae: ["Συνήθως καλά ανεκτό."], watch: ["Δίνεται με φαγητό που έχει λίπος."], tests: [] }
+});
+PARENT.zol = PARENT.riz = PARENT.alm = PARENT.sum;
+
 /* ---------- Σύνοψη για το συγκεκριμένο παιδί: τιτλοποίηση, θεραπευτικό εύρος, μέγιστο ---------- */
 function drugSummary(d, p) {
   if (d === "res") return "";
   const D = GEN[d];
+  if (D && D.acute) { const s = D.spec(p, $("gReg").value); return s && s.once && !s.err ? '<div class="sum">' + onceSummary(p, s) + "</div>" : ""; }
   if (D && D.summary && !BOOKR) return '<div class="sum">' + D.summary(p) + "</div>";
   const r = BOOKR || (D ? D.range(p) : rangeCore(d, p));
   if (!r) return "";
@@ -2369,6 +2709,7 @@ function liquidConc(d) {
 function checkDose(p) {
   const d = state.drug;
   if (d === "res") return '<p class="note">Ο έλεγχος δόσης δεν αφορά τα φάρμακα rescue. Επίλεξε «Σχήμα δόσης».</p>';
+  if (isAcute(d)) return '<p class="note">Ο έλεγχος δόσης αφορά θεραπεία συντήρησης. Για θεραπεία κρίσης επίλεξε «Σχήμα δόσης».</p>';
   const bk = bookSpec(d, p), r = bookRange(bk) || (GEN[d] ? GEN[d].range(p) : rangeCore(d, p));
   const SRC = bk ? SRC_NAME[state.src] : "SmPC";
   const conc = liquidConc(d);
@@ -2420,6 +2761,7 @@ function setupGen(d) {
     const reg = $("gReg"); reg.innerHTML = "";
     if (D.regs) for (const k in D.regs) { const o = document.createElement("option"); o.value = k; o.textContent = D.regs[k]; reg.appendChild(o); }
     $("gRegBox").classList.toggle("hidden", !D.regs);
+    $("gRegLabel").textContent = D.regLabel || "Ένδειξη";
     const fm = $("gForm"); fm.innerHTML = "";
     for (const k in D.forms) { const o = document.createElement("option"); o.value = k; o.textContent = D.forms[k].label; fm.appendChild(o); }
     $("gFormBox").classList.toggle("hidden", !Object.keys(D.forms).length);
@@ -2440,7 +2782,7 @@ function render() {
   $("optLev").classList.toggle("hidden", state.drug !== "lev");
   $("optVpa").classList.toggle("hidden", state.drug !== "vpa");
   $("optLtg").classList.toggle("hidden", state.drug !== "ltg");
-  $("srcBox").classList.toggle("hidden", state.drug === "res");
+  $("srcBox").classList.toggle("hidden", state.drug === "res" || !!(GEN[state.drug] && GEN[state.drug].cat));
   setupGen(state.drug);
   $("chkBox").classList.toggle("hidden", !chk);
   $("tgtBox").classList.toggle("hidden", chk);
