@@ -386,7 +386,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Τα σχήματα εκτός SmPC και από βιβλία σημειώνονται με την πηγή τους· επιβεβαίωσέ τα στο βιβλίο. Δεν καλύπτει νεογνά, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 4.4, 25/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Τα σχήματα εκτός SmPC και από βιβλία σημειώνονται με την πηγή τους· επιβεβαίωσέ τα στο βιβλίο. Δεν καλύπτει νεογνά, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 4.5, 25/12/2026.</p>
 </main>
 
 <script>
@@ -2162,7 +2162,7 @@ function bookRange(b) {
 function bookRowFn(d, p) {
   if (GEN[d]) return trow(curForm(d), p.w);
   if (d === "lev") { const F = $("levForm").value === "tab" ? { units: [250, 500, 1000], mode: "near" } : { liq: true, conc: 100, step: p.ageM < 6 ? 0.05 : (p.ageM < 48 ? 0.1 : 0.25) }; return trow(F, p.w); }
-  if (d === "vpa") { const V = VPA_FORMS[$("vpaForm").value]; const F = V.conc ? { liq: true, conc: V.conc, step: 0.05 } : { units: V.units, mode: "near", noSplit: true }; return trow(F, p.w); }
+  if (d === "vpa") { const V = VPA_FORMS[$("vpaForm").value]; const F = V.conc ? { liq: true, conc: V.conc, step: 0.05 } : { units: V.units, mode: "near", noSplit: true, strict: "άλλη μορφή ή πόσιμο διάλυμα" }; return trow(F, p.w); }
   return trow(null, p.w);
 }
 function bookFreq(d) { return GEN[d] ? state.gFreq : d === "vpa" ? state.vpaFreq : 2; }
@@ -2682,7 +2682,7 @@ GEN.tpmm = mkGen({ name: "Topiramate για ημικρανία", title: "Topiram
 
 GEN.vpam = mkGen({ name: "Valproate για ημικρανία", title: "Valproate (προφύλαξη ημικρανίας)", cat: "migP", regKeep: true, regLabel: "Πηγή",
   regs: { nel: "Nelson 2024", fen: "Fenichel 2019" },
-  forms: { sol: { label: "Πόσιμο διάλυμα 200 mg/ml", liq: true, conc: 200, step: 0.05 }, gr: { label: "Γαστροανθεκτικά δισκία 200 / 500 mg", units: [200, 500], mode: "near", noSplit: true } }, freqs: [2, 3], defFreq: 2,
+  forms: { sol: { label: "Πόσιμο διάλυμα 200 mg/ml", liq: true, conc: 200, step: 0.05 }, gr: { label: "Γαστροανθεκτικά δισκία 200 / 500 mg", units: [200, 500], mode: "near", noSplit: true, strict: "χρησιμοποίησε πόσιμο διάλυμα" } }, freqs: [2, 3], defFreq: 2,
   spec: (p, reg) => {
     const off = "Η προφύλαξη ημικρανίας δεν είναι ένδειξη του Depakine. Στα κορίτσια ισχύει το πρόγραμμα πρόληψης κύησης· Fenichel: προσοχή στις έφηβες λόγω τερατογένεσης.";
     return reg === "fen" ? { kg: false, noTitr: true, goal: 500, lo: 500, hi: 1000, max: null, off, noTitrTxt: "το Fenichel δεν δίνει σχήμα τιτλοποίησης", cite: "Πηγή: " + FEN + ": valproate 250–500 mg ×2.", tsrc: "Fenichel: 250–500 mg ×2· το προτιμά σε λιποβαρή παιδιά ή με διπολικά στοιχεία. Χωρίς σχήμα τιτλοποίησης στο βιβλίο· αυξήσεις όπως στην επιληψία." }
