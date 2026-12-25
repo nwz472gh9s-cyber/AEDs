@@ -386,7 +386,7 @@
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Τα σχήματα εκτός SmPC και από βιβλία σημειώνονται με την πηγή τους· επιβεβαίωσέ τα στο βιβλίο. Δεν καλύπτει νεογνά, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 4.3.2, 25/12/2026.</p>
+  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Τα σχήματα εκτός SmPC και από βιβλία σημειώνονται με την πηγή τους· επιβεβαίωσέ τα στο βιβλίο. Δεν καλύπτει νεογνά, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 4.4, 25/12/2026.</p>
 </main>
 
 <script>
@@ -449,9 +449,9 @@ function phase(title, sub, freq, perV, perS, dayV, daySub, cls) {
     perV += '<div class="ml">' + m[1] + " ml</div>"; perS = m[2].replace(/^ · /, "").trim();
     if (fn) {
       const pn = x => Number(String(x).replace(/\./g, "").replace(",", ".")), n = Number(fn[1]), perMl = pn(m[1]);
-      const eq = /\(= ([\d.,]+) mg\)/.exec(m[2]), pm = /^([\d.,]+) mg/.exec(perV), dm = /^([\d.,]+) mg/.exec(dayV);
-      let d = perMl * n, extra = eq ? " (= " + fmt(pn(eq[1]) * n, 0) + " mg)" : "";
-      if (!eq && pm && dm && perMl > 0) { const c = [2.2, 5, 6, 10, 20, 25, 40, 50, 60, 100, 200].reduce((a, b) => Math.abs(b - pn(pm[1]) / perMl) < Math.abs(a - pn(pm[1]) / perMl) ? b : a); d = pn(dm[1]) / c; }
+      const eq = /\(= ([\d.,]+) mg\)/.exec(m[2]);
+      /* ημερήσια ml = ml ανά λήψη × λήψεις (αυτά που πραγματικά δίνονται) */
+      const d = perMl * n, dmg = eq ? pn(eq[1]) * n : 0, extra = eq ? " (= " + fmt(dmg, dmg < 10 ? 1 : 0) + " mg)" : "";
       dayV += '<div class="ml">' + fmt(d, 2) + " ml</div>" + (extra ? '<div class="s">' + extra + "</div>" : "");
     }
   }
@@ -498,7 +498,8 @@ function lev(p) {
   $("levGentleBox").classList.toggle("hidden", !adult);
   /* δισκία: ο πλησιέστερος συνδυασμός ολόκληρων δισκίων 250/500/1000 mg (η χαραγή δεν είναι για ίσες δόσεις, SmPC 3) */
   /* ποτέ πάνω από το μέγιστο του SmPC ανά λήψη */
-  const cap = adult ? 1500 : (infant ? 21 : 30) * p.w;
+  const RL = renal === 0 ? null : (adult ? LEV_RENAL.adult : infant ? LEV_RENAL.inf : LEV_RENAL.child)[renal];
+  const cap = RL ? RL[1] * (adult ? 1 : p.w) : adult ? 1500 : (infant ? 21 : 30) * p.w;
   const tc = mg => { let c = combo(mg, [250, 500, 1000], "near"); if (c && c.sum > cap + 0.5) c = combo(Math.min(mg, cap), [250, 500, 1000], "down"); return c; };
   const R = mg => { if (!tab) return mg; const c = tc(mg); return c && Math.abs(c.sum - mg) <= 0.1 * mg ? c.sum : sachetMg(Math.min(mg, cap)); };
   const PV = mg => (tab && (!tc(mg) || Math.abs(tc(mg).sum - mg) > 0.1 * mg) ? "Sachets " + fmt(R(mg), 0) + " mg" : fmt(R(mg), 0) + " mg");
@@ -511,11 +512,11 @@ function lev(p) {
   if (adult) {
     h += '<p class="note">Βάρος ≥ 50 kg: δόση όπως στους ενήλικες. Δισκία 250, 500, 1000 mg ή διάλυμα 100 mg/ml.</p>';
     if (p.tgt) {
-      const per = p.tgt / 2;
-      let chk = p.tgt < 1000 ? '<span class="warn">Κάτω από τη συνήθη δόση έναρξης (1000 mg/ημέρα)</span>' : p.tgt > 3000 ? '<span class="bad">Πάνω από το μέγιστο του SmPC (3000 mg/ημέρα)</span>' : '<span class="okc">Εντός ορίων SmPC</span>';
+      const fr = RL ? RL[2] : 2, per = RL ? Math.min(p.tgt / fr, RL[1]) : p.tgt / fr, loD = RL ? RL[0] * fr : 1000, hiD = RL ? RL[1] * fr : 3000;
+      let chk = p.tgt < loD ? '<span class="warn">Κάτω από ' + (RL ? "το κατώτερο όριο του SmPC" : "τη συνήθη δόση έναρξης") + " (" + fmt(loD, 0) + " mg/ημέρα)</span>" : p.tgt > hiD ? '<span class="bad">Πάνω από το μέγιστο του SmPC' + (RL ? " για αυτή τη νεφρική λειτουργία" : "") + " (" + fmt(hiD, 0) + " mg/ημέρα)" + (RL ? ". Η δόση περιορίστηκε εκεί." : "") + "</span>" : '<span class="okc">Εντός ορίων SmPC</span>';
       const fast = 1 + 2 * Math.max(0, Math.ceil((per - 500) / 500 - 1e-9)), slow = 1 + 4 * Math.max(0, Math.ceil((per - 500) / 250 - 1e-9));
-      SUP = { mg: R(per), n: 2 }; h += phase("Δόση-στόχος", fmt(p.tgt, 0) + " mg/ημέρα", "×2", PV(per), ml(per), fmt(R(per) * 2, 0) + " mg", chk, "tgt");
-      if (per > 500 && p.tgt <= 3000) h += '<p class="dur">Ο στόχος επιτυγχάνεται από την <strong>εβδομάδα ' + fast + "</strong> (βήματα 500 mg ×2 ανά 2 εβδ.) έως την <strong>εβδομάδα " + slow + "</strong> (βήματα 250 mg ×2 ανά 4 εβδ.).</p>";
+      SUP = { mg: R(per), n: fr }; h += phase("Δόση-στόχος", fmt(p.tgt, 0) + " mg/ημέρα", freqTxt(fr), PV(per), ml(per), fmt(R(per) * fr, 0) + " mg", chk, "tgt");
+      if (!RL && per > 500 && p.tgt <= 3000) h += '<p class="dur">Ο στόχος επιτυγχάνεται από την <strong>εβδομάδα ' + fast + "</strong> (βήματα 500 mg ×2 ανά 2 εβδ.) έως την <strong>εβδομάδα " + slow + "</strong> (βήματα 250 mg ×2 ανά 4 εβδ.).</p>";
     }
     if (renal === 0) {
       h += "<h3>Σχήμα SmPC</h3>";
@@ -544,9 +545,9 @@ function lev(p) {
       const lo = renal === 0 ? s : (infant ? LEV_RENAL.inf : LEV_RENAL.child)[renal][0];
       const hi = renal === 0 ? mx : (infant ? LEV_RENAL.inf : LEV_RENAL.child)[renal][1];
       const fr = renal === 4 ? 1 : 2;
-      const perR = p.tgt * p.w / fr;
+      const perR = (RL ? Math.min(p.tgt / fr, hi) : p.tgt / fr) * p.w;
       let chk;
-      if (p.tgt / fr > hi + 1e-9) chk = '<span class="bad">Πάνω από το μέγιστο του SmPC (' + fmt(hi * fr) + " mg/kg/ημέρα)</span>";
+      if (p.tgt / fr > hi + 1e-9) chk = '<span class="bad">Πάνω από το μέγιστο του SmPC (' + fmt(hi * fr) + " mg/kg/ημέρα)" + (RL ? ". Η δόση περιορίστηκε εκεί." : "") + "</span>";
       else if (p.tgt / fr < lo - 1e-9) chk = '<span class="warn">Κάτω από το κατώτερο όριο του SmPC (' + fmt(lo * fr) + " mg/kg/ημέρα)</span>";
       else chk = '<span class="okc">Εντός ορίων SmPC (' + fmt(lo * fr) + "–" + fmt(hi * fr) + " mg/kg/ημέρα)</span>";
       SUP = { mg: R(perR), n: fr }; h += phase("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", freqTxt(fr), PV(perR), ml(perR) + " · " + fmt(R(perR) / p.w) + " mg/kg", fmt(R(perR) * fr, 0) + " mg", chk, "tgt");
@@ -726,7 +727,7 @@ function ltgDose(daily, div, strengths, vpaStart) {
   if (vpaStart && daily < 1) return { per: '<span class="err">Να μη χορηγηθεί</span>', perS: "υπολογ. " + fmt(daily, 2) + " mg/ημέρα (&lt; 1 mg)", day: "—", daySub: "", freq: "" };
   if (vpaStart && daily < 2) return { per: "2 mg", perS: (strengths.indexOf(2) < 0 ? '<span class="warn">Χρειάζεται δισκίο 2 mg (δεν κυκλοφορεί στην Ελλάδα)</span>' : "υπολογ. " + fmt(daily, 2) + " mg/ημέρα"), day: "1 mg κατά μέσο όρο", daySub: "", freq: "κάθε 2η ημέρα" };
   const exact = daily / div, c = combo(exact, strengths, "down");
-  if (!c || Math.abs(c.sum - exact) > exact * 0.1) { const sm = sachetMg(exact); return { per: "Sachets " + fmt(sm, 1) + " mg", perS: SACH_S + " · υπολογ. " + fmt(exact, 2) + " mg", day: fmt(sm * div, 1) + " mg", daySub: "", freq: freqTxt(div), sum: sm * div }; }
+  if (!c || Math.abs(c.sum - exact) > exact * 0.1) { const sm = sachetMg(exact); return { per: "Sachets " + fmtMg(sm) + " mg", perS: SACH_S + " · υπολογ. " + fmt(exact, 2) + " mg", day: fmtMg(sm * div) + " mg", daySub: "", freq: freqTxt(div), sum: sm * div }; }
   return { per: fmt(c.sum) + " mg", perS: c.text + " · υπολογ. " + fmt(exact, 1) + " mg", day: fmt(c.sum * div) + " mg", daySub: "", freq: freqTxt(div), sum: c.sum * div };
 }
 
@@ -770,14 +771,13 @@ function ltg(p) {
   /* Πρόγραμμα αύξησης προς τον στόχο (ή προς το κατώτερο όριο συντήρησης), ανά 2 εβδομάδες */
   const goal = tgtDay ? Math.min(tgtDay, cap) : mtLo;
   let cur = d34, week = 5, rows = 0, html = "";
-  while (cur < goal - 1e-9 && rows < 30) {
+  while (cur < goal - 1e-9 && rows < 90) {
     cur = Math.min(cur + inc, goal);
     const x = ltgDose(cur, nf, strengths, false);
-    if (rows < 12) html += phase("Εβδομάδα " + week, "υπολογ. " + fmt(cur, 1) + " mg/ημέρα", x.freq, x.per, x.perS, x.day, "");
+    html += phase("Εβδομάδα " + week, "υπολογ. " + fmt(cur, 1) + " mg/ημέρα", x.freq, x.per, x.perS, x.day, "");
     week += 2; rows++;
   }
   if (rows) {
-    if (rows > 12) html += '<p class="note">… και ακόμη ' + (rows - 12) + " βήματα με τον ίδιο ρυθμό.</p>";
     h += "<h3>Αυξήσεις προς " + (tgtDay ? "τον στόχο" : "το κατώτερο όριο συντήρησης") + "</h3>" + html;
   }
   const reach = rows ? 5 + 2 * (rows - 1) : (goal <= d34 + 1e-9 ? 3 : 5);
@@ -815,26 +815,32 @@ function ltg(p) {
 /* ======================= Κοινά εργαλεία για τα υπόλοιπα φάρμακα ======================= */
 /* F: μορφή. Υγρό: {liq:true, conc, step}. Μονάδες: {units:[...], mode:"near"|"down"}. */
 /* Όταν η δόση δεν βγαίνει με ολόκληρες μονάδες: sachets από θρυμματισμένα δισκία/ανοιγμένα καψάκια (παρασκεύασμα φαρμακείου) */
-function sachetMg(mg) { const st = mg < 10 ? 0.5 : mg < 100 ? 1 : 5; return Math.round(mg / st) * st; }
+/* βήμα ώστε η στρογγύλευση να μην αλλάζει τη δόση πάνω από 10% και να μη βγαίνει ποτέ 0 */
+function sachetMg(mg) { const st = mg < 0.5 ? 0.01 : mg < 1 ? 0.05 : mg < 2.5 ? 0.1 : mg < 10 ? 0.5 : mg < 100 ? 1 : 5; return Math.max(st, Math.round(mg / st) * st); }
+function fmtMg(x) { return fmt(x, x < 2.5 ? 2 : 1); }
+/* απόκλιση των ml από τα υπολογισμένα mg που πρέπει να φαίνεται */
+function mlOff(mgv, mg) { return Math.abs(mgv - mg) > Math.max(mg * 0.005, Math.min(0.5, mg * 0.05)); }
 const SACH_S = "sachets από θρυμματισμένα δισκία ή καψάκια (φαρμακείο)";
 function doseRow(title, sub, daily, n, F, w, cls, extra) {
   const per = daily / n;
   if (cls === "tgt") SUP = { mg: per, n: n };
   let pv, ps, dv, ds = "";
-  if (!F || (!F.liq && !F.units)) { pv = fmt(per, 1) + " mg"; ps = ""; dv = fmt(daily, 1) + " mg"; }
+  if (!F || (!F.liq && !F.units)) { pv = fmtMg(per) + " mg"; ps = ""; dv = fmtMg(daily) + " mg"; }
   else if (F.liq) {
     const st = typeof F.step === "function" ? F.step(per / F.conc) : F.step;
     const v = roundTo(per / F.conc, st), mgv = v * F.conc;
-    pv = fmt(per, 1) + " mg";
-    ps = fmt(v, 2) + " ml" + (Math.abs(mgv - per) > Math.max(0.5, per * 0.005) ? " (= " + fmt(mgv, 1) + " mg)" : "");
-    dv = fmt(daily, 1) + " mg";
+    if (v > 0) {
+      pv = fmtMg(per) + " mg";
+      ps = fmt(v, 2) + " ml" + (mlOff(mgv, per) ? " (= " + fmtMg(mgv) + " mg)" : "");
+    } else { pv = '<span class="err">Δεν μετριέται με αυτή τη μορφή</span>'; ps = "υπολογ. " + fmt(per, 3) + " mg"; if (cls === "tgt") SUP = null; }
+    dv = fmtMg(daily) + " mg";
   } else {
     const c = combo(per, F.units, F.mode || "near");
     if ((!c || Math.abs(c.sum - per) > per * 0.1) && !F.noSplit && per > 0) {
-      const sm = sachetMg(per); pv = "Sachets " + fmt(sm, 1) + " mg"; ps = SACH_S + " · υπολογ. " + fmt(per, 1) + " mg"; dv = fmt(sm * n, 1) + " mg"; ds = "= " + fmt(sm * n / w, 2) + " mg/kg/ημέρα";
+      const sm = sachetMg(per); pv = "Sachets " + fmtMg(sm) + " mg"; ps = SACH_S + " · υπολογ. " + fmtMg(per) + " mg"; dv = fmtMg(sm * n) + " mg"; ds = "= " + fmt(sm * n / w, 2) + " mg/kg/ημέρα";
       if (cls === "tgt") SUP = null;
     }
-    else if (!c) { pv = '<span class="err">Δεν βγαίνει με ολόκληρες μονάδες</span>'; ps = "υπολογ. " + fmt(per, 1) + " mg"; dv = "—"; }
+    else if (!c || (F.strict && Math.abs(c.sum - per) > per * 0.1)) { pv = '<span class="err">Δεν βγαίνει με ολόκληρες μονάδες</span>'; ps = "υπολογ. " + fmtMg(per) + " mg" + (F.strict ? " · " + F.strict : ""); dv = "—"; if (cls === "tgt") SUP = null; }
     else { pv = fmt(c.sum, 1) + " mg"; ps = c.text + " · υπολογ. " + fmt(per, 1) + " mg"; dv = fmt(c.sum * n, 1) + " mg"; ds = "= " + fmt(c.sum * n / w, 2) + " mg/kg/ημέρα"; if (Math.abs(c.sum - per) > per * 0.2) ds += '<br><span class="warn">Απέχει &gt; 20% από τον υπολογισμό</span>'; }
   }
   if (extra) ds = extra + (ds ? "<br>" + ds : "");
@@ -871,12 +877,19 @@ function titrRows(o) {
   return h;
 }
 let TITR = null;
+/* s.hard: ανώτατο όριο σε mg/ημέρα. Ο στόχος και η έναρξη σταματούν εκεί, με κόκκινη ένδειξη. */
+function hardGoal(s, goal, p) {
+  if (!s.hard) return { goal: goal, start: s.start, msg: "" };
+  const lim = s.kg ? s.hard / p.w : s.hard, over = goal > lim + 1e-9;
+  return { goal: Math.min(goal, lim), start: Math.min(s.start, lim), msg: over && p.tgt ? '<p class="bad">Ο στόχος (' + fmt(goal, 2) + (s.kg ? " mg/kg/ημέρα" : " mg/ημέρα") + ") ξεπερνά το όριο των " + fmt(s.hard, 1) + " mg/ημέρα. Το σχήμα σταματά εκεί." + (s.hardTxt ? " " + s.hardTxt : "") + "</p>" : "" };
+}
 function chkRange(val, lo, hi, max, unit) {
   if (max != null && val > max + 1e-9) return '<span class="bad">Πάνω από το μέγιστο του SmPC (' + fmt(max, 2) + " " + unit + ")</span>";
   if (hi != null && val > hi + 1e-9) return '<span class="warn">Πάνω από τη συνήθη δόση συντήρησης</span>';
   if (lo != null && val < lo - 1e-9) return '<span class="warn">Κάτω από το συνηθισμένο εύρος</span>';
   return '<span class="okc">Εντός ορίων SmPC</span>';
 }
+function renalOn() { return $("gRenal").checked; }
 function curForm(d) { const D = GEN[d]; if (!D || !D.forms) return null; return D.forms[$("gForm").value] || D.forms[Object.keys(D.forms)[0]]; }
 
 /* Ορισμοί: ui = επιλογές που εμφανίζονται. range(p) = όρια για τον «Έλεγχο τρέχουσας δόσης». */
@@ -898,9 +911,11 @@ GEN.oxc = {
     h += "<h3>Σχήμα SmPC" + (renal ? " (CLcr &lt; 30: μισή δόση έναρξης)" : "") + "</h3>";
     h += doseRow("Εβδομάδα 1", "έναρξη · " + fmt(8 * f) + "–" + fmt(10 * f) + " mg/kg/ημέρα", Math.min(10 * f * p.w, 600 * f), 2, F, p.w);
     const goal = p.tgt ? Math.min(p.tgt, 46) : 30;
-    let cur = 10 * f, wk = 2, rows = 0;
-    while (cur < goal - 1e-9 && rows < 8) { cur = Math.min(cur + 10, goal); h += doseRow("Εβδομάδα " + wk, fmt(cur) + " mg/kg/ημέρα", Math.min(cur * p.w, cap), 2, F, p.w); wk++; rows++; }
-    h += '<p class="dur">Αύξηση έως 10 mg/kg/ημέρα περίπου ανά εβδομάδα' + (renal ? ", τουλάχιστον ανά εβδομάδα και με προσοχή" : "") + ". " + (p.tgt ? "Ο στόχος" : "Η διάμεση δόση συντήρησης (30 mg/kg/ημέρα)") + " επιτυγχάνεται την <strong>εβδομάδα " + (rows + 1) + "</strong>. Συντήρηση 30–46 mg/kg/ημέρα σε περίπου 2 εβδομάδες στις μελέτες. Μέγιστο 46 mg/kg/ημέρα (" + fmt(Math.min(46 * p.w, cap), 0) + " mg).</p>";
+    /* βήμα έως 10 mg/kg/ημέρα και έως 600 mg/ημέρα, πάνω στη δόση που πραγματικά δόθηκε την προηγούμενη εβδομάδα */
+    const goalMg = Math.min(goal * p.w, cap), stepMg = Math.min(10 * p.w, 600);
+    let cur = Math.min(10 * f * p.w, 600 * f), wk = 2, rows = 0;
+    while (cur < goalMg - 1e-6 && rows < 12) { cur = Math.min(cur + stepMg, goalMg); h += doseRow("Εβδομάδα " + wk, fmt(cur / p.w) + " mg/kg/ημέρα", cur, 2, F, p.w); wk++; rows++; }
+    h += '<p class="dur">Αύξηση έως 10 mg/kg/ημέρα (και έως 600 mg/ημέρα) περίπου ανά εβδομάδα' + (renal ? ", τουλάχιστον ανά εβδομάδα και με προσοχή" : "") + ". " + (p.tgt ? "Ο στόχος" : "Η διάμεση δόση συντήρησης (30 mg/kg/ημέρα)") + " επιτυγχάνεται την <strong>εβδομάδα " + (rows + 1) + "</strong>. Συντήρηση 30–46 mg/kg/ημέρα σε περίπου 2 εβδομάδες στις μελέτες. Μέγιστο 46 mg/kg/ημέρα (" + fmt(Math.min(46 * p.w, cap), 0) + " mg).</p>";
     if (F.liq) h += '<p class="note">Η συνταγή του εναιωρήματος γράφεται σε ml, στρογγυλεμένα στο πλησιέστερο 0,5 ml. Ανακίνηση της φιάλης 10 δευτερόλεπτα πριν από κάθε δόση.</p>';
     h += '<p class="note warn">Επιβεβαίωσε τις μορφές Trileptal που κυκλοφορούν στην Ελλάδα.</p>';
     h += det("Ανεπιθύμητες ενέργειες", [
@@ -934,25 +949,26 @@ GEN.tpm = {
            cap: { label: "Μόνο καψάκια 15 / 50 mg", units: [15, 50], mode: "down" },
            tab: { label: "Μόνο δισκία 25 / 50 / 100 / 200 mg", units: [25, 50, 100, 200], mode: "down" } },
   freqs: [2], renal: "Νεφρική ανεπάρκεια (CLcr ≤ 70 ml/min)",
-  range(p) { const reg = $("gReg").value;
+  range(p) { const reg = $("gReg").value, f = renalOn() ? 0.5 : 1;
     if (p.y >= 18) return reg === "mono" ? { unit: "mg", lo: 100, hi: 200, max: 500, step: "+25 ή 50 mg/ημέρα ανά 1–2 εβδ." } : { unit: "mg", lo: 200, hi: 400, max: null, step: "+25–50 mg/ημέρα ανά 1–2 εβδ." };
-    return reg === "mono" ? { unit: "mg/kg", lo: 1.5, hi: 2.5, max: null, maxMg: 500, usual: "περίπου 2 (100 mg/ημέρα)", step: "+0,5–1 mg/kg/ημέρα ανά 1–2 εβδ." }
+    return reg === "mono" ? { unit: "mg/kg", lo: 1.5 * f, hi: 2.5 * f, max: null, maxMg: 500 * f, usual: f < 1 ? "περίπου 1" : "περίπου 2 (100 mg/ημέρα)", step: f < 1 ? "μισά βήματα, +0,25–0,5 mg/kg/ημέρα ανά 1–2 εβδ." : "+0,5–1 mg/kg/ημέρα ανά 1–2 εβδ." }
+                          : f < 1 ? { unit: "mg/kg", lo: 2.5, hi: 4.5, max: null, usual: "2,5–4,5", step: "μισά βήματα, +0,5–1,5 mg/kg/ημέρα ανά 1–2 εβδ.", maxNote: "CLcr ≤ 70 ml/min: μισή δόση συντήρησης (SmPC)" }
                           : { unit: "mg/kg", lo: 5, hi: 9, max: 30, usual: "5–9", step: "+1–3 mg/kg/ημέρα ανά 1–2 εβδ.", maxNote: "έχουν μελετηθεί έως 30 mg/kg/ημέρα" }; },
   render(p, F, n, renal) {
     const reg = $("gReg").value, f = renal ? 0.5 : 1;
     let h = "<h2>Topiramate · " + (reg === "mono" ? "μονοθεραπεία" : "συμπληρωματική") + "</h2>";
     if (reg === "adj" && p.ageM < 24) h += '<p class="bad">Κάτω των 2 ετών δεν υπάρχει ένδειξη SmPC.</p>';
     if (reg === "mono" && p.ageM < 72) h += '<p class="bad">Η μονοθεραπεία έχει ένδειξη άνω των 6 ετών.</p>';
-    if (renal) h += '<p class="warn">CLcr ≤ 70 ml/min: μισή δόση έναρξης και συντήρησης. Σε αιμοκάθαρση, συμπληρωματική δόση περίπου το μισό της ημερήσιας τις ημέρες της συνεδρίας.</p>';
-    if (p.tgt) { const r = this.range(p); h += doseRow("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", p.tgt * p.w * f, 2, F, p.w, "tgt", chkRange(p.tgt, r.lo, r.hi, r.max, "mg/kg/ημέρα")); }
+    if (renal) h += '<p class="warn">CLcr ≤ 70 ml/min: μισή δόση έναρξης και συντήρησης. Τα όρια και το σχήμα είναι ήδη μειωμένα· ο στόχος που γράφεις δεν μειώνεται ξανά. Σε αιμοκάθαρση, συμπληρωματική δόση περίπου το μισό της ημερήσιας τις ημέρες της συνεδρίας.</p>';
+    if (p.tgt) { const r = this.range(p); h += doseRow("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", p.tgt * p.w, 2, F, p.w, "tgt", chkRange(p.tgt, r.lo, r.hi, r.max, "mg/kg/ημέρα")); }
     h += "<h3>Σχήμα SmPC</h3>";
     if (reg === "mono") {
-      const o = { kg: true, w: p.w, start: 0.5 * f, step: 0.5 * f, every: 7, goal: (p.tgt || 2) * f, cap: 500, n: 2, n1: 1, t1: ", το βράδυ", row: (t, s, mg, k) => doseRow(t, s, mg, k, F, p.w),
+      const o = { kg: true, w: p.w, start: 0.5 * f, step: 0.5 * f, every: 7, goal: p.tgt || 2 * f, cap: 500 * f, n: 2, n1: 1, t1: ", το βράδυ", row: (t, s, mg, k) => doseRow(t, s, mg, k, F, p.w),
         src: "Προεπιλογή από το SmPC: έναρξη 0,5–1 mg/kg το βράδυ, αυξήσεις 0,5–1 mg/kg/ημέρα ανά 1–2 εβδομάδες, αρχικός στόχος περίπου 2 mg/kg/ημέρα (100 mg)." };
       titrDefaults(o); h += titrRows(o);
     } else {
       const s1 = Math.min(1 * p.w, 25), s3 = Math.min(3 * p.w, 25);
-      const o = { kg: true, w: p.w, start: s1 / p.w * f, step: 1 * f, every: 7, goal: (p.tgt || 5) * f, cap: 30 * p.w, n: 2, n1: 1, t1: ", το βράδυ", row: (t, s, mg, k) => doseRow(t, s, mg, k, F, p.w),
+      const o = { kg: true, w: p.w, start: s1 / p.w * f, step: 1 * f, every: 7, goal: p.tgt || 5 * f, cap: 30 * p.w * f, n: 2, n1: 1, t1: ", το βράδυ", row: (t, s, mg, k) => doseRow(t, s, mg, k, F, p.w),
         src: "Προεπιλογή από το SmPC: έναρξη 25 mg ή λιγότερο (1–3 mg/kg/ημέρα) το βράδυ, αυξήσεις 1–3 mg/kg/ημέρα ανά 1–2 εβδομάδες, συνήθης συντήρηση 5–9 mg/kg/ημέρα." + (p.tgt ? "" : " Χωρίς δόση-στόχο το σχήμα φτάνει στα 5 mg/kg/ημέρα.") };
       titrDefaults(o); h += titrRows(o);
     }
@@ -1229,7 +1245,8 @@ GEN.ffa = {
   regs: { nostp: "Χωρίς stiripentol (Dravet ή LGS)", stp: "Με stiripentol (μόνο Dravet)" },
   forms: { sol: { label: "Πόσιμο διάλυμα 2,2 mg/ml", liq: true, conc: 2.2, step: v => (v <= 3 ? 0.1 : 0.2) } },
   freqs: [2],
-  range(p) { const stp = $("gReg").value === "stp"; return { unit: "mg/kg", lo: stp ? 0.4 : 0.7, hi: stp ? 0.4 : 0.7, max: stp ? 0.4 : 0.7, maxMg: stp ? 17 : 26, step: stp ? "μέγιστο από την ημέρα 7" : "0,1 → 0,2 → 0,35 mg/kg ×2 ανά 7 ημέρες" }; },
+  /* πάνω από περίπου 37 kg (42,5 kg με stiripentol) ισχύει το απόλυτο μέγιστο σε mg. tol: οι διαβαθμίσεις του SmPC (6 ml = 13,2 mg, 4 ml = 8,8 mg) */
+  range(p) { const stp = $("gReg").value === "stp", cap = stp ? 17 : 26, g = Math.min(stp ? 0.4 : 0.7, cap / p.w); return { unit: "mg/kg", lo: g, hi: g, max: g, maxMg: cap, tol: 1.04, step: stp ? "μέγιστο από την ημέρα 7" : "0,1 → 0,2 → 0,35 mg/kg ×2 ανά 7 ημέρες" }; },
   render(p, F, n) {
     const stp = $("gReg").value === "stp", cap = stp ? 17 : 26;
     const d = mgkgBid => Math.min(mgkgBid * 2 * p.w, cap);
@@ -1311,18 +1328,19 @@ const offTag = '<span class="warn">Εκτός SmPC (off-label)</span>';
 function trow(F, w) { return (t, s, mg, k) => doseRow(t, s, mg, k, F, w); }
 
 /* ---------- Phenytoin (Epanutin, emc SmPC) ---------- */
+const PHT300 = "το εναιώρημα δεν δίνεται πάνω από 300 mg/ημέρα (SmPC)";
 GEN.pht = {
   name: "Phenytoin (Epanutin)",
   forms: { susp: { label: "Πόσιμο εναιώρημα 30 mg/5 ml (6 mg/ml)", liq: true, conc: 6, step: 0.5 },
            cap: { label: "Καψάκια 100 mg (phenytoin sodium)", units: [100], mode: "near" } },
   freqs: [2, 3],
-  range(p) { return { unit: "mg/kg", lo: 4, hi: 8, max: null, maxMg: 300, step: "αλλαγές όχι συχνότερα από ανά 7–10 ημέρες, με βάση τα επίπεδα" }; },
+  range(p) { return { unit: "mg/kg", lo: Math.min(4, 300 / p.w), hi: Math.min(8, 300 / p.w), max: null, maxMg: 300, maxNote: PHT300, step: "αλλαγές όχι συχνότερα από ανά 7–10 ημέρες, με βάση τα επίπεδα" }; },
   render(p, F, n) {
     let h = "<h2>Phenytoin</h2>";
     if (p.ageM < 1) h += '<p class="warn">Νεογνά: η απορρόφηση από το στόμα είναι απρόβλεπτη· παρακολούθηση επιπέδων (SmPC).</p>';
-    if (p.tgt) h += doseRow("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", p.tgt * p.w, n, F, p.w, "tgt", chkRange(p.tgt, 4, 8, null, "mg/kg/ημέρα") + (p.tgt * p.w > 300 ? '<br><span class="bad">Πάνω από 300 mg/ημέρα: όχι με εναιώρημα (SmPC)</span>' : ""));
+    if (p.tgt) h += doseRow("Δόση-στόχος", fmt(p.tgt) + " mg/kg/ημέρα", Math.min(p.tgt * p.w, 300), n, F, p.w, "tgt", p.tgt * p.w > 300 + 1e-9 ? '<span class="bad">Περιορίστηκε στο μέγιστο 300 mg/ημέρα (SmPC)· ' + PHT300 + "</span>" : chkRange(p.tgt, 4, 8, null, "mg/kg/ημέρα"));
     h += "<h3>Σχήμα SmPC</h3>";
-    const o = { kg: true, w: p.w, start: 5, step: 1, every: 10, goal: p.tgt || 5, cap: 300, n: n, row: trow(F, p.w),
+    const o = { kg: true, w: p.w, start: Math.min(5, 300 / p.w), step: 1, every: 10, goal: Math.min(p.tgt || 5, 300 / p.w), cap: 300, lim: 300 / p.w, n: n, row: trow(F, p.w),
       eqNote: "Η δόση έναρξης είναι και η συνήθης δόση. Αλλαγές μετά από 7–10 ημέρες, με βάση επίπεδα και κλινική εικόνα. Για αύξηση βάλε δόση-στόχο.",
       src: "SmPC: έναρξη 5 mg/kg/ημέρα σε 2 δόσεις, συντήρηση συνήθως 4–8 mg/kg/ημέρα, μέγιστο 300 mg/ημέρα. Σταθερή κατάσταση σε 7–10 ημέρες, γι' αυτό αλλαγές όχι συχνότερα από ανά 7–10 ημέρες. Το βήμα (1 mg/kg/ημέρα) είναι προεπιλογή της σελίδας." };
     titrDefaults(o); h += titrRows(o);
@@ -1330,7 +1348,7 @@ GEN.pht = {
     {
       const ld = Math.min(20 * p.w, 2000);
       h += det("Ενδοφλέβια φόρτιση σε status epilepticus", [
-        "<strong>20 mg/kg: " + fmt(ld, 0) + " mg</strong> = " + fmt(ld / 50, 1) + " ml από φιαλίδιο 250 mg/5 ml (50 mg/ml), σε τουλάχιστον 20 λεπτά, με ρυθμό έως 1 mg/kg/λεπτό" + (20 * p.w > 2000 ? ". Περιορίστηκε στο μέγιστο 2000 mg" : "") + ".",
+        "<strong>20 mg/kg: " + fmt(ld, 0) + " mg</strong> = " + fmt(ld / 50, 1) + " ml από φιαλίδιο 250 mg/5 ml (50 mg/ml), σε τουλάχιστον " + fmt(Math.max(20, Math.ceil(ld / 50)), 0) + " λεπτά, με ρυθμό έως 1 mg/kg/λεπτό και ποτέ πάνω από 50 mg/λεπτό (Pellock, σ. 577: έως 25 mg/λεπτό στα παιδιά = τουλάχιστον " + fmt(Math.max(20, Math.ceil(ld / 25)), 0) + " λεπτά)" + (20 * p.w > 2000 ? ". Περιορίστηκε στο μέγιστο 2000 mg" : "") + ".",
         "Δόση των EcLiPSE (Lyttle, Lancet 2019, PMID 31005385) και ConSEPT (Dalziel, Lancet 2019, PMID 31005386). Δεύτερη γραμμή μετά από 2 δόσεις βενζοδιαζεπίνης (NICE NG217, 7.1.9).",
         "Καρδιακό monitor και αρτηριακή πίεση κατά την έγχυση: βραδυκαρδία, υπόταση, αρρυθμίες."
       ]);
@@ -1363,7 +1381,7 @@ GEN.vgb = {
   forms: { mg: { label: "Υπολογισμός σε mg (Sabril δισκία 500 mg)" } },
   freqs: [1, 2],
   range(p) { if ($("gReg").value === "is") return { unit: "mg/kg", lo: 50, hi: 150, max: 150, step: "τιτλοποίηση σε 1 εβδομάδα" };
-    const b = vgbBand(p.w); return { unit: "mg", lo: b[0] * 1000, hi: b[1] * 1000, max: b[1] * 1000, step: "—" }; },
+    const b = vgbBand(p.w); if (!b) return null; return { unit: "mg", lo: b[0] * 1000, hi: b[1] * 1000, max: b[1] * 1000, step: "—" }; },
   tgtMg(p) { return $("gReg").value === "foc"; },
   render(p, F, n) {
     const is = $("gReg").value === "is";
@@ -1377,6 +1395,10 @@ GEN.vgb = {
       h += '<p class="note">Κλινικά σημαντική βελτίωση συνήθως σε 2–4 εβδομάδες. Αν δεν υπάρξει, σταδιακή διακοπή (SmPC). Το δισκίο διαλύεται σε νερό για τα βρέφη.</p>';
     } else {
       const b = vgbBand(p.w);
+      if (!b) {
+        h += "<h3>Έναρξη (SmPC)</h3>" + doseRow("Έναρξη", "40 mg/kg/ημέρα", 40 * p.w, n, F, p.w);
+        h += '<p class="bad">Κάτω των 10 kg το SmPC δεν δίνει δόση συντήρησης ούτε μέγιστο για την εστιακή επιληψία: κάθε αύξηση είναι κλινική απόφαση.' + (p.tgt ? " Ο στόχος που έγραψες δεν υπολογίζεται." : "") + "</p>";
+      } else {
       if (p.tgt) h += doseRow("Δόση-στόχος", fmt(p.tgt) + " mg/ημέρα", p.tgt, n, F, p.w, "tgt", chkRange(p.tgt, b[0] * 1000, b[1] * 1000, b[1] * 1000, "mg/ημέρα"));
       h += "<h3>Σχήμα SmPC</h3>";
       const start = Math.round(40 * p.w / 250) * 250 || 250;
@@ -1384,6 +1406,7 @@ GEN.vgb = {
         src: "SmPC: έναρξη 40 mg/kg/ημέρα, συντήρηση κατά βάρος: 10–15 kg 0,5–1 g, 15–30 kg 1–1,5 g, 30–50 kg 1,5–3 g, &gt; 50 kg 2–3 g/ημέρα, χωρίς υπέρβαση του ανώτερου ορίου. Το SmPC δίνει βήμα 0,5 g ανά εβδομάδα μόνο για ενήλικες· εδώ είναι προεπιλογή." };
       titrDefaults(o); h += titrRows(o);
       h += '<p class="note">Βελτίωση συνήθως σε 12 εβδομάδες. Συντήρηση για ' + fmt(p.w) + " kg: " + fmt(b[0], 1) + "–" + fmt(b[1], 1) + " g/ημέρα.</p>";
+      }
     }
     h += det("Ανεπιθύμητες ενέργειες", [
       "Ελλείμματα οπτικών πεδίων σε περίπου 1/3 των ασθενών, συνήθως μετά από μήνες έως χρόνια, μη αναστρέψιμα.",
@@ -1399,13 +1422,13 @@ GEN.vgb = {
     return h;
   }
 };
-function vgbBand(w) { return w < 15 ? [0.5, 1] : w < 30 ? [1, 1.5] : w <= 50 ? [1.5, 3] : [2, 3]; }
+function vgbBand(w) { return w < 10 ? null : w < 15 ? [0.5, 1] : w < 30 ? [1, 1.5] : w <= 50 ? [1.5, 3] : [2, 3]; }
 
 /* ---------- Stiripentol (Diacomit, EMA) ---------- */
 GEN.stp = {
   name: "Stiripentol (Diacomit)",
   forms: { sach: { label: "Φακελάκια κόνεως 250 / 500 mg", units: [250, 500], mode: "near" },
-           cap: { label: "Καψάκια 250 / 500 mg (δεν ανοίγονται)", units: [250, 500], mode: "near", noSplit: true } },
+           cap: { label: "Καψάκια 250 / 500 mg (δεν ανοίγονται)", units: [250, 500], mode: "near", noSplit: true, strict: "χρησιμοποίησε φακελάκια" } },
   freqs: [2, 3],
   range(p) { return { unit: "mg/kg", lo: 50, hi: 50, max: null, step: "βλ. σχήμα κατά ηλικία", maxNote: "δεν υπάρχουν δεδομένα ασφάλειας πάνω από 50 mg/kg/ημέρα (SmPC 4.4)" }; },
   render(p, F, n) {
@@ -1760,7 +1783,7 @@ function supply() {
     h += '<div class="cols"><div><div class="k">Ανά ημέρα</div><div class="v">' + fmt(mlDay, 2) + ' ml</div></div><div><div class="k">Για ' + days + ' ημέρες</div><div class="v">' + fmt(tot, 0) + " ml</div>" + (bot ? '<div class="v ml">' + bot + "</div>" : "") + "</div></div>";
   } else {
     const c = combo(SUP.mg, S.units, S.mode);
-    if (!c) { $("supOut").innerHTML = '<p class="err">Η δόση δεν βγαίνει με ολόκληρες μονάδες.</p>'; return; }
+    if (!c || Math.abs(c.sum - SUP.mg) > SUP.mg * 0.1 + 1e-9) { $("supOut").innerHTML = '<p class="err">Τα ' + fmtMg(SUP.mg) + " mg ανά λήψη δεν βγαίνουν με ολόκληρες μονάδες (" + esc(S.label) + "), οπότε δεν υπολογίζονται κουτιά. Χρειάζεται άλλη μορφή ή sachets.</p>"; return; }
     const cnt = {};
     for (const st of Object.keys(c.parts).map(Number)) {
       const key = S.half && st === 5 ? 10 : st, n = c.parts[st] * SUP.n * days * (S.half && st === 5 ? 0.5 : 1);
@@ -1797,9 +1820,13 @@ function phRows() {
     return { i, t, sub, perV, pl, dl, dS, perS, freq, dayV, dayMg: mgOf(dl[0]), tgt: el.classList.contains("tgt") };
   });
 }
-function prDefault(r, all) {
-  if (!/^([\d+]|Sachets)/.test(r.perV) && state.drug !== "res") return false; /* «Δεν βγαίνει…», «Να μη χορηγηθεί» */
-  if (state.mode === "chk" || isAcute(state.drug)) return r.tgt || isAcute(state.drug);
+function prOk(r) { return /^([\d+]|Sachets)/.test(r.perV) && !/μόνο σε νοσοκομείο/.test(r.perS); } /* όχι «Δεν βγαίνει…», «Δεν συστήνεται», «Να μη χορηγηθεί» */
+function prDefault(r, all) { return prOk(r) && prWant(r, all); }
+/* Ποιες γραμμές ανήκουν στο σχήμα που τυπώνεται, άσχετα αν βγαίνουν με αυτή τη μορφή */
+function prWant(r, all) {
+  if (state.drug === "res") return false; /* ο γιατρός διαλέγει ένα από τα δύο */
+  if (isAcute(state.drug)) return r === all[0]; /* μία δόση· οι εναλλακτικές δεν δίνονται μαζί */
+  if (state.mode === "chk") return r.tgt;
   const T = /^(Εβδομάδ|Ημέρ|Έναρξη$|Από την|\d+η ημέρα)/, tg = all.find(x => x.tgt);
   if (tg && tg.dayMg) return r.tgt || (T.test(r.t) && r.dayMg !== null && r.dayMg < tg.dayMg - 0.5);
   const TT = /^(Εβδομάδ|Ημέρ|Από την|\d+η ημέρα)/, titr = all.some(x => TT.test(x.t));
@@ -1809,8 +1836,9 @@ function prDefault(r, all) {
   return r === all.find(x => !/ανώτερ|Εύρος|Μέγιστο/.test(x.t));
 }
 function prList() {
-  const rows = phRows();
-  $("prRows").innerHTML = rows.length ? rows.map(r => '<label><input type="checkbox" data-i="' + r.i + '"' + (prDefault(r, rows) ? " checked" : "") + "> <span>" + esc(r.t) + (r.sub ? " · " + esc(r.sub) : "") + ": " + esc(r.perV) + " " + esc(r.freq) + "</span></label>").join("") : '<p class="note">Δεν υπάρχει σχήμα για εκτύπωση.</p>';
+  if (state.drug === "mte") { $("prRows").innerHTML = '<p class="note">Πρωτόκολλο νοσοκομείου: δεν τυπώνεται για τους γονείς.</p>'; return; }
+  const res = state.drug === "res", rows = phRows().filter(r => !res || prOk(r));
+  $("prRows").innerHTML = rows.length ? (res ? '<p class="note">Διάλεξε <strong>ένα</strong> φάρμακο για το φύλλο.</p>' : "") + rows.map(r => '<label><input type="' + (res ? 'radio" name="prRes' : "checkbox") + '" data-i="' + r.i + '"' + (prDefault(r, rows) ? " checked" : "") + "> <span>" + esc(r.t) + (r.sub ? " · " + esc(r.sub) : "") + ": " + esc(r.perV) + " " + esc(r.freq) + "</span></label>").join("") : '<p class="note">Δεν υπάρχει σχήμα για εκτύπωση.</p>';
 }
 function offFor(t) {
   let m = /^Εβδομάδ[αε]ς?\s+(\d+)/.exec(t);
@@ -1832,11 +1860,15 @@ function timesTxt(r) {
   return { 1: "μία φορά την ημέρα", 2: "πρωί και βράδυ", 3: "πρωί, μεσημέρι και βράδυ", 4: "4 φορές την ημέρα" }[n[1]] || r.freq;
 }
 function doPrint(noPrint) {
+  $("sheet").innerHTML = "";
   const rows = phRows(), pick = new Set(Array.from(document.querySelectorAll("#prRows input:checked")).map(x => Number(x.dataset.i)));
   const dm = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec($("prStart").value.trim()), d = state.drug;
+  if (d === "res" && !pick.size) { $("prMsg").textContent = $("prRows").querySelector("input") ? "Διάλεξε ένα φάρμακο για το φύλλο." : "Σε αυτή την ηλικία και βάρος δεν υπάρχει δόση για χορήγηση στο σπίτι."; return false; }
   const start = dm ? new Date(Number(dm[3]), Number(dm[2]) - 1, Number(dm[1]), 12) : null;
   if (start && (start.getDate() !== Number(dm[1]) || start.getMonth() !== Number(dm[2]) - 1)) { $("prMsg").textContent = "Μη έγκυρη ημερομηνία. Γράψε ΗΗ/ΜΜ/ΕΕΕΕ."; return false; }
   if (!$("prStart").value.trim() || start) $("prMsg").textContent = ""; else { $("prMsg").textContent = "Γράψε την ημερομηνία ως ΗΗ/ΜΜ/ΕΕΕΕ."; return false; }
+  const gap = isAcute(d) || d === "res" ? null : rows.find(r => !prOk(r) && prWant(r, rows));
+  if (gap) { $("prMsg").textContent = "Δεν τυπώνεται: το βήμα «" + gap.t + "» δεν βγαίνει με αυτή τη μορφή. Διάλεξε άλλη μορφή ή άλλη δόση."; return false; }
   const drugName = $("drug").selectedOptions[0].textContent;
   const S = d === "res" ? null : (d === "pb" ? { label: "Gardenal δισκία 100 mg" } : supplyForm(d));
   if (S && GEN[d] && GEN[d].forms && !curForm(d).liq && !curForm(d).units) S.label = "";
@@ -1997,6 +2029,11 @@ async function doPdf() {
 /* ---------- Όρια για τα τρία πρώτα φάρμακα (για τον έλεγχο τρέχουσας δόσης) ---------- */
 function rangeCore(d, p) {
   if (d === "lev") {
+    const k = Number($("renal").value);
+    if (k > 0) {
+      const a = (p.w >= 50 ? LEV_RENAL.adult : p.ageM < 6 ? LEV_RENAL.inf : LEV_RENAL.child)[k];
+      return { unit: p.w >= 50 ? "mg" : "mg/kg", lo: a[0] * a[2], hi: a[1] * a[2], max: a[1] * a[2], noTitr: true, step: "το SmPC δίνει για τη νεφρική ανεπάρκεια εύρος, όχι σχήμα τιτλοποίησης", maxNote: RENAL_NAMES[k].toLowerCase() + ": όρια κατά SmPC, σε " + (a[2] === 1 ? "1 λήψη" : "2 λήψεις") };
+    }
     if (p.w >= 50) return { unit: "mg", lo: 1000, hi: 3000, max: 3000, step: "+250 ή 500 mg ×2 ανά 2–4 εβδ." };
     const inf = p.ageM < 6; return { unit: "mg/kg", lo: inf ? 14 : 20, hi: inf ? 42 : 60, max: inf ? 42 : 60, step: (inf ? "+7" : "+10") + " mg/kg ×2 ανά 2 εβδ." };
   }
@@ -2034,16 +2071,16 @@ BOOK.pel.lcm = p => ({ kg: true, start: 1, step: 1, every: 7, goal: 4, lo: 4, hi
 BOOK.pel.esm = p => { const g = p.tgt || 20; return { kg: true, start: g / 3, step: g / 3, every: 7, goal: g, lo: 20, hi: 30, max: null, tgtDone: true, cite: PEL(52, 798),
   tsrc: "Pellock: αρχικός στόχος περίπου 20–30 mg/kg/ημέρα. Έναρξη με το 1/3 του στόχου, μετά από φαγητό, και 2 αυξήσεις ίσες ανά 5–7 ημέρες. Σε 2 (ή 3) λήψεις." }; };
 BOOK.pel.clb = p => { const s = p.ageM <= 24 ? 2.5 : (p.y < 10 ? 5 : 10), st = p.ageM <= 24 ? 2.5 : 5;
-  return { kg: false, start: s, step: st, every: 7, goal: Math.max(s, p.tgt || s), tgtDone: true, lo: null, hi: null, max: null, cite: PEL(50, 769) + " (πίνακας)",
+  return { kg: false, start: s, step: st, every: 7, goal: Math.max(s, p.tgt || s), tgtDone: true, lo: null, hi: null, max: null, hard: Math.max(s, Math.min(30, p.w)), hardTxt: "Είναι 1 mg/kg/ημέρα (SmPC) και έως 30 mg/ημέρα (Pellock).", cite: PEL(50, 769) + " (πίνακας)",
     tsrc: "Pellock: έναρξη 2,5 mg/ημέρα έως 2 ετών, 5 mg/ημέρα 2–10 ετών, 10 mg/ημέρα άνω των 10 ετών· αυξήσεις 2,5–5 mg/ημέρα ανά 5–7 ημέρες, το βράδυ ή ×2. Το βιβλίο δεν δίνει στόχο: βάλε δόση-στόχο σε mg/ημέρα για το σχήμα.",
-    maxNote: "πάνω από 30 mg/ημέρα σπάνια βελτιώνεται ο έλεγχος των κρίσεων", stepTxt: "+" + fmt(st, 1) + " mg/ημέρα ανά 5–7 ημέρες" }; };
+    maxNote: "όριο της σελίδας " + fmt(Math.max(s, Math.min(30, p.w)), 1) + " mg/ημέρα (1 mg/kg κατά SmPC, έως 30 mg)· πάνω από 30 mg/ημέρα σπάνια βελτιώνεται ο έλεγχος των κρίσεων", stepTxt: "+" + fmt(st, 1) + " mg/ημέρα ανά 5–7 ημέρες" }; };
 BOOK.pel.pb = p => { if (p.ageM < 2) return null;
   const b = p.ageM < 12 ? [3.5, 6.1, 4.8, "2–12 μηνών: 4,79 ± 1,3"] : p.ageM < 36 ? [2.5, 4.5, 3.5, "1–3 ετών: 3,5 ± 0,99"] : p.w > 40 ? [1, 1.5, 1.25, "&gt; 40 kg: 1–1,5"] : [1.5, 3, p.y < 6.5 ? 2.3 : 2, "&gt; 3 ετών και &lt; 40 kg: 1,5–3 (3–6,5 ετών: 2,31 ± 0,74)"];
   return { kg: true, start: b[2], step: 0.5, every: 14, goal: b[2], lo: b[0], hi: b[1], max: null, cite: PEL(49, 751),
     tsrc: "Pellock: δόση συντήρησης για επίπεδα 10–25 μg/ml, " + b[3] + " mg/kg/ημέρα, όλη το βράδυ ή σε 2 λήψεις. Η δόση συντήρησης δίνεται από την 1η ημέρα (χωρίς τιτλοποίηση).",
     notes: ["Φόρτιση από το στόμα (Pellock): 6–8 mg/kg/ημέρα για 2 ημέρες, ή σχήμα Bourgeois 3 → 3,5 → 4 → 5 mg/kg/ημέρα σε 4 ημέρες."] }; };
 BOOK.pel.pht = p => { const b = p.y < 6 ? [8, 10] : [6, 8];
-  return { kg: true, start: b[0], step: 1, every: 14, goal: b[0], lo: b[0], hi: b[1], max: null, cite: PEL(60, "873–874"),
+  return { kg: true, start: b[0], step: 1, every: 14, goal: b[0], lo: Math.min(b[0], 300 / p.w), hi: Math.min(b[1], 300 / p.w), max: null, maxMg: 300, cap: 300, hard: 300, hardTxt: "Όριο του SmPC· " + PHT300 + ".", maxNote: PHT300 + " (όριο του SmPC)", cite: PEL(60, "873–874"),
     tsrc: "Pellock: στα μικρά παιδιά έναρξη 8–10 mg/kg/ημέρα, σε μεγαλύτερα παιδιά και εφήβους 6–8 mg/kg/ημέρα, ×2. Το όριο των 6 ετών είναι επιλογή της σελίδας (το βιβλίο λέει «μικρά παιδιά»).",
     notes: ["Μη γραμμική κινητική: όσο ανεβαίνει η δόση, οι αυξήσεις γίνονται όλο και μικρότερες, με βάση τα επίπεδα."] }; };
 BOOK.pel.stp = p => { const s = Math.min(50, 1000 / p.w);
@@ -2057,7 +2094,7 @@ BOOK.pel.rfn = (p, reg) => { const h = reg === "vpa" && p.w < 30 ? 0.5 : 1;
   return { kg: true, start: 10 * h, step: 10 * h, every: 7, goal: 45 * h, lo: 45 * h, hi: 50 * h, max: null, maxMg: 3600, cap: 3600, cite: PEL(61, 893),
     tsrc: "Pellock, βραδύτερο σχήμα που ανέχονται καλύτερα: έναρξη 5–10 mg/kg/ημέρα ×2, αυξήσεις 5–10 mg/kg ανά 5–7 ημέρες έως 45–50 mg/kg/ημέρα. Σχήμα ένδειξης: 10, +10 ανά 2 ημέρες έως 45 (μέγιστο 3600 mg)." + (h < 1 ? " Με valproate και &lt; 30 kg η σελίδα δίνει τις μισές τιμές (όπως το SmPC)." : "") }; };
 BOOK.pel.per = p => ({ same: "Το Pellock (κεφ. 59, σ. 870) έχει δεδομένα μόνο από 12 ετών: συντήρηση 4–8 mg/ημέρα (μελέτες 4–12 mg/ημέρα). Δεν διαφέρει από το SmPC." });
-BOOK.pel.zns = p => ({ kg: true, start: 2, step: 2, every: 14, goal: 10, lo: 10, hi: 20, max: null, cite: PEL(68, 981),
+BOOK.pel.zns = p => ({ kg: true, start: 2, step: 2, every: 14, goal: 10, lo: Math.min(10, 500 / p.w), hi: Math.min(20, 500 / p.w), max: null, maxMg: 500, cap: 500, hard: 500, hardTxt: "Είναι το μέγιστο του SmPC.", maxNote: "το όριο 500 mg/ημέρα είναι του SmPC", cite: PEL(68, 981),
   tsrc: "Pellock: έναρξη 1–2 mg/kg/ημέρα, αυξήσεις 1–2 mg/kg/ημέρα ανά 2 εβδομάδες («start low, go slow»). Αρχικός στόχος 10 mg/kg/ημέρα· συχνά έως 20. Μία ή δύο λήψεις.",
   notes: ["Καλή ενυδάτωση (λίθοι) και προσοχή στην υπερθερμία το καλοκαίρι.", "Στους βρεφικούς σπασμούς οι ανταποκρινόμενοι απαντούν συχνά σε 4–8 mg/kg/ημέρα (Pellock σ. 980)."] });
 BOOK.pel.hor = p => ({ html: "<h3>Πρεδνιζόνη (Pellock)</h3>" +
@@ -2079,7 +2116,7 @@ BOOK.wyl.oxc = p => { if (p.w < 20) return { kg: true, start: 16, step: 10, ever
   const gm = p.w < 29.1 ? 900 : p.w <= 39 ? 1200 : 1800, g = gm / p.w, s = Math.min(10, g);
   return { kg: true, start: s, step: (g - s) / 2, every: 7, goal: g, lo: g, hi: g, max: 60, cite: WYL(49),
     tsrc: "Wyllie: έναρξη 8–10 mg/kg/ημέρα ×2· συντήρηση σε 2 εβδομάδες 900 mg/ημέρα (20–29 kg), 1200 mg/ημέρα (29,1–39 kg), 1800 mg/ημέρα (&gt; 39 kg). Η σελίδα μοιράζει την αύξηση σε 2 ίσα εβδομαδιαία βήματα." }; };
-BOOK.wyl.pht = p => ({ kg: true, start: 6, step: 1, every: 14, goal: 6, lo: 6, hi: 8, max: null, cite: WYL(58),
+BOOK.wyl.pht = p => ({ kg: true, start: 6, step: 1, every: 14, goal: 6, lo: Math.min(6, 300 / p.w), hi: Math.min(8, 300 / p.w), max: null, maxMg: 300, cap: 300, hard: 300, hardTxt: "Όριο του SmPC· " + PHT300 + ".", maxNote: PHT300 + " (όριο του SmPC)", cite: WYL(58),
   tsrc: "Wyllie: συντήρηση 6–8 mg/kg/ημέρα· τα παιδιά χρειάζονται συχνά περισσότερα mg/kg. Φόρτιση 15–20 mg/kg.", notes: ["Μη γραμμική κινητική: μικρές αυξήσεις με βάση τα επίπεδα."] });
 BOOK.wyl.pb = p => { if (p.ageM < 2) return null;
   const b = p.ageM < 12 ? [4, 11, "2 μηνών–1 έτους"] : p.ageM < 36 ? [3, 7, "1–3 ετών"] : p.ageM < 72 ? [2, 5, "3–6 ετών"] : [1.5, 4, "όπως στους ενήλικες"];
@@ -2096,9 +2133,7 @@ BOOK.wyl.tpm = (p, reg) => reg === "mono"
   ? { kg: true, start: 0.5, step: 0.5, every: 7, goal: 3, lo: 3, hi: 6, max: null, cite: WYL(60), tsrc: "Wyllie: μονοθεραπεία έναρξη 0,5–1 mg/kg/ημέρα, αυξήσεις 0,5–1 mg/kg/ημέρα, στόχος 3–6 mg/kg/ημέρα." }
   : { kg: true, start: 1, step: 1, every: 7, goal: 5, lo: 5, hi: 9, max: null, cite: WYL(60), tsrc: "Wyllie: συμπληρωματική έναρξη 1–3 mg/kg/ημέρα, αυξήσεις 1–3 mg/kg/ημέρα ανά 1–2 εβδομάδες έως 5–9 mg/kg/ημέρα." };
 BOOK.wyl.zns = p => ({ kg: true, noTitr: true, start: 4, goal: 4, lo: 4, hi: 12, max: null, cite: WYL(63), tsrc: "Wyllie: στις παιδιατρικές σειρές 4–12 mg/kg/ημέρα, μία λήψη. Το βιβλίο δεν δίνει σχήμα τιτλοποίησης· δες Pellock ή SmPC." });
-BOOK.wyl.lcm = p => p.w >= 50
-  ? { kg: false, noTitr: true, start: 300, goal: 300, lo: 300, hi: 400, max: null, cite: WYL(53) + " (δεδομένα Farkas 2019)", tsrc: "Wyllie: συντήρηση ≥ 50 kg 300–400 mg/ημέρα. Το βιβλίο δεν δίνει σχήμα τιτλοποίησης· δες Pellock ή SmPC." }
-  : { kg: true, noTitr: true, start: p.w < 30 ? 8 : 6, goal: p.w < 30 ? 8 : 6, lo: p.w < 30 ? 8 : 6, hi: p.w < 30 ? 12 : 8, max: null, cite: WYL(53) + " (δεδομένα Farkas 2019)", tsrc: "Wyllie: συντήρηση 8–12 mg/kg/ημέρα κάτω από 30 kg, 6–8 mg/kg/ημέρα για 30–50 kg. Το βιβλίο δεν δίνει σχήμα τιτλοποίησης· δες Pellock ή SmPC." };
+BOOK.wyl.lcm = p => null; /* το κεφ. 53 δεν δίνει παιδιατρική δόση ανά κιλό· μόνο ενηλίκων 50–100 mg ×2 με εβδομαδιαίες αυξήσεις */
 BOOK.wyl.per = p => ({ notes: p.y < 12 ? ['<span class="warn">Οι δόσεις του Wyllie σε mg αφορούν εφήβους από 12 ετών· για μικρότερο παιδί δες SmPC (κατά βάρος).</span>'] : null, kg: false, start: 2, step: 2, every: 14, goal: 4, lo: 4, hi: 8, max: 12, cite: WYL(56),
   tsrc: "Wyllie: έναρξη 2 mg/ημέρα (4 mg με επαγωγείς), αυξήσεις 2 mg ανά 2 εβδομάδες τουλάχιστον, έως 4–8 mg/ημέρα, το βράδυ. Μέγιστο 12 mg/ημέρα." });
 BOOK.wyl.vgb = (p, reg) => reg === "is" ? { kg: true, noTitr: true, start: 100, goal: 100, lo: 100, hi: 150, max: null, cite: WYL(62),
@@ -2114,12 +2149,14 @@ BOOK.wyl.hor = p => ({ html: "<h3>Wyllie (κεφ. 64)</h3>" +
 function bookSpec(d, p) {
   const s = state.src;
   if (!s || s === "smpc" || d === "res" || !BOOK[s] || (GEN[d] && GEN[d].cat)) return undefined;
-  const f = BOOK[s][d];
-  return f ? f(p, $("gReg").value) : null;
+  const f = BOOK[s][d], b = f ? f(p, $("gReg").value) : null;
+  /* τα βιβλία δεν δίνουν νεφρική προσαρμογή: με δηλωμένη νεφρική ανεπάρκεια ισχύει μόνο το σχήμα του SmPC */
+  if (b && !b.same && (d === "lev" ? $("renal").value !== "0" : !!(GEN[d] && GEN[d].renal && renalOn()))) return { same: "δεν δίνει προσαρμογή για νεφρική ανεπάρκεια, και το σχήμα του δεν εμφανίζεται. Παρακάτω η δόση για νεφρική ανεπάρκεια κατά SmPC.", block: true };
+  return b;
 }
 function bookRange(b) {
   if (!b || b.same || b.html || b.err || b.once) return null;
-  return { unit: b.kg ? "mg/kg" : "mg", lo: b.lo, hi: b.hi, max: b.max, maxMg: b.maxMg, maxNote: b.maxNote,
+  return { unit: b.kg ? "mg/kg" : "mg", lo: b.lo, hi: b.hi, max: b.max, maxMg: b.maxMg, maxNote: b.maxNote, hard: b.hard,
     noTitr: b.noTitr, step: b.stepTxt || (b.noTitr ? (b.noTitrTxt || "η πηγή δεν δίνει σχήμα τιτλοποίησης· δες SmPC ή την άλλη πηγή") : "+" + fmt(b.step, 2) + (b.kg ? " mg/kg/ημέρα" : " mg/ημέρα") + " ανά " + (b.every === 1 ? "ημέρα" : b.every + " ημέρες")) };
 }
 function bookRowFn(d, p) {
@@ -2134,7 +2171,7 @@ function bookRender(d, p, smpc, b) {
   const src = SRC_NAME[state.src], name = esc($("drug").selectedOptions[0].textContent);
   const dets = (smpc.match(/<details[\s\S]*?<\/details>/g) || []).join("");
   if (b === null) return { html: smpc, lab: '<p class="err">Το ' + src + " δεν δίνει παιδιατρική δοσολογία για αυτό το φάρμακο" + (d === "vgb" || d === "pb" ? " (σε αυτή την ένδειξη ή ηλικία)" : "") + ". Παρακάτω η βασική δοσολογία της σελίδας, με την πηγή της.</p>" };
-  if (b.same) return { html: smpc, lab: '<p class="note"><strong>' + src + ":</strong> " + b.same + "</p>" };
+  if (b.same) return { html: smpc, lab: '<p class="' + (b.block ? "err" : "note") + '"><strong>' + src + ":</strong> " + b.same + "</p>" };
   TITR = null; SUP = null; BOOKR = bookRange(b);
   let h = "<h2>" + name + " · " + src + "</h2>";
   const tag = '<p class="note">' + BOOKTAG + " " + b.cite + ". Οι ανεπιθύμητες ενέργειες και η παρακολούθηση είναι από το SmPC.</p>";
@@ -2143,11 +2180,12 @@ function bookRender(d, p, smpc, b) {
   const n = bookFreq(d), row = bookRowFn(d, p), cap = b.cap || b.maxMg || Infinity;
   let goal = b.goal;
   if (p.tgt && !b.tgtDone) goal = p.tgt;
+  const HG = hardGoal(b, goal, p); goal = HG.goal; h += HG.msg;
   if (b.noTitr) {
     h += "<h3>Δόση (" + src + ")</h3>" + row("Δόση συντήρησης", fmt(goal, 2) + (b.kg ? " mg/kg/ημέρα" : " mg/ημέρα"), Math.min(b.kg ? goal * p.w : goal, cap), n);
     h += '<p class="dur">' + b.tsrc + "</p>";
   } else {
-    const o = { kg: b.kg, w: p.w, start: b.start, step: b.step, every: b.every, goal: Math.max(goal, b.start), cap: cap, n: n, row: row, src: b.tsrc };
+    const o = { kg: b.kg, w: p.w, start: HG.start, step: b.step, every: b.every, goal: Math.max(goal, HG.start), cap: cap, n: n, row: row, src: b.tsrc, lim: b.hard ? (b.kg ? b.hard / p.w : b.hard) : 0, t1: b.t1, n1: b.n1 };
     titrDefaults(o);
     h += "<h3>Σχήμα (" + src + ")</h3>" + titrRows(o);
   }
@@ -2167,9 +2205,9 @@ function specRender(p, F, n, s, title) {
   if (s.kg === false && !s.once && p.w < 20 && s.goal) h += '<p class="warn">Η πηγή δίνει σταθερή δόση σε mg, χωρίς βάρος. Για ' + fmt(p.w) + " kg η δόση " + fmt(s.goal, 1) + " mg/ημέρα αντιστοιχεί σε " + fmt(s.goal / p.w, 2) + " mg/kg/ημέρα.</p>";
   if (s.once) return h + onceHtml(p, F, s);
   const row = trow(F, p.w), cap = s.cap || s.maxMg || Infinity;
-  const goal = p.tgt && !s.tgtDone ? p.tgt : s.goal;
+  const HG = hardGoal(s, p.tgt && !s.tgtDone ? p.tgt : s.goal, p), goal = HG.goal; h += HG.msg;
   if (s.noTitr) h += "<h3>Δόση</h3>" + row(s.rowT || "Δόση συντήρησης", fmt(goal, 2) + (s.kg ? " mg/kg/ημέρα" : " mg/ημέρα"), Math.min(s.kg ? goal * p.w : goal, cap), n) + '<p class="dur">' + s.tsrc + "</p>";
-  else { const o = { kg: s.kg, w: p.w, start: s.start, step: s.step, every: s.every, goal: Math.max(goal, s.start), cap: cap, n: n, row: row, src: s.tsrc, t1: s.t1, n1: s.n1 };
+  else { const o = { kg: s.kg, w: p.w, start: HG.start, step: s.step, every: s.every, goal: Math.max(goal, HG.start), cap: cap, n: n, row: row, src: s.tsrc, lim: s.hard ? (s.kg ? s.hard / p.w : s.hard) : 0, t1: s.t1, n1: s.n1 };
     titrDefaults(o); h += "<h3>Σχήμα</h3>" + titrRows(o); }
   return h;
 }
@@ -2219,7 +2257,7 @@ function czpMaint(p) { return p.ageM < 12 ? [0.5, 1] : p.y < 5 ? [1, 3] : p.y < 
 GEN.czp = mkGen({ name: "Clonazepam (Rivotril)", title: "Clonazepam",
   forms: { tab: { label: "Δισκία 0,5 / 2 mg", units: [0.5, 2], mode: "near" }, drp: { label: "Πόσιμες σταγόνες 2,5 mg/ml (1 σταγόνα = 0,1 mg)", liq: true, conc: 2.5, step: 0.04 } }, freqs: [2, 3, 4], defFreq: 3,
   spec: p => { const m = czpMaint(p), s = p.y < 5 ? 0.25 : 0.5;
-    return { kg: false, start: s, step: p.y < 5 ? 0.25 : 0.5, every: 7, goal: m[0], lo: m[0], hi: m[1], max: 20, cite: SMPC("Clonazepam Aristo 0,5 mg", 101295, "23/02/2026"),
+    return { kg: false, start: s, step: p.y < 5 ? 0.25 : 0.5, every: 7, goal: m[0], lo: m[0], hi: m[1], max: null, hard: p.y < 12 ? m[1] : 20, hardTxt: p.y < 12 ? "Είναι το ανώτερο της συντήρησης για την ηλικία (SmPC)." : "", maxNote: p.y < 12 ? "το μέγιστο των 20 mg/ημέρα του SmPC αφορά ενηλίκους" : "το SmPC δίνει 20 mg/ημέρα ως μέγιστο ενηλίκων", cite: SMPC("Clonazepam Aristo 0,5 mg", 101295, "23/02/2026"),
       tsrc: "SmPC: έναρξη έως 0,25 mg/ημέρα σε βρέφη και μικρά παιδιά (1–5 ετών), έως 0,5 mg/ημέρα σε μεγαλύτερα· συντήρηση σε 2–4 εβδομάδες: 0–1 έτους 0,5–1, 1–5 ετών 1–3, 5–12 ετών 3–6 mg/ημέρα, σε 3–4 λήψεις. Το βήμα (0,25–0,5 mg ανά εβδομάδα) είναι από το Pellock (Πίνακας 50.2), γιατί το SmPC δεν το δίνει.",
       notes: ['<span class="warn">Επιβεβαίωσε τις μορφές που κυκλοφορούν στην Ελλάδα.</span> Οι σταγόνες: ml × 25 = αριθμός σταγόνων.'] }; },
   ae: ["Υπνηλία, κόπωση, μυϊκή υποτονία, αταξία, διαταραχές συντονισμού, ζάλη (συχνά παροδικά, στην αρχή).", "Παράδοξες αντιδράσεις: διέγερση, ευερεθιστότητα, επιθετικότητα, διαταραχές ύπνου, εφιάλτες· ενεργοποίηση νέων τύπων κρίσεων.", "Βρέφη και μικρά παιδιά: αυξημένη σιελόρροια και βρογχικές εκκρίσεις (SmPC 4.8).", "Ανοχή, εξάρτηση, στερητικά συμπτώματα. Σπάνια: πρώιμη ήβη."],
@@ -2251,6 +2289,10 @@ GEN.esl = mkGen({ name: "Eslicarbazepine (Zebinix)", title: "Eslicarbazepine",
   forms: { tab: { label: "Δισκία 200 / 800 mg", units: [200, 800], mode: "near" }, sus: { label: "Πόσιμο εναιώρημα 50 mg/ml", liq: true, conc: 50, step: 0.5 } }, freqs: [1], defFreq: 1,
   renal: "Νεφρική ανεπάρκεια (CLcr 30–60 ml/min)",
   spec: p => {
+    if (renalOn()) { const big = p.w >= 60, g = Math.min(10, 400 / p.w), o = { every: 14, hard: 400, hardTxt: "CLcr 30–60 ml/min: το SmPC δίνει 400 mg (10 mg/kg)· παραπάνω μόνο ανάλογα με την ανταπόκριση, χωρίς αριθμό.", max: null, maxNote: "κατά το SmPC η δόση μπορεί να αυξηθεί ανάλογα με την ανταπόκριση, χωρίς να δίνεται όριο", cite: SMPC("Eslicarbazepine Aristo 200 mg", 100270, "02/11/2022"),
+      off: p.y <= 6 ? "Από 6 ετών και κάτω δεν έχει τεκμηριωθεί δόση (SmPC)." : null, notes: ['<span class="bad">CLcr &lt; 30 ml/min: δεν συνιστάται (SmPC).</span>'],
+      tsrc: "SmPC, CLcr 30–60 ml/min: " + (big ? "200 mg ×1 (ή 400 mg μέρα παρά μέρα) για 2 εβδομάδες, μετά 400 mg ×1." : "5 mg/kg ×1 (ή 10 mg/kg μέρα παρά μέρα) για 2 εβδομάδες, μετά 10 mg/kg ×1." + (p.w > 40 ? " Πάνω από 40 kg η σελίδα σταματά στη δόση ενηλίκων (200, μετά 400 mg)." : "")) };
+      return Object.assign(o, big ? { kg: false, start: 200, step: 200, goal: 400, lo: 400, hi: 400 } : { kg: true, start: g / 2, step: g / 2, goal: g, lo: g, hi: g }); }
     if (p.w >= 60) return { kg: false, start: 400, step: 400, every: 14, goal: 800, lo: 800, hi: 1200, max: 1200, cite: SMPC("Eslicarbazepine Aristo 200 mg", 100270, "02/11/2022"), tsrc: "SmPC: παιδιά ≥ 60 kg όπως οι ενήλικες· 400 mg ×1, αύξηση σε 800 mg ×1 μετά από 1–2 εβδομάδες, έως 1200 mg ×1 (1600 mg μόνο σε μονοθεραπεία ενηλίκων)." };
     return { kg: true, start: 10, step: 10, every: 7, goal: 20, lo: 10, hi: 30, max: 30, maxMg: 1200, cap: 1200, cite: SMPC("Eslicarbazepine Aristo 200 mg", 100270, "02/11/2022"),
       off: p.y <= 6 ? "Από 6 ετών και κάτω δεν έχει τεκμηριωθεί δόση (SmPC)." : null,
@@ -2284,8 +2326,11 @@ GEN.fbm = mkGen({ name: "Felbamate (Taloxa)", title: "Felbamate",
 /* Gabapentin: UK SmPC (emc 4121) 4.2 */
 GEN.gbp = mkGen({ name: "Gabapentin (Neurontin)", title: "Gabapentin",
   forms: { cap: { label: "Καψάκια 100 / 300 / 400 mg", units: [100, 300, 400], mode: "near" }, tab: { label: "Δισκία 600 / 800 mg", units: [600, 800], mode: "near" }, sol: { label: "Πόσιμο διάλυμα 50 mg/ml", liq: true, conc: 50, step: 0.5 } }, freqs: [3], defFreq: 3,
-  renal: "Νεφρική ανεπάρκεια",
-  spec: p => p.y >= 12 ? { kg: false, start: 300, step: 300, every: 1, goal: 900, lo: 900, hi: 3600, max: 3600, n1: 1, cite: SMPC("Gabapentin 100 mg", 4121), tsrc: "SmPC (από 12 ετών): 1η ημέρα 300 mg ×1, 2η ημέρα 300 mg ×2, 3η ημέρα 300 mg ×3 (η σελίδα δείχνει τη 2η ημέρα ως ίδιο σύνολο σε 3 λήψεις)· μετά +300 mg/ημέρα ανά 2–3 ημέρες. Αποτελεσματικό εύρος 900–3600 mg/ημέρα." }
+  renal: "Νεφρική ανεπάρκεια (CLcr &lt; 80 ml/min)",
+  spec: p => renalOn() ? { cite: SMPC("Gabapentin 100 mg", 4121), html: "<h3>Νεφρική ανεπάρκεια: Πίνακας 2 του SmPC (ενήλικες)</h3>" +
+      (p.y < 12 ? '<p class="bad">Το SmPC δεν δίνει δόση για παιδιά κάτω των 12 ετών με νεφρική ανεπάρκεια. Οι τιμές του πίνακα είναι ενηλίκων: μην τις δώσεις ως έχουν.</p>' : "") +
+      '<ul class="w"><li>CLcr 50–79 ml/min: <strong>600–1800 mg/ημέρα</strong></li><li>CLcr 30–49: <strong>300–900 mg/ημέρα</strong></li><li>CLcr 15–29: <strong>150–600 mg/ημέρα</strong></li><li>CLcr &lt; 15: <strong>150–300 mg/ημέρα</strong>, μειωμένα ανάλογα με την κάθαρση</li></ul>' +
+      '<p class="dur">Σύνολο ημέρας, σε 3 λήψεις. Τα 150 mg/ημέρα δίνονται ως 300 mg μέρα παρά μέρα. Αιμοκάθαρση: επιπλέον 200–300 mg μετά από κάθε 4ωρη συνεδρία.</p>' } : p.y >= 12 ? { kg: false, start: 300, step: 300, every: 1, goal: 900, lo: 900, hi: 3600, max: 3600, n1: 1, cite: SMPC("Gabapentin 100 mg", 4121), tsrc: "SmPC (από 12 ετών): 1η ημέρα 300 mg ×1, 2η ημέρα 300 mg ×2, 3η ημέρα 300 mg ×3 (η σελίδα δείχνει τη 2η ημέρα ως ίδιο σύνολο σε 3 λήψεις)· μετά +300 mg/ημέρα ανά 2–3 ημέρες. Αποτελεσματικό εύρος 900–3600 mg/ημέρα." }
     : { kg: true, start: 10, step: 10, every: 1, goal: p.y < 5 ? 40 : 30, lo: p.y < 5 ? 40 : 25, hi: p.y < 5 ? 40 : 35, max: 50, cite: SMPC("Gabapentin 100 mg", 4121),
       off: p.y < 6 ? "Το SmPC καλύπτει παιδιά από 6 ετών. Κάτω των 6: Pellock και Wyllie δίνουν 40 mg/kg/ημέρα για 3–4 ετών (δοσολογία FDA)." : null,
       tsrc: "SmPC (από 6 ετών): έναρξη 10–15 mg/kg/ημέρα, τιτλοποίηση σε περίπου 3 ημέρες έως 25–35 mg/kg/ημέρα· έως 50 mg/kg/ημέρα καλά ανεκτά. Πάντα 3 λήψεις, όχι πάνω από 12 ώρες μεταξύ τους." + (p.y < 5 ? " 3–4 ετών: 40 mg/kg/ημέρα (Pellock, Wyllie)." : "") },
@@ -2337,14 +2382,14 @@ BOOK.pel.nzp = p => ({ kg: true, start: 0.1, step: 0.1, every: 7, goal: Math.max
 BOOK.wyl.nzp = p => ({ kg: true, noTitr: true, start: 1, goal: 1, lo: 1, hi: 1, max: null, cite: WYL(48),
   tsrc: "Wyllie: συνήθης δόση στα παιδιά 1 mg/kg/ημέρα (ενήλικες 0,5)· έχουν χρησιμοποιηθεί αρχικές δόσεις 1–6 mg/ημέρα με σταδιακή αύξηση έως 60 mg/ημέρα.",
   notes: ['<span class="bad">Το Pellock αναφέρει αυξημένη θνησιμότητα πάνω από 0,8 mg/kg/ημέρα· το Wyllie συστήνει εξαιρετική προσοχή κάτω των 4 ετών.</span>'] });
-BOOK.pel.czp = p => p.w < 30 ? { kg: true, start: 0.02, step: 0.25 / p.w, every: 7, goal: 0.1, lo: 0.1, hi: 0.2, max: null, maxMg: 20, cap: 20, cite: PEL(50, "769, 775"),
+BOOK.pel.czp = p => p.w < 30 ? { kg: true, start: 0.02, step: 0.25 / p.w, every: 7, goal: 0.1, lo: 0.1, hi: 0.2, max: null, hard: 0.2 * p.w, hardTxt: "Είναι τα 0,2 mg/kg/ημέρα, το ανώτερο της πηγής (με επαγωγείς).", maxNote: "τα 20 mg/ημέρα της πηγής αφορούν μεγάλα παιδιά και ενηλίκους", cite: PEL(50, "769, 775"),
     tsrc: "Pellock: κάτω από 30 kg έναρξη 0,01–0,03 mg/kg/ημέρα σε 2–3 λήψεις, αύξηση 0,25–0,5 mg/ημέρα ανά 5–7 ημέρες έως 0,1 mg/kg/ημέρα (0,2 με επαγωγείς ενζύμων), μέγιστο 20 mg/ημέρα." }
-  : { kg: false, start: 0.5, step: 0.5, every: 7, goal: Math.max(0.5, Math.round(0.1 * p.w * 2) / 2), lo: null, hi: null, max: 20, cite: PEL(50, "769, 775"),
+  : { kg: false, start: 0.5, step: 0.5, every: 7, goal: Math.max(0.5, Math.round(0.1 * p.w * 2) / 2), lo: 0.1 * p.w, hi: 0.2 * p.w, max: null, hard: Math.min(20, 0.2 * p.w), hardTxt: "Είναι τα 0,2 mg/kg/ημέρα, το ανώτερο της πηγής (με επαγωγείς).", maxNote: "τα 20 mg/ημέρα της πηγής αφορούν μεγάλα παιδιά και ενηλίκους", cite: PEL(50, "769, 775"),
     tsrc: "Pellock: από 30 kg έναρξη 0,5 mg/ημέρα, αύξηση 0,25–0,5 mg/ημέρα ανά 5–7 ημέρες έως 0,1 mg/kg/ημέρα (0,2 με επαγωγείς), μέγιστο 20 mg/ημέρα." };
 BOOK.wyl.czp = p => ({ kg: true, noTitr: true, start: 0.01, goal: 0.02, lo: 0.01, hi: 0.02, max: null, cite: WYL(48), tsrc: "Wyllie: χρόνια θεραπεία στα παιδιά 0,01–0,02 mg/kg/ημέρα (το Pellock δίνει αυτές τις τιμές ως δόση έναρξης, με στόχο 0,1–0,2 mg/kg/ημέρα) (ενήλικες έως 8 mg/ημέρα) σε 2–3 λήψεις. Τα παιδιά χρειάζονται σχετικά μεγαλύτερες δόσεις λόγω κάθαρσης. Διακοπή με μείωση 0,04 mg/kg ανά εβδομάδα." });
 BOOK.pel.clz = p => ({ kg: true, start: 0.3, step: 0.3, every: 7, goal: Math.max(0.3, p.tgt || 0.3), tgtDone: true, lo: null, hi: null, max: 3, maxMg: 60, cap: 60, cite: PEL(50, "769, 776"),
   tsrc: "Pellock: έναρξη 0,3 mg/kg/ημέρα, αυξήσεις 0,3–0,6 mg/kg/ημέρα ανά 5–7 ημέρες, σε 2 λήψεις, έως 3 mg/kg/ημέρα (μέγιστο 60 mg/ημέρα). Το βιβλίο δεν δίνει στόχο: βάλε δόση-στόχο για σχήμα." });
-BOOK.wyl.clz = p => ({ kg: true, start: 0.3, step: 0.3, every: 7, goal: Math.max(0.3, p.tgt || 0.3), tgtDone: true, lo: null, hi: null, max: 3, cite: WYL(48), tsrc: "Wyllie: αρχική δόση 0,3 mg/kg/ημέρα (7,5 mg ×3 στους ενήλικες), αργές αυξήσεις, έως 3 mg/kg/ημέρα στα παιδιά. Το βήμα είναι προεπιλογή της σελίδας." });
+BOOK.wyl.clz = p => ({ kg: true, start: 0.3, step: 0.3, every: 7, goal: Math.max(0.3, p.tgt || 0.3), tgtDone: true, lo: null, hi: null, max: 3, maxMg: p.y >= 12 ? 90 : 60, cap: p.y >= 12 ? 90 : 60, hard: Math.min(3 * p.w, p.y >= 12 ? 90 : 60), hardTxt: "Είναι 3 mg/kg/ημέρα (Wyllie), έως " + (p.y >= 12 ? 90 : 60) + " mg/ημέρα (FDA" + (p.y < 9 ? " από 9 ετών" : "") + ").", cite: WYL(48), tsrc: "Wyllie: αρχική δόση 0,3 mg/kg/ημέρα (7,5 mg ×3 στους ενήλικες), αργές αυξήσεις, έως 3 mg/kg/ημέρα στα παιδιά. Το βήμα είναι προεπιλογή της σελίδας." });
 BOOK.pel.prm = p => p.w <= 20 ? { kg: true, noTitr: true, start: 10, goal: 10, lo: 10, hi: p.ageM < 12 ? 25 : 20, max: null, cite: PEL(49, "758"),
     tsrc: "Pellock: συντήρηση βρέφη 10–25, παιδιά 10–20 mg/kg/ημέρα σε 3–4 λήψεις. Η αρχική δόση δίνεται μόνο για &gt; 20 kg (¼ δισκίου 250 mg το βράδυ, αυξήσεις ανά 3 ημέρες)." }
   : { kg: true, start: 62.5 / p.w, step: 62.5 / p.w, every: 3, goal: 10, lo: 10, hi: 20, max: null, cite: PEL(49, "758"), t1: ", το βράδυ", n1: 1,
@@ -2392,14 +2437,14 @@ function isAcute(d) { return d === "res" || !!(GEN[d] && GEN[d].acute); }
 /* Μία δόση (κρίση): mg ανά δόση, ml ή ολόκληρες μονάδες· αλλιώς sachets (κανόνας της σελίδας). */
 function onceRow(title, sub, mg, F, dayV, daySub) {
   let pv, ps = "";
-  if (!F || (!F.liq && !F.units)) pv = fmt(mg, 1) + " mg";
+  if (!F || (!F.liq && !F.units)) pv = fmt(mg, mg < 10 ? 2 : 1) + " mg";
   else if (F.liq) {
     const st = typeof F.step === "function" ? F.step(mg / F.conc) : F.step, v = roundTo(mg / F.conc, st), mgv = v * F.conc;
     pv = fmt(mg, 1) + " mg"; ps = fmt(v, 2) + " ml" + (Math.abs(mgv - mg) > Math.max(0.5, mg * 0.005) ? " (= " + fmt(mgv, 1) + " mg)" : "");
   } else {
     const c = combo(mg, F.units, F.mode || "near");
     if (c && Math.abs(c.sum - mg) <= mg * 0.1 + 1e-9) { pv = fmt(c.sum, 1) + " mg"; ps = c.text + (Math.abs(c.sum - mg) > 0.05 ? " · υπολογ. " + fmt(mg, 1) + " mg" : ""); }
-    else if (!F.noSplit) { const sm = sachetMg(mg); pv = "Sachets " + fmt(sm, 1) + " mg"; ps = SACH_S + " · υπολογ. " + fmt(mg, 1) + " mg"; }
+    else if (!F.noSplit) { const sm = sachetMg(mg); pv = "Sachets " + fmtMg(sm) + " mg"; ps = SACH_S + " · υπολογ. " + fmtMg(mg) + " mg"; }
     else { pv = '<span class="err">Δεν βγαίνει με ολόκληρες μονάδες</span>'; ps = "υπολογ. " + fmt(mg, 1) + " mg"; }
   }
   return phase(title, sub, "κρίση", pv, ps, dayV, daySub, "");
@@ -2411,6 +2456,7 @@ function onceCalc(s, w) {
   return { per, day };
 }
 function onceHtml(p, F, s) {
+  if (s.F) F = s.F; /* δόση μόνο σε mg, όχι με τη μορφή της λίστας */
   const c = onceCalc(s, p.w);
   const sub = s.kg ? fmt(s.dose, 2) + " mg/kg" + (s.maxDose && s.dose * p.w > s.maxDose ? " · έως " + fmt(s.maxDose, 1) + " mg ανά δόση" : "") : "";
   const dv = c.day != null ? fmt(c.day, 1) + " mg" : "—";
@@ -2470,6 +2516,7 @@ function triptanCommon(o) {
     mon: ["<strong>Όχι πάνω από 4–6 κρίσεις τον μήνα</strong> με τριπτάνη (Nelson): κίνδυνος κεφαλαλγίας από υπερβολική χρήση φαρμάκων.", "Αν δεν απαντά σε μία τριπτάνη, αξίζει δοκιμή άλλης (Nelson).", "Αρτηριακή πίεση."],
     care: ["Αντένδειξη: ισχαιμική καρδιοπάθεια, ΑΕΕ/TIA, μέτρια ή σοβαρή υπέρταση, σοβαρή ηπατική ανεπάρκεια· όχι μαζί με εργοταμίνη, DHE ή άλλη τριπτάνη μέσα στο 24ωρο (SmPC 4.3).", "Σύνδρομο σεροτονίνης με SSRI ή SNRI (SmPC 4.4).", "Όχι για προφύλαξη. Δεύτερη δόση μόνο αν η πρώτη βοήθησε και ο πόνος επανήλθε."] }, o);
 }
+const SUM40 = '<span class="bad">Κάτω των 40 kg χρειάζεται μικρότερη δόση (Nelson)· δισκίο 25 mg δεν υπάρχει στις μορφές 50 / 100 mg.</span>';
 GEN.sum = mkGen(triptanCommon({ name: "Sumatriptan (Imigran)", title: "Sumatriptan",
   regs: { smpc: "SmPC (ρινικό 10 mg)", nel: "Nelson 2024", fen: "Fenichel 2019" },
   forms: { nas: { label: "Ρινικό εκνέφωμα 10 / 20 mg", units: [10, 20], mode: "near", noSplit: true }, tab: { label: "Δισκία 50 / 100 mg", units: [50, 100], mode: "near", noSplit: true }, sc: { label: "Υποδόρια ένεση 6 mg", units: [6], mode: "near", noSplit: true } },
@@ -2477,16 +2524,17 @@ GEN.sum = mkGen(triptanCommon({ name: "Sumatriptan (Imigran)", title: "Sumatript
     const f = $("gForm").value;
     if (reg === "smpc") {
       if (f !== "nas") return { err: "Το SmPC δεν συνιστά δισκία sumatriptan κάτω των 18 ετών (emc 3355: η αποτελεσματικότητα στις ηλικίες 10–17 δεν αποδείχθηκε). Για εφήβους 12–17 ετών το SmPC δίνει μόνο το ρινικό 10 mg. Για δισκία ή υποδόρια διάλεξε Nelson ή Fenichel." };
-      if (p.y < 12) return { err: "Το SmPC (Imigran ρινικό, emc 2214) δεν το συνιστά κάτω των 12 ετών. Τα βιβλία (Nelson, Fenichel) δεν δίνουν ηλικιακό όριο." };
+      if (p.y < 12) return { err: "Το SmPC (Imigran ρινικό, emc 2214) δεν το συνιστά κάτω των 12 ετών. Το Nelson το αναφέρει σε παιδιά πάνω από 8 ετών." };
       return { once: true, kg: false, dose: 10, maxDayMg: 20, nMax: "έως 2 δόσεις, τουλάχιστον 2 ώρες μεταξύ τους", rep: "μόνο αν η πρώτη δόση βοήθησε και ο πόνος επανήλθε, τουλάχιστον 2 ώρες μετά. Αν η πρώτη δεν βοήθησε, όχι δεύτερη για την ίδια κρίση.",
         cite: SMPC("Imigran 10 mg Nasal Spray", 2214, "15/10/2025") + " Έφηβοι 12–17 ετών: 10 mg σε ένα ρουθούνι, με σύσταση ειδικού.", tsrc: "SmPC: έφηβοι 12–17 ετών 10 mg (ενήλικες 20 mg)." };
     }
     if (p.y < 6) return { err: "Τα βιβλία δεν δίνουν δόση τριπτάνης για αυτή την ηλικία. Η μικρότερη εγκεκριμένη ηλικία για τριπτάνη είναι τα 6 έτη (rizatriptan, FDA)." };
     const off = "Οι τριπτάνες δεν έχουν εγκριθεί από το FDA για παιδιά (Fenichel)· η χρήση είναι εκτός ένδειξης.";
-    if (reg === "nel") return f === "tab" ? { once: true, kg: false, dose: 50, alt: [{ t: "Εναλλακτικά", mg: 25 }, { t: "Εναλλακτικά", mg: 100 }], maxDayMg: null, rep: "τουλάχιστον 2 ώρες μετά, αν ο πόνος επανέλθει (SmPC ενηλίκων).", off, cite: "Πηγή: " + NEL + ": από το στόμα 25, 50 ή 100 mg· ρινικό 10 mg· υποδόρια 6 mg.", tsrc: "Nelson: δεν δίνει βάρος ή ηλικία για κάθε δόση." }
-      : f === "sc" ? { once: true, kg: false, dose: 6, rep: "κατά SmPC ενηλίκων.", off, cite: "Πηγή: " + NEL + ": υποδόρια 6 mg." }
+    if (reg === "nel") return f === "tab" ? { once: true, kg: false, dose: p.w < 40 ? 25 : 50, alt: p.w < 40 ? [] : [{ t: "Εναλλακτικά", mg: 25 }, { t: "Εναλλακτικά", mg: 100 }], maxDayMg: null, rep: "τουλάχιστον 2 ώρες μετά, αν ο πόνος επανέλθει (SmPC ενηλίκων).", off, cite: "Πηγή: " + NEL + ": από το στόμα 25, 50 ή 100 mg· ρινικό 10 mg· υποδόρια 6 mg.", tsrc: "Nelson: κάτω των 40 kg χρειάζεται μικρότερη δόση, χωρίς να δίνει αριθμό· ανά κιλό δίνει μόνο την υποδόρια (0,06 mg/kg).", notes: p.w < 40 ? [SUM40] : null }
+      : f === "sc" ? { once: true, kg: true, dose: 0.06, maxDose: 6, F: {}, rep: "κατά SmPC ενηλίκων.", off, cite: "Πηγή: " + NEL + ": υποδόρια 0,06 mg/kg· στον πίνακα 6 mg.", tsrc: "Nelson: 0,06 mg/kg υποδόρια, έως 6 mg.",
+          notes: p.w < 100 ? ['<span class="' + (p.w < 40 ? "bad" : "warn") + '">Η έτοιμη ένεση των 6 mg δίνει ολόκληρα τα 6 mg = ' + fmt(6 / p.w, 2) + " mg/kg" + (p.w < 40 ? ": πολύ πάνω από τη δόση, όχι κάτω των 40 kg." : ", πάνω από τα 0,06 mg/kg.") + "</span>"] : null }
       : { once: true, kg: false, dose: 10, rep: "τουλάχιστον 2 ώρες μετά, αν ο πόνος επανέλθει.", maxDayMg: 20, off, cite: "Πηγή: " + NEL + ": ρινικό 10 mg." };
-    return f === "tab" ? { once: true, kg: false, dose: 50, alt: [{ t: "Εναλλακτικά", mg: 100 }], off, cite: "Πηγή: " + FEN + ": από το στόμα 50–100 mg.", rep: "κατά SmPC ενηλίκων, τουλάχιστον 2 ώρες μετά." }
+    return f === "tab" ? { once: true, kg: false, dose: 50, alt: p.w < 40 ? [] : [{ t: "Εναλλακτικά", mg: 100 }], notes: p.w < 40 ? [SUM40] : null, off, cite: "Πηγή: " + FEN + ": από το στόμα 50–100 mg.", rep: "κατά SmPC ενηλίκων, τουλάχιστον 2 ώρες μετά." }
       : f === "sc" ? { once: true, kg: false, dose: 3, alt: [{ t: "Εναλλακτικά", mg: 6 }], off, cite: "Πηγή: " + FEN + ": υποδόρια 3–6 mg, όταν ο έμετος δεν επιτρέπει λήψη από το στόμα." }
       : { once: true, kg: false, dose: 5, alt: [{ t: "Εναλλακτικά", mg: 20 }], off, cite: "Πηγή: " + FEN + ": ρινικό 5 ή 20 mg (ανεκτό, αποτελεσματικότερο από εικονικό φάρμακο, συνιστάται).", notes: ["Το ρινικό 5 mg δεν βγαίνει από εκνέφωμα 10 / 20 mg."] };
   },
@@ -2509,6 +2557,7 @@ GEN.zol = mkGen(triptanCommon({ name: "Zolmitriptan (Zomig)", title: "Zolmitript
   },
   adult: "2,5 mg (ή 5 mg), δεύτερη δόση τουλάχιστον 2 ώρες μετά, έως 10 mg/24ωρο (SmPC)." }));
 
+const RIZPRP = p => p.w < 40 ? '<span class="bad">Αν το παιδί παίρνει προπρανολόλη: ΟΧΙ rizatriptan κάτω των 40 kg (FDA 2.4).</span>' : '<span class="bad">Αν το παιδί παίρνει προπρανολόλη: μόνο 5 mg, μία δόση στο 24ωρο (FDA 2.4).</span>';
 GEN.riz = mkGen(triptanCommon({ name: "Rizatriptan (Maxalt)", title: "Rizatriptan",
   regs: { fda: "FDA (6–17 ετών)", fen: "Fenichel 2019" },
   forms: { tab: { label: "Δισκία ή διασπειρόμενα 5 / 10 mg", units: [5, 10], mode: "near", noSplit: true } },
@@ -2517,10 +2566,10 @@ GEN.riz = mkGen(triptanCommon({ name: "Rizatriptan (Maxalt)", title: "Rizatripta
     if (reg === "fda") {
       if (p.y < 6) return { err: "Το FDA (Maxalt) το εγκρίνει από 6 ετών." };
       return { once: true, kg: false, dose: p.w < 40 ? 5 : 10, maxDayMg: p.w < 40 ? 5 : 10, nMax: "1 δόση", rep: "η ασφάλεια και η αποτελεσματικότητα περισσότερων από 1 δόσης μέσα σε 24 ώρες στις ηλικίες 6–17 δεν έχουν τεκμηριωθεί (FDA).",
-        cite: FDA("Maxalt", "007b4644") + " 6–17 ετών: κάτω των 40 kg 5 mg, από 40 kg 10 mg.", notes: [uk, "Με προπρανολόλη: στους ενήλικες μόνο 5 mg (FDA 2.4, SmPC). Δόσεις τουλάχιστον 2 ώρες μετά την προπρανολόλη."] };
+        cite: FDA("Maxalt", "007b4644") + " 6–17 ετών: κάτω των 40 kg 5 mg, από 40 kg 10 mg.", notes: [uk, RIZPRP(p)] };
     }
     if (p.y < 6) return { err: "Το FDA το εγκρίνει από 6 ετών· το Fenichel δεν δίνει ηλικία." };
-    return { once: true, kg: false, dose: p.w < 40 ? 5 : 10, alt: [{ t: "Εναλλακτικά", mg: p.w < 40 ? 10 : 5 }], rep: "κατά FDA, 1 δόση στο 24ωρο στα παιδιά.", off: "Εκτός SmPC κάτω των 18 ετών.", cite: "Πηγή: " + FEN + ": rizatriptan 5–10 mg.", notes: [uk] };
+    return { once: true, kg: false, dose: p.w < 40 ? 5 : 10, alt: [{ t: "Εναλλακτικά", mg: p.w < 40 ? 10 : 5 }], rep: "κατά FDA, 1 δόση στο 24ωρο στα παιδιά.", off: "Εκτός SmPC κάτω των 18 ετών.", cite: "Πηγή: " + FEN + ": rizatriptan 5–10 mg.", notes: [uk, RIZPRP(p)] };
   },
   adult: "10 mg, δεύτερη δόση τουλάχιστον 2 ώρες μετά, έως 2 δόσεις/24ωρο· με προπρανολόλη 5 mg (SmPC)." }));
 
@@ -2573,7 +2622,7 @@ GEN.prp = mkGen({ name: "Propranolol (Inderal)", title: "Propranolol", cat: "mig
   },
   ae: ["Κόπωση, ψυχρά άκρα, βραδυκαρδία, υπόταση, ζάλη, λήθαργος (Nelson).", "Διαταραχές ύπνου, εφιάλτες, κατάθλιψη (Fenichel: δοσοεξαρτώμενη, συχνός λόγος να μη χρησιμοποιείται στα παιδιά), δυσανεξία στην άσκηση.", "Βρογχόσπασμος. Υπογλυκαιμία, ιδίως σε νηστεία."],
   mon: ["<strong>Σφύξεις και αρτηριακή πίεση</strong> πριν από κάθε αύξηση.", "<strong>Διάθεση</strong> (κατάθλιψη).", "Ημερολόγιο κεφαλαλγίας: εκτίμηση μετά από 2–3 μήνες στη δόση-στόχο.", "Τα επίπεδα στο αίμα δεν βοηθούν (Fenichel)."],
-  care: ["Αντένδειξη: άσθμα ή βρογχόσπασμος, βραδυκαρδία, κολποκοιλιακός αποκλεισμός, υπόταση, τάση για υπογλυκαιμία (παρατεταμένη νηστεία), μεταβολική οξέωση (SmPC 4.3)· Fenichel: άσθμα και διαβήτης.", "Μη διακοπή απότομα: Fenichel, επανεμφάνιση κεφαλαλγιών μετά από 6–12 μήνες θεραπείας.", "Rizatriptan: μόνο 5 mg, τουλάχιστον 2 ώρες μετά (SmPC rizatriptan).", "Το βραδείας αποδέσμευσης χρειάζεται κατά ένα τρίτο μεγαλύτερη δόση (Fenichel)."],
+  care: ["Αντένδειξη: άσθμα ή βρογχόσπασμος, βραδυκαρδία, κολποκοιλιακός αποκλεισμός, υπόταση, τάση για υπογλυκαιμία (παρατεταμένη νηστεία), μεταβολική οξέωση (SmPC 4.3)· Fenichel: άσθμα και διαβήτης.", "Μη διακοπή απότομα: Fenichel, επανεμφάνιση κεφαλαλγιών μετά από 6–12 μήνες θεραπείας.", "<strong>Rizatriptan μαζί με προπρανολόλη:</strong> κάτω των 40 kg όχι· από 40 kg μόνο 5 mg, μία δόση στο 24ωρο (FDA 2.4).", "Το βραδείας αποδέσμευσης χρειάζεται κατά ένα τρίτο μεγαλύτερη δόση (Fenichel)."],
   adult: "Ημικρανία: 40 mg ×2–3, αύξηση ανά εβδομάδα, συνήθως 80–160 mg/ημέρα (SmPC)." });
 
 GEN.ami = mkGen({ name: "Amitriptyline (Saroten)", title: "Amitriptyline", cat: "migP", regKeep: true, regLabel: "Πηγή",
@@ -2684,7 +2733,8 @@ Object.assign(PARENT, {
   mag: { ae: ["Μαλακά κόπρανα ή διάρροια."], watch: ["Κρατήστε ημερολόγιο πονοκεφάλων."], tests: [] },
   q10: { ae: ["Συνήθως καλά ανεκτό."], watch: ["Δίνεται με φαγητό που έχει λίπος."], tests: [] }
 });
-PARENT.zol = PARENT.riz = PARENT.alm = PARENT.sum;
+PARENT.zol = PARENT.alm = PARENT.sum;
+PARENT.riz = { ae: PARENT.sum.ae, watch: ["Δίνεται όσο πιο νωρίς στον πονοκέφαλο.", "Μόνο μία δόση στο 24ωρο. Μη δώσετε δεύτερη, ακόμη κι αν ο πόνος γυρίσει.", "Αν το παιδί παίρνει προπρανολόλη, μην το δώσετε χωρίς να ρωτήσετε τον γιατρό.", "Όχι πάνω από 4 κρίσεις τον μήνα χωρίς να το πείτε στον γιατρό.", "Πόνος στο στήθος που δεν περνά: επικοινωνήστε άμεσα."], tests: [] };
 
 
 /* ======================= Σπαστικότητα και δυστονία (v4.3) ======================= */
@@ -2693,6 +2743,9 @@ const FENMOV = "Fenichel’s Clinical Pediatric Neurology, 8η έκδ. (2019), �
 GEN.bac = mkGen({ name: "Baclofen (Lioresal)", title: "Baclofen", cat: "spa",
   forms: { sol: { label: "Πόσιμο διάλυμα 10 mg/5 ml", liq: true, conc: 2, step: 0.1 }, tab: { label: "Δισκία 10 / 25 mg", units: [10, 25], mode: "near" } }, freqs: [2, 3, 4], defFreq: 4,
   spec: p => { const mx = p.y < 8 ? 40 : 60;
+    if (renalOn()) { const g = Math.min(5, 0.3 * p.w); return { kg: false, noTitr: true, goal: g, lo: null, hi: g, max: null, hard: g, hardTxt: "Νεφρική ανεπάρκεια.", noTitrTxt: "σε νεφρική ανεπάρκεια το SmPC δίνει μία πολύ χαμηλή δόση, χωρίς σχήμα αύξησης", rowT: "Δόση σε νεφρική ανεπάρκεια", cite: SMPC("Baclofen 10 mg/5 ml oral solution", 11850, "10/07/2026"),
+      tsrc: "SmPC: σε νεφρική ανεπάρκεια ή χρόνια αιμοκάθαρση ιδιαίτερα χαμηλή δόση, περίπου 5 mg/ημέρα." + (g < 5 ? " Για αυτό το βάρος η σελίδα δεν ξεπερνά τη συνήθη δόση έναρξης (0,3 mg/kg/ημέρα)." : ""),
+      notes: ['<span class="bad">Σε τελικό στάδιο μόνο αν το όφελος υπερτερεί του κινδύνου. Στενή παρακολούθηση για τοξικότητα (υπνηλία, σύγχυση, εγκεφαλοπάθεια).</span>', GRCHK] }; }
     return { kg: true, start: 0.3, step: 0.3, every: 7, goal: 0.75, lo: 0.75, hi: 2, max: 2, maxMg: mx, cap: mx, cite: SMPC("Baclofen 10 mg/5 ml oral solution", 11850, "10/07/2026"),
       tsrc: "SmPC: έναρξη περίπου 0,3 mg/kg/ημέρα σε 2–4 λήψεις (κατά προτίμηση 4), αύξηση με προσοχή περίπου ανά εβδομάδα, συντήρηση 0,75–2 mg/kg/ημέρα. Μέγιστο 2 mg/kg/ημέρα, έως 40 mg/ημέρα κάτω των 8 ετών και 60 mg/ημέρα από 8 ετών. Το βήμα (+0,3 mg/kg/ημέρα) είναι προεπιλογή της σελίδας. Αν δεν υπάρχει όφελος 6–8 εβδομάδες μετά τη μέγιστη δόση, επανεκτίμηση.",
       notes: [p.w < 33 ? "Τα δισκία δεν είναι κατάλληλα κάτω των 33 kg: χρησιμοποίησε το πόσιμο διάλυμα (SmPC)." : "", p.ageM < 12 ? '<span class="warn">Κάτω του 1 έτους τα δεδομένα είναι πολύ περιορισμένα (SmPC): στάθμιση οφέλους και κινδύνου.</span>' : "", GRCHK] }; },
@@ -2751,11 +2804,13 @@ GEN.thp = mkGen({ name: "Trihexyphenidyl (Artane)", title: "Trihexyphenidyl", ca
   care: ["Διακοπή σταδιακά.", "Αντένδειξη σε γλαύκωμα κλειστής γωνίας (FDA)."],
   adult: "1 mg την 1η ημέρα, +2 mg ανά 3–5 ημέρες έως 6–10 mg/ημέρα (FDA)." });
 
-GEN.ldp = mkGen({ name: "Levodopa / carbidopa (Sinemet)", title: "Levodopa / carbidopa", cat: "spa",
+GEN.ldp = mkGen({ name: "Levodopa / carbidopa (Sinemet)", title: "Levodopa / carbidopa", cat: "spa", noTarget: true,
   forms: { t50: { label: "Δισκία 12,5/50 mg (mg levodopa)", units: [50], mode: "near" }, t100: { label: "Δισκία 25/100 mg (mg levodopa)", units: [100], mode: "near" }, t250: { label: "Δισκία 25/250 mg (mg levodopa)", units: [250], mode: "near" } }, freqs: [2, 3, 4], defFreq: 3,
-  spec: p => ({ kg: true, noTitr: true, goal: 7, lo: 7, hi: 9, max: null, noTitrTxt: "το Fenichel δίνει μόνο εύρος, χωρίς σχήμα· η σελίδα δείχνει το κατώτερο όριο", rowT: "Δόση levodopa",
-    off: "Το SmPC (Sinemet, emc 1654, 08/10/2026) δεν το συνιστά κάτω των 18 ετών. Το Nelson (Πίνακας 637.18) συνιστά δοκιμή carbidopa/levodopa σε κάθε μη ειδική δυστονία και στα νοσήματα νευροδιαβιβαστών (σύνδρομο Segawa), εκτός από την έλλειψη AADC, όπου μπορεί να χειροτερέψει· δεν δίνει δόση.",
-    cite: "Πηγή δόσης: " + FENMOV + ": levodopa 7–9 mg/kg/ημέρα συχνά βοηθά (σε γενετική κινητική διαταραχή χωρίς κατευθυντήριες οδηγίες).", tsrc: "Οι δόσεις αφορούν levodopa (mg). Το Fenichel συνιστά επίσης δοκιμή carbidopa-levodopa σε βρέφη με επεισόδια δυστονίας με ημερήσια διακύμανση. Έλεγξε τη δοσολογία για τη δοπαμινο-ευαίσθητη δυστονία στο βιβλίο σου, γιατί εδώ δεν βρέθηκε αριθμός." }),
+  spec: p => ({ off: "Το SmPC (Sinemet, emc 1654, 08/10/2026) δεν το συνιστά κάτω των 18 ετών. Το Nelson (Πίνακας 637.18) συνιστά δοκιμή carbidopa/levodopa σε κάθε μη ειδική δυστονία και στα νοσήματα νευροδιαβιβαστών (σύνδρομο Segawa), εκτός από την έλλειψη AADC, όπου μπορεί να χειροτερέψει· δεν δίνει δόση.",
+    cite: "Πηγή: " + FENMOV + ", σ. 286.",
+    html: '<h3>Δυστονία</h3><p class="bad">Καμία πηγή της σελίδας δεν δίνει δόση ανά κιλό για τη δυστονία, γι’ αυτό δεν υπολογίζεται δόση.</p>' +
+      '<p class="dur">Fenichel: έναρξη με τη <strong>μικρότερη δυνατή δόση</strong> και αργή αύξηση μέχρι να υπάρξει ανταπόκριση. Η δυστονία από έλλειψη GTP cyclohydrolase 1 (DYT-GCH1, Segawa) απαντά σε πολύ μικρές δόσεις levodopa.</p>' +
+      '<p class="note">Τα 7–9 mg/kg/ημέρα levodopa του ίδιου βιβλίου (σ. 281) αφορούν άλλη νόσο, την καλοήθη οικογενή χορεία, και δεν είναι δόση έναρξης.</p>' }),
   ae: ["Ναυτία, έμετος, ορθοστατική υπόταση (λιγότερα όταν η carbidopa είναι επαρκής, SmPC).", "Δυσκινησίες, βλεφαρόσπασμος (πρώιμο σημείο υπερδοσολογίας, SmPC).", "Υπνηλία, διαταραχές ύπνου, ψευδαισθήσεις."],
   mon: ["Ακούσιες κινήσεις κατά την αύξηση.", "Αρτηριακή πίεση."],
   care: ["Όχι με μη εκλεκτικούς MAO αναστολείς. Οι νευροληπτικοί και η μετοκλοπραμίδη μειώνουν το αποτέλεσμα (SmPC)."],
@@ -2807,7 +2862,8 @@ function drugSummary(d, p) {
   if (TITR) {
     const T = TITR, step = num("tStep") || T.step, every = Math.max(1, Math.round(num("tEvery") || T.every));
     const tu = T.kg ? " mg/kg/ημέρα" : " mg/ημέρα", tm = v => T.kg ? " (" + mgf(Math.min(v * w, T.cap || Infinity)) + " mg)" : "";
-    if (!(T.goal > T.start + 1e-9)) t = "δόση έναρξης " + fmt(T.start, 2) + tu + tm(T.start) + " ίση με τον στόχο, χωρίς αυξήσεις. Αν χρειαστεί αύξηση: " + fmt(step, 2) + tu + tm(step) + " κάθε " + (every % 7 === 0 ? (every / 7 === 1 ? "εβδομάδα" : every / 7 + " εβδομάδες") : every === 1 ? "ημέρα" : every + " ημέρες") + ".";
+    if (T.lim && T.start >= T.lim - 1e-6) t = "δόση έναρξης " + fmt(T.start, 2) + tu + tm(T.start) + ", που είναι και το ανώτατο όριο: χωρίς αυξήσεις.";
+    else if (!(T.goal > T.start + 1e-9)) t = "δόση έναρξης " + fmt(T.start, 2) + tu + tm(T.start) + " ίση με τον στόχο, χωρίς αυξήσεις. Αν χρειαστεί αύξηση: " + fmt(step, 2) + tu + tm(step) + " κάθε " + (every % 7 === 0 ? (every / 7 === 1 ? "εβδομάδα" : every / 7 + " εβδομάδες") : every === 1 ? "ημέρα" : every + " ημέρες") + ".";
     else t = "έναρξη " + fmt(T.start, 2) + tu + tm(T.start) + ", αύξηση κατά " + fmt(step, 2) + tu + tm(step) + " κάθε " + (every % 7 === 0 ? (every / 7 === 1 ? "εβδομάδα" : every / 7 + " εβδομάδες") : every === 1 ? "ημέρα" : every + " ημέρες") + ", έως " + fmt(T.goal, 2) + tu + tm(T.goal) + ".";
   } else if (r.step && r.step !== "—") t = r.step.charAt(0).toUpperCase() + r.step.slice(1).replace(/\.$/, "") + (r.noTitr ? "." : ". Αναλυτικά στο σχήμα παρακάτω.");
   else t = "Αναλυτικά στο σχήμα παρακάτω.";
@@ -2829,29 +2885,32 @@ function checkDose(p) {
   if (d === "res") return '<p class="note">Ο έλεγχος δόσης δεν αφορά τα φάρμακα rescue. Επίλεξε «Σχήμα δόσης».</p>';
   if (isAcute(d)) return '<p class="note">Ο έλεγχος δόσης αφορά θεραπεία συντήρησης. Για θεραπεία κρίσης επίλεξε «Σχήμα δόσης».</p>';
   const bk = bookSpec(d, p), r = bookRange(bk) || (GEN[d] ? GEN[d].range(p) : rangeCore(d, p));
-  const SRC = bk ? SRC_NAME[state.src] : "SmPC";
+  const SRC = bk && !bk.same ? SRC_NAME[state.src] : "SmPC";
   const conc = liquidConc(d);
   const n = Number($("curN").value);
   let mg = num("curMg"); const ml = num("curMl");
   if ((mg === null || mg === 0) && ml && conc) mg = ml * conc;
   let h = "<h2>Έλεγχος δόσης · " + esc($("drug").selectedOptions[0].textContent) + "</h2>";
+  if (bk && bk.block) h += '<p class="warn">Το ' + SRC_NAME[state.src] + " " + bk.same.split(",")[0] + "· ο έλεγχος γίνεται με το SmPC.</p>";
   if (bk === null) h += '<p class="warn">Το ' + SRC_NAME[state.src] + ' δεν δίνει δοσολογία· ο έλεγχος γίνεται με το SmPC.</p>';
   if (!mg) return h + '<p class="note">Γράψε την τρέχουσα δόση ανά λήψη (σε mg' + (conc ? " ή ml" : "") + ") και πόσες φορές την ημέρα.</p>";
-  if (!r) return h + '<p class="err">Για αυτό το βάρος ή την ηλικία ' + (bk === null ? "το " + SRC_NAME[state.src] : "το SmPC") + ' δεν δίνει όρια.</p>';
+  if (!r) return h + '<p class="err">Για αυτό το βάρος ή την ηλικία ' + "η πηγή" + ' δεν δίνει όρια' + (GEN[d] && GEN[d].renal && renalOn() ? " (νεφρική ανεπάρκεια: δες το «Σχήμα δόσης»)" : "") + '.</p>';
   const day = mg * n, perKg = day / p.w;
   SUP = { mg: mg, n: n };
   const val = r.unit === "mg" ? day : perKg, unit = r.unit === "mg" ? "mg/ημέρα" : "mg/kg/ημέρα";
   const top = r.max != null ? r.max : r.hi;
   let verdict, cls;
-  if (r.max != null && val > r.max + 1e-9) { verdict = "Πάνω από το μέγιστο κατά " + SRC; cls = "bad"; }
-  else if (r.hi != null && val > r.hi + 1e-9) { verdict = "Πάνω από τη συνήθη συντήρηση"; cls = "warn"; }
+  if (r.max != null && val > r.max * (r.tol || 1) + 1e-9) { verdict = "Πάνω από το μέγιστο κατά " + SRC; cls = "bad"; }
+  else if (r.hi != null && val > r.hi * (r.tol || 1) + 1e-9) { verdict = "Πάνω από τη συνήθη συντήρηση"; cls = "warn"; }
   else if (r.lo != null && val < r.lo - 1e-9) { verdict = "Κάτω από τη συνήθη δόση συντήρησης"; cls = "warn"; }
+  else if (r.lo == null && r.hi == null) { verdict = "Καμία εκτίμηση: η πηγή δεν δίνει συνήθη δόση συντήρησης" + (r.max != null || r.maxMg ? ", μόνο ανώτατο όριο" : ""); cls = "warn"; }
   else { verdict = "Εντός της συνήθους δόσης συντήρησης"; cls = "okc"; }
-  if (r.maxMg && day > r.maxMg + 1e-9) { verdict = "Πάνω από το μέγιστο " + r.maxMg + " mg/ημέρα"; cls = "bad"; }
+  if (r.maxMg && day > r.maxMg * (r.tol || 1) + 1e-9) { verdict = "Πάνω από το μέγιστο " + r.maxMg + " mg/ημέρα"; cls = "bad"; }
+  if (r.hard && day > r.hard + 1e-9) { verdict = "Πάνω από το ανώτατο όριο " + fmt(r.hard, 1) + " mg/ημέρα"; cls = "bad"; }
   h += '<div class="ph tgt"><div class="phl">Τρέχουσα δόση <small>' + fmt(mg, 1) + " mg ×" + n + (conc ? " · " + fmt(mg / conc, 2) + " ml" : "") + "</small></div>" +
     '<div class="cols"><div><div class="k">Ημερήσια δόση</div><div class="v">' + fmt(day, 1) + ' mg</div></div><div><div class="k">Ανά κιλό</div><div class="v">' + fmt(perKg, 2) + ' mg/kg/ημέρα</div></div></div>' +
     '<p class="' + cls + '" style="margin:8px 0 0">' + verdict + "</p></div>";
-  const rngTxt = (r.lo != null ? fmt(r.lo, 2) : "") + (r.hi != null && r.hi !== r.lo ? "–" + fmt(r.hi, 2) : "") + " " + unit;
+  const rngTxt = r.lo == null && r.hi == null ? "η πηγή δεν δίνει εύρος" : (r.lo != null ? fmt(r.lo, 2) + (r.hi != null && r.hi !== r.lo ? "–" : "") : "έως ") + (r.hi != null && r.hi !== r.lo ? fmt(r.hi, 2) : "") + " " + unit;
   h += '<p class="dur"><strong>Συνήθης συντήρηση κατά ' + SRC + ':</strong> ' + (r.usual ? r.usual + " " + unit : rngTxt) + (r.unit === "mg/kg" && r.lo != null ? " (" + fmt(r.lo * p.w, 0) + (r.hi != null && r.hi !== r.lo ? "–" + fmt(Math.min(r.hi * p.w, r.maxMg || 1e9), 0) : "") + " mg/ημέρα για " + fmt(p.w) + " kg)" : "") + ".</p>";
   if (top != null) {
     const roomVal = top - val, roomMg = r.unit === "mg" ? roomVal : roomVal * p.w;
@@ -2860,7 +2919,7 @@ function checkDose(p) {
     h += '<p class="dur"><strong>Περιθώριο αύξησης:</strong> ' + (roomMg2 > 0.5 ? "έως " + fmt(capMg, 0) + " mg/ημέρα (+" + fmt(roomMg2, 0) + " mg/ημέρα" + (r.unit === "mg/kg" ? ", +" + fmt(roomMg2 / p.w, 2) + " mg/kg/ημέρα" : "") + ")" + (r.max == null ? " ως το ανώτερο της συνήθους δόσης" : " ως το μέγιστο κατά " + SRC) : "δεν υπάρχει· η δόση είναι στο ανώτατο όριο ή πάνω από αυτό") + ".</p>";
   }
   if (r.maxNote) h += '<p class="note">' + r.maxNote + ".</p>";
-  h += '<p class="dur"><strong>Αν χρειάζεται αύξηση:</strong> ' + r.step + ".</p>";
+  if (!(r.hard && day >= r.hard - 1e-6) && !(d === "pht" && day >= 300)) h += '<p class="dur"><strong>Αν χρειάζεται αύξηση:</strong> ' + r.step + ".</p>";
   h += '<p class="note">Η σελίδα δεν μπορεί να πει αν <em>πρέπει</em> να αυξηθεί η δόση. Κατά το SmPC η αύξηση γίνεται μόνο αν δεν ελέγχονται οι κρίσεις και η δόση είναι ανεκτή, στη χαμηλότερη αποτελεσματική δόση. Αν το βάρος έχει αυξηθεί, η ίδια δόση σε mg δίνει λιγότερα mg/kg.</p>';
   return h;
 }
