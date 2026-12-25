@@ -363,6 +363,7 @@
       <li>Thame Laboratories. Clobazam 10 mg/5 ml oral suspension, SmPC, emc 8948 (ενημ. 24/04/2026), 4.2.</li>
       <li>Pellock JM, Nordli DR, Sankar R, Wheless JW, eds. Pellock’s Pediatric Epilepsy: Diagnosis and Therapy. 4th ed. New York: Demos Medical; 2017. ISBN 9781620700730. Κεφάλαια 48–68 (σελίδες σε κάθε σχήμα).</li>
       <li>Wyllie E, Gidal BE, Goodkin HP, Jehi L, Loddenkemper T, eds. Wyllie’s Treatment of Epilepsy: Principles and Practice. 7th ed. Philadelphia: Wolters Kluwer; 2021. Κεφάλαια 48–65.</li>
+      <li>Forsyth R, Newton R, eds. Paediatric Neurology. 4th ed. Oxford Specialist Handbooks in Paediatrics. Oxford: Oxford University Press; 2024. Κεφάλαιο 7, σ. 650–708.</li>
       <li>SmPC (emc, medicines.org.uk): Acetazolamide Mercury Pharma 250 mg (2785, 10/2024)· Enodama primidone (14779)· Clonazepam Aristo 0,5 mg (101295, 23/02/2026)· Mogadon (3901, 11/2025)· Eslicarbazepine Aristo (100270, 02/11/2022)· Gabapentin 100 mg (4121)· Alzain pregabalin (1761, 12/12/2025)· Gabitril (5420, 22/02/2023).</li>
       <li>FDA labels (DailyMed): clorazepate dipotassium (69451c35-dd9a-4690-8d5e-4dcfa8837620)· felbamate suspension (0afffb17-e6ac-4bea-a90e-7ef3c8150290)· Celontin methsuximide (64a6ee88-c6b1-4e13-8208-b6772ef65a74).</li>
       <li>Makridis KL, Bast T, Prager C, et al. Real-world experience treating pediatric epilepsy patients with cenobamate. Front Neurol 2022;13:950171. doi:10.3389/fneur.2022.950171</li>
@@ -1657,7 +1658,7 @@ GEN.hor = {
       h += phase("Ημέρες 1–7", "10 mg ×4 (40 mg/ημέρα)", "×4", "10 mg", "1 ml", "40 mg", "");
       h += phase("Ημέρες 8–14", "αν οι σπασμοί σταμάτησαν", "×4", "10 mg", "1 ml", "40 mg", "");
       h += phase("Εναλλακτικά ημέρες 8–14", "αν συνεχίζονται οι σπασμοί την 7η ημέρα", "×3", "20 mg", "2 ml", "60 mg", "");
-      h += '<p class="dur">2 εβδομάδες πλήρης δόση, μετά σταδιακή διακοπή σε 2 εβδομάδες. Το Pellock δεν δίνει βήματα μείωσης: γράψε τα στο φύλλο κατά το πρωτόκολλο του τμήματος.</p>';
+      h += '<p class="dur">2 εβδομάδες πλήρης δόση, μετά σταδιακή διακοπή σε 15 ημέρες. Μετά τα 10 mg ×4: 30, 20 και 10 mg/ημέρα, από 5 ημέρες το καθένα. Μετά τα 20 mg ×3: 40, 20 και 10 mg/ημέρα, από 5 ημέρες το καθένα.</p>';
     } else {
       h += "<h3>Σχήμα UKISS</h3>";
       h += '<p class="note">Tetracosactide depot <strong>0,5 mg (40 IU) ενδομυϊκά κάθε 2η ημέρα</strong>, ελάχιστη δόση της UKISS. Δεν υπολογίζεται ανά kg. Επιβεβαίωσε διαθεσιμότητα (Synacthen Depot) στην Ελλάδα.</p>';
@@ -2058,11 +2059,46 @@ function rangeCore(d, p) {
 /* ---------- Πηγή δοσολογίας: Pellock 2017 / Wyllie 2021 (βιβλία από τον φάκελό της) ----------
    Κάθε συνάρτηση (p, reg) δίνει: kg (true = mg/kg/ημέρα), start, step, every (ημέρες), goal, lo, hi, max, maxMg, cap, cite, notes[], tsrc,
    noTitr (μόνο εύρος), same (ίδιο με SmPC: κείμενο), html (ειδικό κείμενο), tgtDone (ο στόχος έχει ήδη ληφθεί υπόψη). null = η πηγή δεν δίνει δόση. */
-const SRC_NAME = { smpc: "SmPC", pel: "Pellock 2017", wyl: "Wyllie 2021" };
+const SRC_NAME = { oxf: "Oxford 2024", smpc: "SmPC", pel: "Pellock 2017", wyl: "Wyllie 2021" };
 const SRC_FULL = { pel: "Pellock’s Pediatric Epilepsy, 4η έκδ., 2017", wyl: "Wyllie’s Treatment of Epilepsy, 7η έκδ., 2021" };
-const BOOK = { pel: {}, wyl: {} };
+const BOOK = { oxf: {}, pel: {}, wyl: {} };
 const PEL = (c, s) => "Pellock 2017, κεφ. " + c + ", σ. " + s;
 const WYL = c => "Wyllie 2021, κεφ. " + c;
+/* Oxford 2024 = αρχική πηγή (v5.2), όπου δίνει δικό του σχήμα. Βήμα, διάστημα ή στόχος που το βιβλίο δεν δίνει γράφεται ως προεπιλογή της σελίδας.
+   Δεν μπαίνουν εδώ (ίδια δόση με το SmPC): brv, cbd, esl, ffa, ltg, per, vgb. lcm, oxc: το βιβλίο γράφει ανά ημέρα τους αριθμούς που το SmPC δίνει ανά λήψη· μένει το SmPC.
+   pht από 12 ετών (όριο 300 mg), res, vit plp/fol, stm west, rfn με valproate, gbp από 12 ετών: μένει η προηγούμενη πηγή. */
+const OXC = s => "Paediatric Neurology (Oxford), 4η έκδ. 2024, σ. " + s;
+const vpaOx = p => { const w = p.w, big = p.y >= 12, st = p.ageM < 1 ? 20 : big ? Math.min(600 / w, 20) : 10;
+  return { kg: true, start: st, step: big ? 200 / w : 10, every: 7, goal: 20, lo: 20, hi: 40, max: 60, maxMg: 2500, cap: 2500, cite: OXC(706),
+    tsrc: "Oxford: έναρξη " + (p.ageM < 1 ? "20 mg/kg/ημέρα στα νεογνά" : big ? "600 mg/ημέρα" : "10 mg/kg/ημέρα") + ", αύξηση " + (big ? "200 mg/ημέρα" : "10 mg/kg/ημέρα") + " ανά 5–7 ημέρες, συντήρηση 20–40 mg/kg/ημέρα, μέγιστο 60, σε 2 λήψεις. Ενήλικες 1–2 g/ημέρα, σπάνια 2,5 g." }; };
+Object.assign(BOOK.oxf, {
+  acz: p => p.y < 12 ? { kg: true, start: 2.5, step: 2.5, every: 7, goal: 15, lo: null, hi: null, max: 15, maxMg: 750, cap: 750, cite: OXC(650), tsrc: "Oxford: κάτω των 12 ετών 2,5 mg/kg/ημέρα σε 2–3 λήψεις, αύξηση ανά εβδομάδα έως 15 mg/kg/ημέρα, μέγιστο 750 mg/ημέρα. Το βήμα (+2,5) είναι προεπιλογή της σελίδας." }
+    : { kg: false, start: 500, step: 250, every: 7, goal: 500, lo: 500, hi: 1000, max: 1000, cite: OXC(650), tsrc: "Oxford: από 12 ετών 250 mg ×2–4, μέγιστο 1000 mg/ημέρα." },
+  clb: p => { const m = p.y < 12 ? 30 : 60; return { kg: true, start: Math.min(0.5, m / 2 / p.w), step: 0.5, every: 7, goal: 1, lo: Math.min(1, m / p.w), hi: Math.min(1, m / p.w), max: null, maxMg: m, cap: m, hard: m, hardTxt: "Μέγιστο του βιβλίου για την ηλικία.", cite: OXC(662), tsrc: "Oxford: έναρξη 0,5 mg/kg/ημέρα σε 2 λήψεις, αύξηση ανάλογα με την ανταπόκριση μετά από 5–7 ημέρες, συντήρηση 1 mg/kg/ημέρα, μέγιστο " + m + " mg/ημέρα." }; },
+  czp: p => { const a = p.y < 1 ? [0.25, 0.5, 1] : p.y < 5 ? [0.25, 1, 3] : p.y < 12 ? [0.5, 3, 6] : [1, 4, 8]; return { kg: false, start: a[0], step: p.y < 5 ? 0.25 : 0.5, every: 7, goal: a[1], lo: a[1], hi: a[2], max: null, cite: OXC(663), t1: ", το βράδυ", n1: 1, tsrc: "Oxford: έναρξη " + fmt(a[0], 2) + " mg το βράδυ, αύξηση ανά εβδομάδα, συντήρηση " + fmt(a[1], 1) + "–" + fmt(a[2], 0) + " mg/ημέρα σε 2–4 λήψεις. Το βήμα είναι προεπιλογή της σελίδας." }; },
+  esm: p => p.y < 6 ? { kg: true, start: Math.min(10, 250 / p.w), step: 10, every: 7, goal: 20, lo: 20, hi: 40, max: 40, maxMg: 1000, cap: 1000, cite: OXC(668), tsrc: "Oxford: έως 5 ετών έναρξη 10 mg/kg/ημέρα (έως 250 mg) σε 2 λήψεις, αύξηση 10 mg/kg/ημέρα ανά 7–14 ημέρες, συντήρηση 20–40 mg/kg/ημέρα, μέγιστο 1 g/ημέρα." }
+    : { kg: false, start: Math.min(500, 20 * p.w), step: 250, every: 7, goal: Math.min(1000, 40 * p.w), lo: Math.min(1000, 40 * p.w), hi: Math.min(1500, 40 * p.w), max: Math.min(2000, 40 * p.w), hard: Math.min(2000, 40 * p.w), hardTxt: 40 * p.w < 2000 ? "Είναι 40 mg/kg/ημέρα, όριο της σελίδας." : "", cite: OXC(668), tsrc: "Oxford: από 6 ετών 250 mg ×2, αύξηση 250 mg/ημέρα ανά 7–14 ημέρες, συντήρηση 500–750 mg ×2, μέγιστο 2 g/ημέρα. Η σελίδα δεν ξεπερνά τα 40 mg/kg/ημέρα." },
+  gbp: p => p.y < 2 || p.y >= 12 ? null : { kg: true, start: Math.min(10, 300 / p.w), step: Math.min(10, 300 / p.w), every: 1, goal: 30, lo: 30, hi: 40, max: 70, maxMg: 4800, cap: 4800, cite: OXC(672), tsrc: "Oxford: από 2 ετών 10 mg/kg (έως 300 mg) ×1 την 1η ημέρα, ×2 τη 2η, ×3 μετά. Συντήρηση 30–40 mg/kg/ημέρα, έχουν χρησιμοποιηθεί έως 70." },
+  lev: p => p.ageM < 6 ? { kg: true, start: 7, step: 7, every: 14, goal: 42, lo: null, hi: null, max: 42, cite: OXC(681), tsrc: "Oxford: 1–5 μηνών έναρξη 7 mg/kg/ημέρα, αύξηση 7 mg/kg/ημέρα ανά 14 ημέρες, έως 21 mg/kg ×2." }
+    : p.w < 50 ? { kg: true, start: 10, step: 10, every: 7, goal: 40, lo: 40, hi: 40, max: 60, maxMg: 3000, cap: 3000, cite: OXC(681), tsrc: "Oxford: έναρξη 10 mg/kg/ημέρα, αύξηση 10 mg/kg/ημέρα ανά 7 ημέρες, συντήρηση 40 mg/kg/ημέρα, σπάνια έως 60." }
+    : { kg: false, start: 500, step: 1000, every: 7, goal: 1500, lo: null, hi: null, max: 3000, cite: OXC(681), tsrc: "Oxford: από 50 kg 250 mg ×2, αύξηση 500 mg ×2 ανά 7–14 ημέρες, έως 1,5 g ×2. Ο στόχος 1500 mg/ημέρα είναι προεπιλογή της σελίδας." },
+  nzp: p => ({ kg: true, start: 0.125, step: 0.125, every: 4, goal: 0.3, lo: 0.3, hi: 0.8, max: 0.8, hard: 0.8 * p.w, hardTxt: "Πάνω από 0,8 mg/kg/ημέρα αυξημένη θνησιμότητα σε παιδιά (Pellock).", cite: OXC(687), t1: ", το βράδυ", n1: 1, tsrc: "Oxford: έναρξη 0,125 mg/kg το βράδυ, αύξηση 0,125 mg/kg/ημέρα ανά 3–4 ημέρες, συντήρηση 0,3–1 mg/kg/ημέρα σε 3 λήψεις." }),
+  pb: p => { const c = OXC(691), nt = "η δόση συντήρησης δίνεται από την 1η ημέρα"; return p.ageM < 1 ? { kg: true, noTitr: true, noTitrTxt: nt, goal: 2.5, lo: 2.5, hi: 5, max: null, cite: c, tsrc: "Oxford: νεογνά 2,5–5 mg/kg/ημέρα, μία λήψη." }
+    : p.y < 12 ? { kg: true, noTitr: true, noTitrTxt: nt, goal: Math.min(5, 180 / p.w), lo: Math.min(5, 180 / p.w), hi: Math.min(8, 180 / p.w), max: null, maxMg: 180, cap: 180, cite: c, tsrc: "Oxford: 1 μηνός έως 11 ετών 5–8 mg/kg/ημέρα σε 1–2 λήψεις. Η σελίδα δεν ξεπερνά τα 180 mg/ημέρα, το ανώτερο του βιβλίου για μεγαλύτερα παιδιά." } : { kg: false, noTitr: true, noTitrTxt: nt, goal: 60, lo: 60, hi: 180, max: null, cite: c, tsrc: "Oxford: από 12 ετών 60–180 mg, μία λήψη." }; },
+  pht: p => p.y >= 12 ? null : { raw: [5, 10], kg: true, start: 5, step: 0.5, every: 14, goal: 5, lo: Math.min(5, 300 / p.w), hi: Math.min(10, 300 / p.w), max: null, maxMg: 300, cap: 300, hard: 300, hardTxt: "Μέγιστο του βιβλίου κάτω των 12 ετών.", cite: OXC(692), tsrc: "Oxford: κάτω των 12 ετών 5–10 mg/kg/ημέρα σε 2 λήψεις, μέγιστο 300 mg/ημέρα· νεογνά και βρέφη προς το ανώτερο όριο. Αυξήσεις έως 10% της δόσης, όχι συχνότερα από 2 εβδομάδες.", notes: ["Μη γραμμική κινητική: μικρές αυξήσεις με βάση τα επίπεδα."] },
+  pgb: p => p.y < 12 ? null : { kg: false, start: 75, step: 75, every: 7, goal: 300, lo: 300, hi: 300, max: 600, cite: OXC(696), tsrc: "Oxford: από 12 ετών 25 mg ×3, αύξηση 75 mg/ημέρα ανά εβδομάδα, συντήρηση 100 mg ×3, μέγιστο ενηλίκων 600 mg/ημέρα." },
+  vit: (p, reg) => reg !== "pde" ? null : p.ageM < 1 ? { kg: false, noTitr: true, noTitrTxt: "χωρίς τιτλοποίηση", goal: 100, lo: 100, hi: 200, max: null, cite: OXC(699), tsrc: "Oxford: δοκιμαστική δόση 50–100 mg με ΗΕΓ. Συντήρηση στα νεογνά 100–200 mg/ημέρα σε 2 λήψεις." }
+    : { kg: true, noTitr: true, noTitrTxt: "χωρίς τιτλοποίηση", goal: Math.min(30, 400 / p.w), lo: null, hi: null, max: 30, maxMg: 1000, cap: 1000, cite: OXC(699), tsrc: "Oxford: δοκιμαστική δόση 50–100 mg με ΗΕΓ. Συντήρηση στα μεγαλύτερα παιδιά 400 mg/ημέρα, έως 30 mg/kg/ημέρα ή 1 g/ημέρα." },
+  rfn: (p, reg) => { if (p.y < 1 || reg === "vpa") return null; const w = p.w, c = OXC("700–701");
+    if (p.y < 4) return { kg: true, start: 10, step: 10, every: 7, goal: 45, lo: null, hi: null, max: 45, cite: c, tsrc: "Oxford: 1–3 ετών 5 mg/kg ×2, αύξηση 5 mg/kg ×2 ανά 7–14 ημέρες, μέγιστο 22,5 mg/kg ×2." };
+    const s = w < 30 ? 200 : 400, m = w < 30 ? 1000 : w <= 50 ? 1800 : w <= 70 ? 2400 : 3200;
+    return { kg: false, start: s, step: s, every: 7, goal: m, lo: null, hi: null, max: m, cite: c, tsrc: "Oxford: έναρξη " + s / 2 + " mg ×2, αύξηση " + s / 2 + " mg ×2 ανά 7–14 ημέρες, μέγιστο " + m + " mg/ημέρα για αυτό το βάρος. Ταχύτερη αύξηση, ανά 2 ημέρες, με ειδική παρακολούθηση." }; },
+  stp: p => p.y < 3 ? null : { kg: true, start: 10, step: 10, every: 7, goal: 50, lo: null, hi: null, max: 50, cite: OXC(701), tsrc: "Oxford: έναρξη 10 mg/kg/ημέρα σε 2–3 λήψεις, αύξηση σε 3 ημέρες ή περισσότερο έως 50 mg/kg/ημέρα. Το βήμα (+10 ανά εβδομάδα) είναι προεπιλογή της σελίδας." },
+  stm: (p, reg) => reg !== "sels" ? null : { kg: true, start: 3, step: 2, every: 7, goal: 5, lo: 5, hi: 10, max: null, cite: OXC(702), tsrc: "Oxford: έναρξη 3 mg/kg/ημέρα σε 2–3 λήψεις, συντήρηση 5–10 mg/kg/ημέρα σε 3 λήψεις. Το βήμα (+2 ανά εβδομάδα) είναι προεπιλογή της σελίδας." },
+  tpm: p => p.y < 2 ? null : { kg: true, start: Math.min(0.5, 50 / p.w), step: Math.min(1, 50 / p.w), every: 7, goal: Math.min(5, 400 / p.w), lo: Math.min(5, 400 / p.w), hi: Math.min(10, 400 / p.w), max: 15, maxMg: 400, cap: 400, cite: OXC("704–705"), tsrc: "Oxford: έναρξη 0,5–1 mg/kg/ημέρα, αύξηση 1 mg/kg/ημέρα (έως 50 mg) ανά 1–2 εβδομάδες, συντήρηση 5–10 mg/kg/ημέρα, σπάνια έως 15, σε 2 λήψεις. Ενήλικες έως 400 mg/ημέρα." },
+  vpa: vpaOx,
+  zns: p => p.y < 6 ? null : { kg: true, start: 1, step: 1, every: 7, goal: Math.min(8, 500 / p.w), lo: Math.min(8, 500 / p.w), hi: Math.min(8, 500 / p.w), max: null, maxMg: 500, cap: 500, hard: 500, hardTxt: "Μέγιστο ενηλίκων.", cite: OXC(708), tsrc: "Oxford: από 6 ετών έναρξη 1 mg/kg/ημέρα, αύξηση 1 mg/kg/ημέρα ανά 1–2 εβδομάδες σε 2 λήψεις, συντήρηση 8 mg/kg/ημέρα. Ενήλικες έως 500 mg/ημέρα." }
+});
 
 BOOK.pel.lev = p => ({ kg: true, start: 20, step: 20, every: 14, goal: 40, lo: 20, hi: 40, max: 60, maxMg: 3000, cap: 3000, cite: PEL(58, "849–851"),
   tsrc: "Pellock: έναρξη 20 mg/kg/ημέρα, αργή αύξηση έως 60. Το βήμα (+20 mg/kg/ημέρα ανά 2 εβδομάδες) δεν δίνεται στο βιβλίο· είναι του SmPC. Στόχος 40 = το ανώτερο των παιδιατρικών μελετών (20–40)." });
@@ -2075,7 +2111,7 @@ BOOK.pel.tpm = (p, reg) => reg === "mono"
   ? { kg: true, start: 0.5, step: 0.5, every: 7, goal: 3, lo: 3, hi: 3, max: null, cite: PEL(65, 934), tsrc: "Pellock: έναρξη 0,5–1 mg/kg/ημέρα, αυξήσεις 0,5–1 mg/kg/ημέρα ανά εβδομάδα· στόχος μονοθεραπείας περίπου 3 mg/kg/ημέρα." }
   : { kg: true, start: 1, step: 1, every: 7, goal: 6, lo: 6, hi: 9, max: null, cite: PEL(65, 934), tsrc: "Pellock: έναρξη 0,5–1 mg/kg/ημέρα, αυξήσεις 0,5–1 mg/kg/ημέρα ανά εβδομάδα· στόχος συμπληρωματικής θεραπείας 6–9 mg/kg/ημέρα.", maxNote: "στα βρέφη έχουν χρησιμοποιηθεί έως 50 mg/kg/ημέρα" };
 BOOK.pel.lcm = p => ({ kg: true, start: 1, step: 1, every: 7, goal: 4, lo: 4, hi: 13, max: null, cite: PEL(56, 833),
-  tsrc: "Pellock: έναρξη 1 mg/kg/ημέρα ×2, αύξηση έως 1 mg/kg/ημέρα όχι συχνότερα από εβδομαδιαία. Αποτελεσματικές δόσεις 4–13 mg/kg/ημέρα.", maxNote: "έχουν αναφερθεί δόσεις έως 20 mg/kg/ημέρα" });
+  tsrc: "Pellock: έναρξη 1 mg/kg/ημέρα σε 2 λήψεις, αύξηση έως 1 mg/kg/ημέρα όχι συχνότερα από εβδομαδιαία. Αποτελεσματικές δόσεις 4–13 mg/kg/ημέρα.", maxNote: "έχουν αναφερθεί δόσεις έως 20 mg/kg/ημέρα" });
 BOOK.pel.esm = p => { const g = p.tgt || 20; return { kg: true, start: g / 3, step: g / 3, every: 7, goal: g, lo: 20, hi: 30, max: null, tgtDone: true, cite: PEL(52, 798),
   tsrc: "Pellock: αρχικός στόχος περίπου 20–30 mg/kg/ημέρα. Έναρξη με το 1/3 του στόχου, μετά από φαγητό, και 2 αυξήσεις ίσες ανά 5–7 ημέρες. Σε 2 (ή 3) λήψεις." }; };
 BOOK.pel.clb = p => { const s = p.ageM <= 24 ? 2.5 : (p.y < 10 ? 5 : 10), st = p.ageM <= 24 ? 2.5 : 5;
@@ -2157,7 +2193,7 @@ BOOK.wyl.hor = p => ({ html: "<h3>Wyllie (κεφ. 64)</h3>" +
 function bookSpec(d, p) {
   const s = state.src;
   if (!s || s === "smpc" || d === "res" || !BOOK[s] || (GEN[d] && GEN[d].cat)) return undefined;
-  const f = BOOK[s][d], b = f ? f(p, $("gReg").value) : null;
+  const f = BOOK[s][d], b0 = f ? f(p, $("gReg").value) : null, b = s === "oxf" ? oxLimit(b0, p.w) : b0;
   /* τα βιβλία δεν δίνουν νεφρική προσαρμογή: με δηλωμένη νεφρική ανεπάρκεια ισχύει μόνο το σχήμα του SmPC */
   if (b && !b.same && (d === "lev" ? $("renal").value !== "0" : !!(GEN[d] && GEN[d].renal && renalOn()))) return { same: "δεν δίνει προσαρμογή για νεφρική ανεπάρκεια, και το σχήμα του δεν εμφανίζεται. Παρακάτω η δόση για νεφρική ανεπάρκεια κατά SmPC.", block: true };
   return b;
@@ -2175,6 +2211,25 @@ function bookRowFn(d, p) {
 }
 function bookFreq(d) { return GEN[d] ? state.gFreq : d === "vpa" ? state.vpaFreq : 2; }
 const BOOKTAG = '<span class="warn">Δοσολογία βιβλίου, όχι SmPC</span>';
+/* Στόχος που πληκτρολογείται δεν ξεπερνά το μέγιστο του Oxford ή, αν δεν δίνει μέγιστο, το ανώτερο της συντήρησης */
+function oxLimit(s, w) {
+  if (!s || s.err || s.once || s.hard) return s;
+  const top = s.max != null ? s.max : s.hi, m = Math.min(top != null ? (s.kg ? top * w : top) : Infinity, s.maxMg || Infinity, s.cap || Infinity);
+  return m === Infinity ? s : Object.assign({}, s, { hard: m, hardTxt: s.max != null || s.maxMg ? "Μέγιστο του Oxford." : "Ανώτερη δόση συντήρησης του Oxford." });
+}
+/* Εκτός ένδειξης και προειδοποιήσεις ασφαλείας που πρέπει να φαίνονται και με το σχήμα του Oxford */
+const oxOff = (c, t) => c ? offTag + " " + t : "", oxWarn = (c, t) => c ? '<span class="warn">' + t + "</span>" : "";
+const OXSAFE = {
+  clb: p => [oxOff(p.y < 6, "Το ελληνικό Frisium δεν δίνει δοσολογία κάτω των 6 ετών."), oxWarn(true, "Το SmPC ξεκινά πολύ χαμηλότερα (δες «Ασυμφωνία πηγών»).")],
+  czp: () => [oxWarn(true, "Επιβεβαίωσε τις μορφές που κυκλοφορούν στην Ελλάδα.") + " Οι σταγόνες: ml × 25 = αριθμός σταγόνων."],
+  gbp: p => [oxOff(p.y < 6, "Το SmPC καλύπτει παιδιά από 6 ετών.")],
+  nzp: () => [oxOff(true, "Το SmPC (Mogadon) δεν έχει ένδειξη επιληψίας και αντενδείκνυται στα παιδιά."), oxWarn(true, "Πάνω από 0,8 mg/kg/ημέρα αυξημένη θνησιμότητα σε παιδιά (Pellock): η σελίδα δεν το ξεπερνά, αν και το Oxford φτάνει έως 1.")],
+  pgb: p => [oxOff(p.y < 18, "Το SmPC δεν έχει παιδιατρική δόση.")],
+  vit: () => [oxOff(true, "Μεταβολική ένδειξη."), oxWarn(true, "Η ενδοφλέβια δόση γίνεται στο νοσοκομείο, με ΗΕΓ.")],
+  tpm: (p, reg) => [oxOff(reg === "mono" && p.y < 6, "Μονοθεραπεία κατά το SmPC από 6 ετών.")],
+  vpa: p => [oxWarn(true, "Στενή παρακολούθηση πάνω από 50 mg/kg/ημέρα (" + fmt(50 * p.w, 0) + " mg).")],
+  zns: p => [oxWarn(p.w < 20, "Κάτω των 20 kg λίγα δεδομένα: προσοχή.")]
+};
 function bookRender(d, p, smpc, b) {
   const src = SRC_NAME[state.src], name = esc($("drug").selectedOptions[0].textContent);
   const dets = (smpc.match(/<details[\s\S]*?<\/details>/g) || []).join("");
@@ -2184,6 +2239,7 @@ function bookRender(d, p, smpc, b) {
   let h = "<h2>" + name + "</h2>";
   const tag = '<p class="note">' + BOOKTAG + " " + b.cite + ". Οι ανεπιθύμητες ενέργειες και η παρακολούθηση είναι από το SmPC.</p>";
   if (b.html) { BOOKR = null; return { html: h + b.html + "<h3>Από το SmPC</h3>" + smpc.replace(/<h2>[\s\S]*?<\/h2>/, ""), lab: tag, noSum: true }; }
+  if (state.src === "oxf" && OXSAFE[d]) h += OXSAFE[d](p, $("gReg").value).filter(Boolean).map(x => '<p class="note">' + x + "</p>").join("");
   if (b.notes) h += b.notes.map(x => '<p class="note">' + x + "</p>").join("");
   const n = bookFreq(d), row = bookRowFn(d, p), cap = b.cap || b.maxMg || Infinity;
   let goal = b.goal;
@@ -2210,7 +2266,7 @@ function specRender(p, F, n, s, title) {
   if (s.cite) h += '<p class="note">' + s.cite + "</p>";
   if (s.notes) h += s.notes.filter(Boolean).map(x => '<p class="note">' + x + "</p>").join("");
   if (s.html) return h + s.html;
-  if (s.kg === false && !s.once && !s.hard && p.w < 20 && s.goal) h += '<p class="warn">Η πηγή δίνει σταθερή δόση σε mg, χωρίς βάρος. Για ' + fmt(p.w) + " kg η δόση " + fmt(s.goal, 1) + " mg/ημέρα αντιστοιχεί σε " + fmt(s.goal / p.w, 2) + " mg/kg/ημέρα.</p>";
+  if (s.kg === false && !s.once && (!s.hard || (GEN[state.drug].regs || {}).oxf) && p.w < 20 && s.goal) h += '<p class="warn">Η πηγή δίνει σταθερή δόση σε mg, χωρίς βάρος. Για ' + fmt(p.w) + " kg η δόση " + fmt(s.goal, 1) + " mg/ημέρα αντιστοιχεί σε " + fmt(s.goal / p.w, 2) + " mg/kg/ημέρα.</p>";
   if (s.once) return h + onceHtml(p, F, s);
   const row = trow(F, p.w), cap = s.cap || s.maxMg || Infinity;
   const HG = hardGoal(s, p.tgt && !s.tgtDone ? p.tgt : s.goal, p), goal = HG.goal; h += HG.msg;
@@ -2820,7 +2876,7 @@ GEN.ldp = mkGen({ name: "Levodopa / carbidopa (Sinemet)", title: "Levodopa / car
   forms: { t50: { label: "Δισκία 12,5/50 mg (mg levodopa)", units: [50], mode: "near" }, t100: { label: "Δισκία 25/100 mg (mg levodopa)", units: [100], mode: "near" }, t250: { label: "Δισκία 25/250 mg (mg levodopa)", units: [250], mode: "near" } }, freqs: [2, 3, 4], defFreq: 3,
   spec: p => ({ off: "Το SmPC (Sinemet, emc 1654, 08/10/2026) δεν το συνιστά κάτω των 18 ετών. Το Nelson (Πίνακας 637.18) συνιστά δοκιμή carbidopa/levodopa σε κάθε μη ειδική δυστονία και στα νοσήματα νευροδιαβιβαστών (σύνδρομο Segawa), εκτός από την έλλειψη AADC, όπου μπορεί να χειροτερέψει· δεν δίνει δόση.",
     cite: "Πηγή: " + FENMOV + ", σ. 286.",
-    html: '<h3>Δυστονία</h3><p class="bad">Καμία πηγή της σελίδας δεν δίνει δόση ανά κιλό για τη δυστονία, γι’ αυτό δεν υπολογίζεται δόση.</p>' +
+    html: '<h3>Δυστονία</h3><p class="note">Το Fenichel δεν δίνει δόση ανά κιλό για τη δυστονία.</p>' +
       '<p class="dur">Fenichel: έναρξη με τη <strong>μικρότερη δυνατή δόση</strong> και αργή αύξηση μέχρι να υπάρξει ανταπόκριση. Η δυστονία από έλλειψη GTP cyclohydrolase 1 (DYT-GCH1, Segawa) απαντά σε πολύ μικρές δόσεις levodopa.</p>' +
       '<p class="note">Τα 7–9 mg/kg/ημέρα levodopa του ίδιου βιβλίου (σ. 281) αφορούν άλλη νόσο, την καλοήθη οικογενή χορεία, και δεν είναι δόση έναρξης.</p>' }),
   ae: ["Ναυτία, έμετος, ορθοστατική υπόταση (λιγότερα όταν η carbidopa είναι επαρκής, SmPC).", "Δυσκινησίες, βλεφαρόσπασμος (πρώιμο σημείο υπερδοσολογίας, SmPC).", "Υπνηλία, διαταραχές ύπνου, ψευδαισθήσεις."],
@@ -2996,12 +3052,12 @@ function render() {
   let html, lab = "", noSum = false;
   if (D) { const F0 = curForm(state.drug); html = D.render(p, F0, state.gFreq, $("gRenal").checked); lab = F0 && state.drug !== "res" ? '<p class="note"><strong>' + F0.label + "</strong></p>" : ""; }
   else html = state.drug === "lev" ? lev(p) : state.drug === "vpa" ? vpa(p) : ltg(p);
-  const bk = bookSpec(state.drug, p);
+  const bk = bookSpec(state.drug, p), smT = TITR, smPh = /class="ph[ "]/.test(html);
   if (bk !== undefined) { const R = bookRender(state.drug, p, html, bk); html = R.html; lab = bk && !bk.same ? R.lab : R.lab + lab; noSum = !!R.noSum; }
   out.innerHTML = html.replace("</h2>", "</h2>" + lab + (noSum ? "" : drugSummary(state.drug, p)));
-  const cmp = cmpHtml(state.drug, p, !!out.querySelector(".ph"));
+  const cmp = cmpHtml(state.drug, p, state.src === "oxf" ? smPh : !!out.querySelector(".ph"), smT);
   foldSources(out);
-  if (state.src !== "smpc") { const h2 = out.querySelector("h2"); if (h2) h2.insertAdjacentHTML("afterend", '<p class="note warn">Το SmPC δεν δίνει δόση για αυτή την ηλικία ή το βάρος. Η δόση είναι από ' + SRC_NAME[state.src] + ".</p>"); }
+  if (state.src !== "smpc" && state.src !== "oxf") { const h2 = out.querySelector("h2"); if (h2) h2.insertAdjacentHTML("afterend", '<p class="note warn">Το SmPC δεν δίνει δόση για αυτή την ηλικία ή το βάρος. Η δόση είναι από ' + SRC_NAME[state.src] + ".</p>"); }
   if (srcRegs(GEN[state.drug])) { const G = GEN[state.drug], k0 = Object.keys(G.regs)[0], e0 = $("gReg").value !== k0 && G.spec(p, k0).err;
     if (e0) { const h2 = out.querySelector("h2"); if (h2) h2.insertAdjacentHTML("afterend", '<p class="note warn">' + e0.split(/(?<=\.) (?=[Α-Ω])/)[0] + " Η δόση είναι από " + G.regs[$("gReg").value] + ".</p>"); } }
   const top = indHtml(state.drug) + cmp, d1 = out.querySelector("details");
@@ -3080,6 +3136,37 @@ function indHtml(d) {
   return det("Ενδείξεις", x.ok.concat(x.off ? ["<strong>Εκτός ένδειξης:</strong> " + x.off] : []).map((t, i) => i === 0 && x.src && x.ok.length ? "<strong>" + x.src + ":</strong> " + t : t));
 }
 
+/* ---------- Oxford ως πρώτη πηγή στα φάρμακα εκτός επιληψίας (v5.2). other: όνομα της προηγούμενης πηγής όπου δεν υπήρχε επιλογή ---------- */
+function addOxf(d, f, other) {
+  const D = GEN[d], sp = D.spec, own = D.regs;
+  D.regs = Object.assign({ oxf: "Oxford 2024" }, own || other); D.regLabel = "Πηγή"; D.regKeep = true;
+  D.spec = (p, reg) => {
+    if (reg !== "oxf") return sp(p, reg);
+    const s = oxLimit(f(p), p.w), b = sp(p, own ? Object.keys(own)[0] : "") || {};
+    return s.err ? s : Object.assign({ off: b.off || (d === "tpmm" && p.y < 12 ? "Το FDA το εγκρίνει για ημικρανία από 12 ετών. Το SmPC του ΗΒ δεν το συνιστά για ημικρανία στα παιδιά." : ""), notes: b.notes }, s, { cite: "Πηγή: " + s.cite });
+  };
+}
+const oxErr = a => ({ err: "Το Oxford δεν δίνει δόση κάτω των " + a + "." });
+addOxf("ami", p => p.y < 2 ? oxErr("2 ετών") : p.y < 12 ? { kg: true, start: Math.min(0.2, 10 / p.w), step: 0.2, every: 14, goal: 1, lo: null, hi: null, max: 2, cite: OXC(652), t1: ", το βράδυ", tsrc: "Oxford: 2–11 ετών έναρξη 0,2–0,5 mg/kg (έως 10 mg) το βράδυ, μέγιστο 1 mg/kg ×2 με οδηγία ειδικού. Στόχος 1 mg/kg/ημέρα και διάστημα 2 εβδομάδων όπως στο Nelson." }
+  : { kg: false, start: 10, step: 10, every: 14, goal: Math.min(50, p.w), lo: null, hi: null, max: 75, cite: OXC(652), t1: ", το βράδυ", tsrc: "Oxford: από 12 ετών έναρξη 10 mg το βράδυ, μέγιστο 50–75 mg το βράδυ. Το βήμα και το διάστημα είναι προεπιλογή της σελίδας, στόχος έως 1 mg/kg/ημέρα." });
+addOxf("flu", p => { const g = p.w < 40 ? 5 : 10; return { kg: false, noTitr: true, noTitrTxt: "σταθερή δόση ανά βάρος", goal: g, lo: g, hi: g, max: null, hard: 10, hardTxt: "Ανώτερη δόση των πηγών της σελίδας.", cite: OXC(672), tsrc: "Oxford: 5 mg το βράδυ κάτω από 40 kg, 10 mg το βράδυ πάνω από 40 kg. Σε ορισμένους ασθενείς χρειάζονται μεγαλύτερες δόσεις." }; });
+addOxf("prp", p => p.y < 2 ? oxErr("2 ετών") : { kg: false, noTitr: true, noTitrTxt: "το βιβλίο δεν δίνει σχήμα τιτλοποίησης", goal: p.y < 12 ? 20 : 80, lo: p.y < 12 ? 20 : 80, hi: Math.min(p.y < 12 ? 40 : 160, 4 * p.w), max: 4 * p.w, cite: OXC(698), tsrc: "Oxford: " + (p.y < 12 ? "2–11 ετών 20–40 mg/ημέρα" : "από 12 ετών 80–160 mg/ημέρα") + " σε 2 λήψεις, μέγιστο 4 mg/kg/ημέρα." });
+addOxf("tpmm", p => p.y < 2 ? oxErr("2 ετών") : { kg: false, start: Math.min(0.5 * p.w, 25), step: Math.min(p.w, 50), every: 7, goal: 50, lo: 50, hi: 100, max: null, cite: OXC("704–705"), tsrc: "Oxford: έναρξη 0,5–1 mg/kg/ημέρα (έως 25 mg ανά λήψη), αύξηση 1 mg/kg/ημέρα (έως 50 mg) ανά 1–2 εβδομάδες, προφύλαξη ημικρανίας 50–100 mg/ημέρα σε 2 λήψεις." });
+addOxf("vpam", p => vpaOx(p));
+addOxf("dzs", p => { const c = OXC(667), nt = "το βιβλίο δίνει σταθερή δόση ανά ηλικία"; if (p.ageM < 1) return oxErr("1 μηνός");
+  return p.y < 1 ? { kg: true, noTitr: true, noTitrTxt: nt, goal: 0.5, lo: 0.5, hi: 0.5, max: null, hard: Math.min(0.8 * p.w, 40), hardTxt: "Ανώτερη δόση κατά το Nelson, 0,8 mg/kg/ημέρα έως 40 mg.", cite: c, tsrc: "Oxford: 1–11 μηνών 0,5 mg/kg/ημέρα σε 2 λήψεις." }
+    : { kg: false, noTitr: true, noTitrTxt: nt, goal: p.y < 5 ? 5 : p.y < 12 ? 10 : 20, lo: p.y < 5 ? 5 : p.y < 12 ? 10 : 20, hi: p.y < 5 ? 5 : p.y < 12 ? 10 : 20, max: p.y < 12 ? null : 40, hard: p.y < 12 ? Math.max(Math.min(0.8 * p.w, 40), p.y < 5 ? 5 : 10) : 40, hardTxt: p.y < 12 ? "Ανώτερη δόση κατά το Nelson, 0,8 mg/kg/ημέρα έως 40 mg." : "Μέγιστο του Oxford.", cite: c, tsrc: "Oxford: 1–4 ετών 5 mg/ημέρα, 5–11 ετών 10 mg/ημέρα, από 12 ετών 20 mg/ημέρα (μέγιστο 40), σε 2 λήψεις." }; });
+addOxf("thp", p => p.ageM < 3 ? oxErr("3 μηνών") : { kg: false, start: 1, step: 1, every: 7, goal: 5, lo: 5, hi: 10, max: Math.min(2 * p.w, 20), n1: 1, cite: OXC(705), tsrc: "Oxford: από 3 μηνών έναρξη 1–2 mg/ημέρα σε 1–2 λήψεις, αύξηση 1 mg/ημέρα ανά 3–7 ημέρες, συντήρηση 5–10 mg/ημέρα σε 3–4 λήψεις, μέγιστο 2 mg/kg/ημέρα (ενήλικες 20 mg)." });
+addOxf("tiz", p => ({ kg: true, start: 0.03, step: 0.03, every: 3, goal: Math.max(0.03, p.tgt || 0.03), tgtDone: true, lo: null, hi: null, max: 0.75, maxMg: 36, cap: 36, cite: OXC(704), off: "Το SmPC δεν τη συνιστά κάτω των 18 ετών.", tsrc: "Oxford: έναρξη 0,03 mg/kg/ημέρα, αύξηση 0,03–0,05 mg/kg/ημέρα ανά 3 ημέρες έως 0,75 mg/kg/ημέρα (μέγιστο 36 mg), σε 3 λήψεις. Το βιβλίο δεν δίνει συνήθη δόση: βάλε δόση-στόχο για το σχήμα." }), { smpc: "SmPC" });
+addOxf("ldp", p => ({ kg: true, start: 1, step: 1, every: 4, goal: 10, lo: 10, hi: 12, max: null, cite: OXC(682), off: "Το SmPC δεν τη συνιστά κάτω των 18 ετών.", tsrc: "Oxford: mg levodopa. Έναρξη 1–2 mg/kg/ημέρα σε 4–6 λήψεις, αύξηση 1 mg/kg/ημέρα ανά 3–5 ημέρες. Στη δυστονία που απαντά στη levodopa συνήθως 10–12 mg/kg/ημέρα. Χωρίς ανταπόκριση μετά από 3 μήνες στη μέγιστη ανεκτή δόση, η διάγνωση αποκλείεται." }), { fen: "Fenichel 2019" });
+GEN.ldp.freqs = [3, 4]; GEN.ldp.defFreq = 4; GEN.ldp.noTarget = false;
+addOxf("sum", p => { const f = $("gForm").value, c = OXC(702), rep = "2 ώρες μετά, αν χρειαστεί.", off = "";
+  if (p.y < 6) return oxErr("6 ετών");
+  if (f === "sc") return { err: "Το Oxford δεν δίνει παιδιατρική δόση για την υποδόρια ένεση." };
+  if (f === "nas") return p.y < 13 ? { err: "Το Oxford δίνει το ρινικό πάνω από 12 ετών· στις ηλικίες 6–12 δίνει δισκία." } : { once: true, kg: false, dose: 10, maxDayMg: 20, nMax: "έως 2 δόσεις σε 24 ώρες", rep, cite: c, tsrc: "Oxford: πάνω από 12 ετών ρινικό 10 mg." };
+  return { once: true, kg: false, dose: p.y < 10 ? 25 : 50, alt: p.y < 13 ? [] : [{ t: "Εναλλακτικά", mg: 100 }], maxDayMg: null, rep, cite: c, tsrc: "Oxford: από το στόμα 6–9 ετών 25 mg, 10–12 ετών 50 mg, πάνω από 12 ετών 50–100 mg." };
+});
+
 /* ---------- Μία δόση ανά φάρμακο, και «Ασυμφωνία πηγών» (v5.0) ----------
    Η σελίδα διαλέγει μόνη της: SmPC (ή FDA)· αν δεν δίνει δόση για το παιδί, το επόμενο βιβλίο που δίνει. */
 function srcRegs(D) { return !!D && D.regLabel === "Πηγή"; }
@@ -3091,13 +3178,17 @@ function pickSrc(d, p) {
   if (srcRegs(D)) { const ks = Object.keys(D.regs); 
     /* σταθερά mg βιβλίου δεν μπαίνουν αυτόματα κάτω από 20 kg, όταν η πρώτη πηγή δεν δίνει δόση */
     $("gReg").value = ks.find((k, i) => { const s = D.spec(p, k); return okSpec(s) && (!i || s.kg || p.w >= 20); }) || ks[0]; return; }
-  if (!D || D.cat || (D.renal && renalOn())) return;
+  if ((D && D.cat) || (D && D.renal && renalOn()) || (d === "lev" && $("renal").value !== "0")) return;
+  if (state.mode !== "chk" && BOOK.oxf[d] && BOOK.oxf[d](p, $("gReg").value)) { state.src = "oxf"; return; }
+  if (!D) return;
   const t0 = TITR, h = D.render(p, curForm(d), state.gFreq, false); TITR = t0;
   if (/class="ph[ "]/.test(h)) return;
   for (const k of ["pel", "wyl"]) { const b = BOOK[k][d] && BOOK[k][d](p, $("gReg").value); if (b && !b.same && !b.html && !b.err) { state.src = k; return; } }
 }
 /* έναρξη κατά SmPC (mg/ημέρα) όπου το σχήμα δεν περνά από το titrRows */
-const SMPC_ST = { lev: p => p.w >= 50 ? 1000 : (p.ageM < 6 ? 14 : 20) * p.w };
+const SMPC_ST = { lev: p => p.w >= 50 ? 1000 : (p.ageM < 6 ? 14 : 20) * p.w,
+  lcm: p => p.w >= 50 ? 100 : 2 * p.w, oxc: p => Math.min(10 * p.w, 600), ffa: p => 0.2 * p.w, cbd: p => 5 * p.w, stp: p => 20 * p.w,
+  ltg: p => p.y >= 13 ? LTG_AD[$("ltgReg").value].w12 : LTG_PED[$("ltgReg").value].w12 * p.w };
 /* γραμμή σύγκρισης: st, lo, hi, mx σε mg/ημέρα (null = δεν δίνεται)· txt = τι λέει η πηγή */
 function cmpOf(b, w, name) {
   const f = b.kg === false ? 1 : w, raw = b.raw || [b.lo, b.hi], own = !/SmPC|σελίδας/.test(b.maxNote || "");
@@ -3116,15 +3207,66 @@ const CMP_EXTRA = {
     return [{ name: "Harriet Lane", per: 0.5 * w, txt: "0,5 mg/kg, και 0,25 mg/kg μετά από 10 λεπτά αν χρειαστεί, χωρίς κατώτερο όριο ηλικίας." },
       w < 10 || p.ageM < 12 ? { name: "SmPC", none: "Κάτω των 10 kg ή του 1 έτους δεν συνιστάται." } : { name: "SmPC", per: w > 15 ? 10 : 5, txt: "Ολόκληρα σωληνάρια: 10–15 kg 5 mg, πάνω από 15 kg 10 mg. Γενικά 0,25–0,5 mg/kg." }]; }
 };
+/* Paediatric Neurology, Oxford Specialist Handbooks, 4η έκδ. (Forsyth, Newton, 2024), κεφ. 7 «Pharmacopoeia» (σελίδα στο σχόλιο). Μόνο για σύγκριση, δεν υπολογίζει δόση.
+   st–st2 έναρξη, lo–hi συντήρηση, mx μέγιστο, όλα σε mg/ημέρα· per–per2 εφάπαξ δόση σε mg. abs: το μέγιστο είναι σταθερά mg. */
+const oxNo = a => ({ none: "Δεν δίνει παιδιατρική δόση κάτω " + (a[0] === "1" && a[1] === " " ? "του " : "των ") + a + "." });
+const oxMx = (k, w, c) => ({ mx: Math.min(k * w, c || Infinity), abs: !!c && c < k * w });
+const OXF = {
+  /* 650 */ acz: p => p.y < 12 ? { st: 2.5 * p.w, lo: null, hi: null, ...oxMx(15, p.w, 750), txt: "Αύξηση ανά εβδομάδα, σε 2–3 λήψεις." } : { st: 500, lo: 500, hi: 1000, mx: 1000, abs: true, txt: "250 mg ×2–4." },
+  /* 657 */ brv: p => p.y < 2 ? oxNo("2 ετών") : p.w < 50 ? { st: p.w, st2: 2 * p.w, lo: null, hi: null, mx: 4 * p.w, txt: "Έως 4 mg/kg/ημέρα, σπάνια 5." } : { st: 50, st2: 100, lo: 200, hi: 200, mx: 200, abs: true },
+  /* 658 */ cbd: (p, reg) => p.y < 2 ? oxNo("2 ετών") : { st: 5 * p.w, lo: 10 * p.w, hi: 12.5 * p.w, mx: (reg === "tsc" ? 25 : 20) * p.w, txt: "5 mg/kg/ημέρα για 1 εβδομάδα, μετά 10." },
+  /* 662 */ clb: p => ({ st: 0.5 * p.w, lo: Math.min(p.w, p.y < 12 ? 30 : 60), hi: Math.min(p.w, p.y < 12 ? 30 : 60), mx: p.y < 12 ? 30 : 60, abs: true, txt: "Αύξηση μετά από 5–7 ημέρες, σε 2 λήψεις." }),
+  /* 663 */ czp: p => { const a = p.y < 1 ? [0.5, 1] : p.y < 5 ? [1, 3] : p.y < 12 ? [3, 6] : [4, 8]; return { st: p.y < 5 ? 0.25 : p.y < 12 ? 0.5 : 1, lo: a[0], hi: a[1], mx: null, txt: "Έναρξη το βράδυ, αύξηση ανά εβδομάδα, συντήρηση σε 2–4 λήψεις." }; },
+  /* 667 */ esl: p => p.y < 6 ? oxNo("6 ετών") : { st: p.w < 60 ? 10 * p.w : 400, lo: null, hi: null, ...oxMx(30, p.w, 1200), txt: "Μία λήψη. Αύξηση ανά 1–2 εβδομάδες." },
+  /* 668 */ esm: p => p.y < 6 ? { st: Math.min(10 * p.w, 250), lo: Math.min(20 * p.w, 1000), hi: Math.min(40 * p.w, 1000), ...oxMx(40, p.w, 1000), txt: "Αύξηση 10 mg/kg/ημέρα ανά 7–14 ημέρες." } : { st: 500, lo: 1000, hi: 1500, mx: 2000, abs: true, txt: "250 mg ×2, αύξηση 250 mg/ημέρα ανά 7–14 ημέρες." },
+  /* 670 */ ffa: (p, reg) => p.y < 2 ? oxNo("2 ετών") : { st: 0.2 * p.w, lo: null, hi: null, ...(reg === "stp" ? oxMx(0.4, p.w, 17) : oxMx(0.7, p.w, 26)), txt: "Αύξηση σε 0,4 mg/kg/ημέρα μετά από 1 εβδομάδα." },
+  /* 672 */ gbp: p => p.y < 2 ? oxNo("2 ετών") : { st: Math.min(10 * p.w, 300), lo: 30 * p.w, hi: 40 * p.w, ...oxMx(70, p.w, 4800), txt: "Έναρξη ×1 την 1η ημέρα, ×2 τη 2η, ×3 μετά." },
+  /* 679 */ lcm: p => p.y < 2 ? oxNo("2 ετών") : p.w < 50 ? { st: p.w, lo: null, hi: null, mx: (p.w < 40 ? 12 : 10) * p.w, txt: "Αύξηση 1 mg/kg/ημέρα ανά εβδομάδα, έως 10 mg/kg/ημέρα" + (p.w < 40 ? ", σπάνια 12" : "") + "." } : { st: 100, lo: null, hi: null, mx: 600, abs: true, txt: "Αύξηση 100 mg/ημέρα ανά εβδομάδα." },
+  /* 679–680 */ ltg: p => { if (p.y < 2) return oxNo("2 ετών"); const g = $("ltgReg").value, v = g === "vpa", i = g === "ind", w = p.w;
+    return p.y < 12 ? { st: v ? (w < 13 ? 1 : 0.15 * w) : (i ? 0.6 : 0.3) * w, lo: (i ? 5 : 1) * w, hi: Math.min((v ? 5 : i ? 15 : 10) * w, i ? 400 : 200), ...oxMx(v ? 5 : i ? 15 : 10, w, i ? 400 : 200), txt: v && w < 13 ? "Έναρξη 2 mg μέρα παρά μέρα." : "" }
+      : { st: v ? 12.5 : i ? 50 : 25, lo: i ? 200 : 100, hi: i ? 400 : 200, mx: i ? 700 : 200, abs: true, txt: v ? "Έναρξη 25 mg μέρα παρά μέρα." : "" }; },
+  /* 681 */ lev: p => p.ageM < 6 ? { st: 7 * p.w, lo: null, hi: null, mx: 42 * p.w, txt: "Αύξηση 7 mg/kg/ημέρα ανά 14 ημέρες, έως 21 mg/kg ×2." } : p.w < 50 ? { st: 10 * p.w, lo: 40 * p.w, hi: 40 * p.w, mx: 60 * p.w, txt: "Αύξηση 10 mg/kg/ημέρα ανά εβδομάδα." } : { st: 500, lo: null, hi: null, mx: 3000, abs: true, txt: "250 mg ×2, αύξηση 500 mg ×2 ανά 7–14 ημέρες, έως 1,5 g ×2." },
+  /* 687 */ nzp: p => ({ st: 0.125 * p.w, lo: 0.3 * p.w, hi: p.w, mx: null, txt: "Έναρξη το βράδυ, αύξηση 0,125 mg/kg/ημέρα ανά 3–4 ημέρες, σε 3 λήψεις." }),
+  /* 688 */ oxc: p => p.y < 6 ? oxNo("6 ετών") : { st: Math.min(4 * p.w, 300), st2: Math.min(5 * p.w, 300), lo: 30 * p.w, hi: 30 * p.w, mx: 46 * p.w, txt: "Αύξηση 5–10 mg/kg/ημέρα (έως 300 mg) ανά εβδομάδα." },
+  /* 690 */ per: p => { if (p.y < 4) return oxNo("4 ετών"); const a = p.y >= 12 || p.w >= 30 ? [2, 4, 8, 12, 2] : p.w >= 20 ? [1, 4, 6, 8, 1] : [1, 2, 4, 6, 0.5]; return { st: a[0], lo: a[1], hi: a[2], mx: a[3], txt: "Αύξηση " + fmt(a[4]) + " mg/ημέρα ανά εβδομάδα." }; },
+  /* 691 */ pb: p => p.ageM < 1 ? { lo: 2.5 * p.w, hi: 5 * p.w, mx: null } : p.y < 12 ? { lo: 5 * p.w, hi: 8 * p.w, mx: null, txt: "Σε 1–2 λήψεις." } : { lo: 60, hi: 180, mx: null, txt: "Μία λήψη." },
+  /* 692 */ pht: p => p.y < 12 ? { lo: Math.min(5 * p.w, 300), hi: Math.min(10 * p.w, 300), mx: 300, abs: true, txt: "Σε 2 λήψεις. Νεογνά και βρέφη προς το ανώτερο όριο, μερικές φορές πάνω από αυτό." } : { lo: 300, hi: 400, mx: 600, abs: true, txt: "150–200 mg ×2, έως 300 mg ×2." },
+  /* 695–696, 651 */ hor: (p, reg) => ({ html: reg === "tet" ? '<p class="dur">Synacthen Depot 0,5 mg ενδομυϊκά μέρα παρά μέρα, 0,75 mg αν δεν υπάρξει ανταπόκριση σε 1 εβδομάδα. Συνέχεια έως 1–2 εβδομάδες χωρίς επεισόδια, μετά 50% της δόσης για 2 εβδομάδες και 25% για 2 εβδομάδες. Όχι σε νεογνά (βενζυλική αλκοόλη).</p>'
+    : '<p class="dur">Πρεδνιζολόνη 10 mg ×4 για 14 ημέρες, 20 mg ×3 από την 7η ημέρα αν δεν υπάρξει ανταπόκριση.</p><p class="dur">Διακοπή μετά τα 10 mg ×4: μείωση 10 mg/ημέρα ανά 5 ημέρες. Μετά τα 20 mg ×3: 40, 20 και 10 mg/ημέρα, από 5 ημέρες το καθένα.</p>' }),
+  /* 696 */ pgb: p => p.y < 12 ? oxNo("12 ετών") : { st: 75, lo: 300, hi: 300, mx: 600, abs: true, txt: "25 mg ×3, αύξηση 75 mg/ημέρα ανά εβδομάδα. Μέγιστο ενηλίκων." },
+  /* 699, 671 */ vit: (p, reg) => reg === "pde" ? (p.ageM < 1 ? { lo: 100, hi: 200, mx: null, txt: "Δοκιμαστική δόση 50–100 mg." } : { lo: Math.min(400, 30 * p.w), hi: Math.min(400, 30 * p.w), ...oxMx(30, p.w, 1000), txt: "Δοκιμαστική δόση 50–100 mg. Συνήθως 400 mg/ημέρα, έως 30 mg/kg/ημέρα." })
+    : reg === "plp" ? { st: 10 * p.w, lo: null, hi: null, mx: 50 * p.w, txt: "Αύξηση 10 mg/kg/ημέρα ανά εβδομάδα." } : reg === "fol" ? (p.ageM < 1 ? { lo: 10, hi: 10, mx: null, txt: "Σε 2 λήψεις." } : { none: "Δεν δίνει παιδιατρική δόση μετά τη νεογνική ηλικία (νεογνά 10 mg/ημέρα)." }) : null,
+  /* 667 */ res: p => p.y < 2 ? { per: 5, txt: "1 μηνός έως 1 έτους 5 mg από το ορθό, επανάληψη μετά από 5–10 λεπτά αν χρειαστεί." } : p.y < 12 ? { per: 5, per2: 10, txt: "2–11 ετών 5–10 mg από το ορθό, επανάληψη μετά από 5–10 λεπτά αν χρειαστεί." } : { per: 10, per2: 20, txt: "12–17 ετών 10–20 mg από το ορθό, επανάληψη μετά από 5–10 λεπτά αν χρειαστεί." },
+  /* 701 */ rfn: (p, reg) => { if (p.y < 1) return oxNo("1 έτους"); const v = reg === "vpa", w = p.w, t = v ? "Με valproate χαμηλότερο μέγιστο, χωρίς αριθμό." : "";
+    if (p.y < 4) return { st: 10 * w, lo: null, hi: null, mx: v ? null : 45 * w, txt: "Αύξηση 10 mg/kg/ημέρα ανά 7–14 ημέρες. " + t };
+    return { st: w < 30 ? 200 : 400, lo: null, hi: null, mx: v ? null : w < 30 ? 1000 : w <= 50 ? 1800 : w <= 70 ? 2400 : 3200, abs: true, txt: "Αύξηση " + (w < 30 ? 200 : 400) + " mg/ημέρα ανά 7–14 ημέρες. " + t }; },
+  /* 701 */ stp: p => p.y < 3 ? oxNo("3 ετών") : { st: 10 * p.w, lo: null, hi: null, mx: 50 * p.w, txt: "Αύξηση σε 3 ημέρες ή περισσότερο, σε 2–3 λήψεις." },
+  /* 702 */ stm: p => ({ st: 3 * p.w, lo: 5 * p.w, hi: 10 * p.w, mx: null, txt: "Σε 3 λήψεις." }),
+  /* 704–705 */ tpm: p => p.y < 2 ? oxNo("2 ετών") : { st: Math.min(0.5 * p.w, 50), st2: Math.min(p.w, 50), lo: Math.min(5 * p.w, 400), hi: Math.min(10 * p.w, 400), ...oxMx(15, p.w, 400), txt: "Αύξηση 1 mg/kg/ημέρα (έως 50 mg) ανά 1–2 εβδομάδες. Μέγιστο ενηλίκων 400 mg." },
+  /* 706 */ vpa: p => ({ st: p.ageM < 1 ? 20 * p.w : p.y < 12 ? 10 * p.w : 600, lo: Math.min(20 * p.w, 2500), hi: Math.min(40 * p.w, 2500), ...oxMx(60, p.w, 2500), txt: "Αύξηση " + (p.y < 12 ? "10 mg/kg/ημέρα" : "200 mg/ημέρα") + " ανά 5–7 ημέρες, σε 2 λήψεις. Ενήλικες 1–2 g/ημέρα, σπάνια 2,5 g." }),
+  /* 707 */ vgb: (p, reg) => reg === "is" ? { st: 50 * p.w, lo: null, hi: null, ...oxMx(150, p.w, 3000), txt: "Αύξηση ανά 48 ώρες σε 100 και μετά 150 mg/kg/ημέρα." } : null,
+  /* 708 */ zns: p => p.y < 6 ? oxNo("6 ετών") : { st: p.w, lo: Math.min(8 * p.w, 500), hi: Math.min(8 * p.w, 500), ...oxMx(30, p.w, 500), txt: "Αύξηση 1 mg/kg/ημέρα ανά 1–2 εβδομάδες. Πολύ σπάνια έως 30 mg/kg/ημέρα, ενήλικες έως 500 mg." },
+  /* 702 */ sum: p => p.y < 6 ? oxNo("6 ετών") : p.y < 10 ? { per: 25, txt: "Από το στόμα. Επανάληψη μετά από 2 ώρες αν χρειαστεί." } : p.y < 13 ? { per: 50, txt: "Από το στόμα. Επανάληψη μετά από 2 ώρες αν χρειαστεί." } : $("gForm").value === "nas" ? { per: 10, day: 20, txt: "Ρινικό, έως 2 δόσεις σε 24 ώρες. Από το στόμα 50–100 mg." } : { per: 50, per2: 100, txt: "Από το στόμα, έως 2 δόσεις σε 24 ώρες. Ρινικό 10 mg." },
+  /* 652 */ ami: p => p.y < 2 ? oxNo("2 ετών") : p.y < 12 ? { st: Math.min(0.2 * p.w, 10), st2: Math.min(0.5 * p.w, 10), lo: null, hi: null, mx: 2 * p.w, txt: "Το βράδυ. Μέγιστο 1 mg/kg ×2, με οδηγία ειδικού." } : { st: 10, lo: null, hi: null, mx: 75, abs: true, txt: "Το βράδυ, έως 50–75 mg." },
+  /* 672 */ flu: p => ({ st: p.w < 40 ? 5 : 10, lo: p.w < 40 ? 5 : 10, hi: p.w < 40 ? 5 : 10, mx: null, txt: "Το βράδυ: 5 mg κάτω από 40 kg, 10 mg πάνω από 40 kg." }),
+  /* 698 */ prp: p => p.y < 2 ? oxNo("2 ετών") : { lo: p.y < 12 ? 20 : 80, hi: p.y < 12 ? 40 : 160, mx: 4 * p.w, txt: "Σε 2 λήψεις." },
+  /* 704–705 */ tpmm: p => p.y < 2 ? oxNo("2 ετών") : { st: Math.min(0.5 * p.w, 50), st2: Math.min(p.w, 50), lo: 50, hi: 100, mx: null },
+  /* 654 */ bac: p => ({ st: 0.3 * p.w, lo: Math.min(0.75 * p.w, 100), hi: Math.min(2 * p.w, 100), ...oxMx(2, p.w, 100), txt: "Αύξηση ανά εβδομάδα." }),
+  /* 667 */ dzs: p => ({ lo: p.y < 1 ? 0.5 * p.w : p.y < 5 ? 5 : p.y < 12 ? 10 : 20, hi: p.y < 1 ? 0.5 * p.w : p.y < 5 ? 5 : p.y < 12 ? 10 : 20, mx: p.y < 12 ? null : 40, abs: true, txt: "Σε 2 λήψεις." }),
+  /* 705 */ thp: p => p.ageM < 3 ? oxNo("3 μηνών") : { st: 1, st2: 2, lo: 5, hi: 10, ...oxMx(2, p.w, 20), txt: "Αύξηση 1 mg/ημέρα ανά 3–7 ημέρες, σε 3–4 λήψεις." }
+};
+OXF.vpam = OXF.vpa;
 function mainName(d, reg, s) {
-  if (state.src !== "smpc") return SRC_NAME[state.src];
+  if (state.src !== "smpc" && state.src !== "oxf") return SRC_NAME[state.src];
   const c = (s && s.cite) || "";
   if (d === "prm" || d === "vgb" && reg !== "is" || d === "res") return "Η σελίδα";
   if (d === "stm" || /^Pellock|: Pellock/.test(c)) return "Pellock 2017";
+  if (state.src === "oxf" && /SmPC/.test(c)) return "SmPC";
   if (/FDA/.test(c)) return "FDA";
   return s && s.off ? "Η σελίδα" : "SmPC";
 }
-function cmpHtml(d, p, out0) {
+function cmpHtml(d, p, out0, smT) {
+  const isOx = state.src === "oxf";
   const D = GEN[d], reg = $("gReg").value, w = p.w, rows = [];
   if (d === "lev" ? $("renal").value !== "0" : D && D.renal && renalOn()) return "";
   if (d === "hor") { for (const k of ["pel", "wyl"]) rows.push({ name: SRC_NAME[k], html: BOOK[k].hor(p).html }); }
@@ -3136,9 +3278,9 @@ function cmpHtml(d, p, out0) {
   } else if (d === "res") {
     if (p.ageM < 1) return "";
     main = { name: "Η σελίδα", per: Math.min(0.5 * w, 10) }; rows.push(main);
-  } else if (d !== "hor" && !(D && D.cat)) {
-    const s = D && D.spec ? D.spec(p, reg) : null, n = mainName(d, reg, s), R = BOOKR || (D ? D.range(p) : rangeCore(d, p));
-    if (state.src !== "smpc") { main = cmpOf(BOOK[state.src][d](p, reg), w, n); rows.push(main, { name: "SmPC", none: "Δεν δίνει δόση για αυτή την ηλικία ή το βάρος." }); }
+  } else if (d !== "hor" && (!(D && D.cat) || d === "bac")) {
+    const s = D && D.spec ? D.spec(p, reg) : null, n = mainName(d, reg, s), R = !isOx && BOOKR || (D ? D.range(p) : rangeCore(d, p)), TITR = smT;
+    if (state.src !== "smpc" && !isOx) { main = cmpOf(BOOK[state.src][d](p, reg), w, n); rows.push(main, { name: "SmPC", none: "Δεν δίνει δόση για αυτή την ηλικία ή το βάρος." }); }
     else if (R) {
       main = cmpOf({ kg: R.unit === "mg/kg", lo: R.lo, hi: R.hi, max: R.max, maxMg: R.maxMg, noTitr: true, tsrc: TITR && TITR.src }, w, n);
       main.st = TITR ? (TITR.kg ? TITR.start * w : TITR.start) : SMPC_ST[d] ? SMPC_ST[d](p) : undefined;
@@ -3146,7 +3288,7 @@ function cmpHtml(d, p, out0) {
       if (n === "Η σελίδα") main.txt = d === "prm" ? "Δόση του SmPC ανά ηλικία, με όριο " + (p.y < 2 ? 25 : 20) + " mg/kg/ημέρα." : d === "vgb" ? "Έναρξη 40 mg/kg/ημέρα, έως 1 g/ημέρα." : main.txt;
       rows.push(main);
     }
-    for (const k of ["pel", "wyl"]) {
+    if (d !== "bac") for (const k of ["pel", "wyl"]) {
       if (k === state.src || SRC_NAME[k] === n) continue;
       const f = BOOK[k][d], b = f ? f(p, reg) : null;
       if (!b) { rows.push({ name: SRC_NAME[k], none: "Δεν δίνει παιδιατρική δόση." }); continue; }
@@ -3156,11 +3298,14 @@ function cmpHtml(d, p, out0) {
   }
   if (srcRegs(D) && !main) return "";
   if (CMP_EXTRA[d]) rows.splice(main ? 1 : 0, 0, ...CMP_EXTRA[d](p));
+  const ox = !(D && D.regs && D.regs.oxf) && OXF[d] && OXF[d](p, reg);
+  if (ox) { ox.name = SRC_NAME.oxf; if (isOx) { rows.unshift(ox); main = ox; } else rows.push(ox); }
   if (rows.filter(x => !x.none).length + rows.filter(x => x.none).length < 2 || (rows.length > 1 && rows.slice(1).every(x => /^Δεν δίνει παιδ/.test(x.none || "")))) return "";
   let diff = 0;
   const mg = v => fmt(v, v < 1 ? 2 : v < 10 ? 1 : 0), kg = v => fmt(v / w, v / w < 1 ? 2 : 1);
   const mark = (t, v, m) => { if (m == null || v == null || Math.abs(v - m) <= 0.1 * m + 1e-9) return t; diff++; return '<mark' + (v >= 2 * m - 1e-9 || v <= m / 2 + 1e-9 ? ' class="far"' : "") + ">" + t + "</mark>"; };
   const val = (v, m) => v == null ? "δεν δίνει" : mark(kg(v) + " mg/kg (" + mg(v) + " mg)", v, m);
+  const val2 = (a, b, m) => { if (b == null || b <= a + 1e-9) return val(a, m); const t = kg(a) + "–" + kg(b) + " mg/kg (" + mg(a) + "–" + mg(b) + " mg)"; return m == null || m >= a - 1e-9 && m <= b + 1e-9 ? t : mark(t, m < a ? a : b, m); };
   const rng = (x, m) => { if (x.lo == null && x.hi == null) return "δεν δίνει εύρος"; const a = x.lo == null ? x.hi : x.lo, b = x.hi == null ? x.lo : x.hi;
     const t = kg(a) + (b !== a ? "–" + kg(b) : "") + " mg/kg (" + mg(a) + (b !== a ? "–" + mg(b) : "") + " mg)";
     if (!m) return t;
@@ -3174,8 +3319,8 @@ function cmpHtml(d, p, out0) {
     if (x.none) { b = "<p>" + (/^Δεν δίνει παιδ/.test(x.none) ? x.none : (diff++, "<mark>" + x.none.split(/(?<=\.) /).filter(z => !/διάλεξε|δες /.test(z)).join(" ") + "</mark>")) + "</p>"; }
     else if (x.html) { b = x.html; diff++; }
     else if (x.same) b = "<p>" + x.same.charAt(0).toUpperCase() + x.same.slice(1) + "</p>";
-    else if (x.per != null) b = "<p>Δόση: " + val(x.per, m && m.per) + (x.alt && x.alt.length ? " ή " + x.alt.map(a => mg(a.mg) + " mg").join(", ") : "") + (x.day != null ? " · Μέγιστο 24ώρου: " + val(x.day, m && m.day) : "") + "</p>";
-    else b = (x.st === undefined ? "" : "<p>Έναρξη: " + val(x.st, m && m.st) + "</p>") + "<p>Συντήρηση: " + rng(x, m) + "</p><p>Μέγιστο: " + (x.mx == null ? "δεν δίνει" : x.abs ? (m && m.mx != null && x.mx > m.mx ? mg(x.mx) + " mg/ημέρα συνολικά" : mark(mg(x.mx) + " mg", x.mx, m && m.mx)) : val(x.mx, m && m.mx)) + "</p>";
+    else if (x.per != null) b = "<p>Δόση: " + val2(x.per, x.per2, m && m.per) + (x.alt && x.alt.length ? " ή " + x.alt.map(a => mg(a.mg) + " mg").join(", ") : "") + (x.day != null ? " · Μέγιστο 24ώρου: " + val(x.day, m && m.day) : "") + "</p>";
+    else b = (x.st === undefined ? "" : "<p>Έναρξη: " + val2(x.st, x.st2, m && m.st) + "</p>") + "<p>Συντήρηση: " + rng(x, m) + "</p><p>Μέγιστο: " + (x.mx == null ? "δεν δίνει" : x.abs ? (m && m.mx != null && x.mx > m.mx ? mg(x.mx) + " mg/ημέρα συνολικά" : mark(mg(x.mx) + " mg", x.mx, m && m.mx)) : val(x.mx, m && m.mx)) + "</p>";
     const t = x.txt ? cmpTxt(x.txt.replace(/^Πηγή: /, "")) : "";
     return '<div class="src1"><h4>' + x.name + (x === main && !x.none && x.name !== "Η σελίδα" ? " <small>(η δόση της σελίδας)</small>" : "") + "</h4>" + b + (t ? '<p class="note">' + t + "</p>" : "") + "</div>";
   }).join("");
