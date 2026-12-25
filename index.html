@@ -316,7 +316,7 @@
       <label for="prStart">Ημερομηνία έναρξης (προαιρετικά)</label>
       <input type="text" id="prStart" inputmode="numeric" placeholder="ΗΗ/ΜΜ/ΕΕΕΕ" maxlength="10" autocomplete="off">
       <label for="prNote">Σημειώσεις για τους γονείς (προαιρετικά)</label>
-      <textarea id="prNote" rows="3" placeholder="π.χ. Αν η κρίση κρατήσει πάνω από 5 λεπτά…"></textarea>
+      <textarea id="prNote" rows="3" placeholder="π.χ. Αν το επεισόδιο κρατήσει πάνω από 5 λεπτά…"></textarea>
       <p class="err" id="prMsg" role="alert"></p>
       <button type="button" class="btn" id="pdfBtn">PDF: αποθήκευση, εκτύπωση ή αποστολή</button>
       <button type="button" class="btn" id="prBtn" style="background:#fff;color:var(--acc);border:1px solid var(--acc)">Εκτύπωση από τον υπολογιστή</button>
@@ -374,6 +374,7 @@
       <li>Lux AL, et al. The United Kingdom Infantile Spasms Study comparing vigabatrin with prednisolone or tetracosactide at 14 days. Lancet 2004;364:1773–8. PMID 15541450</li>
       <li>European Medicines Agency. Buccolam (midazolam): EPAR, Product Information. <a href="https://www.ema.europa.eu/en/documents/product-information/buccolam-epar-product-information_en.pdf" rel="noreferrer">ema.europa.eu</a></li>
       <li>electronic medicines compendium (ΗΒ). Diazepam Desitin 5 mg και 10 mg rectal solution: SmPC, αναθεώρηση 12/06/2025. <a href="https://www.medicines.org.uk/emc/product/2997/smpc" rel="noreferrer">medicines.org.uk</a></li>
+      <li>The Harriet Lane Handbook, 23η έκδ. Elsevier, 2023. Κεφ. 30, diazepam (σ. 898–900).</li>
       <li>Μορφές, περιεκτικότητες και συσκευασίες στην Ελλάδα: Σύστημα Ηλεκτρονικής Συνταγογράφησης, 18/12/2026.</li>
           <li>Kliegman RM, St Geme JW, et al. Nelson Textbook of Pediatrics, 22η έκδ. Elsevier, 2024. Κεφ. 635 Headaches, Πίνακας 635.10 (σ. 3646–3647).</li>
       <li>Fenichel GM, Paciorkowski AR (επιμ.: Piña-Garza JE, James KC). Fenichel’s Clinical Pediatric Neurology: A Signs and Symptoms Approach, 8η έκδ. Elsevier, 2019. ISBN 9780323485289. Κεφ. 3 Headache (σ. 82–84), κεφ. 10 (επεισοδιακή αταξία).</li>
@@ -606,7 +607,7 @@ function lev(p) {
     const vol = mg => fmt(mg / 100, 1) + " ml (" + Math.ceil(mg / 500 - 1e-9) + " φιαλίδ. των 5 ml)";
     const l40 = Math.min(40 * p.w, 2500), l60 = Math.min(60 * p.w, 4500);
     const it = [
-      '<span class="warn">Εκτός SmPC (off-label).</span> Δεύτερη γραμμή, αν η κρίση συνεχίζει μετά από 2 δόσεις βενζοδιαζεπίνης (NICE NG217, 7.1.9).',
+      '<span class="warn">Εκτός SmPC (off-label).</span> Δεύτερη γραμμή, αν το επεισόδιο συνεχίζει μετά από 2 δόσεις βενζοδιαζεπίνης (NICE NG217, 7.1.9).',
       "<strong>40 mg/kg σε 5 λεπτά: " + fmt(l40, 0) + " mg</strong> = " + vol(l40) + " Keppra πυκνό διάλυμα 100 mg/ml." + (40 * p.w > 2500 ? " Περιορίστηκε στο μέγιστο 2500 mg." : "") + " Δόση των EcLiPSE (6 μηνών–18 ετών, μέγιστο 2,5 g) και ConSEPT (3 μηνών–16 ετών).",
       "<strong>60 mg/kg σε 10 λεπτά: " + fmt(l60, 0) + " mg</strong> = " + vol(l60) + (60 * p.w > 4500 ? ". Περιορίστηκε στο μέγιστο 4500 mg." : ".") + " Δόση του ESETT (από 2 ετών, μέγιστο 4500 mg)." + (p.ageM < 24 ? ' <span class="warn">Το παιδί είναι κάτω των 2 ετών: το ESETT δεν είχε τέτοια ηλικία.</span>' : ""),
       "Το SmPC ορίζει αραίωση σε τουλάχιστον 100 ml συμβατού διαλύτη (π.χ. NaCl 0,9%) και έγχυση σε 15 λεπτά. Οι μελέτες έδωσαν τη δόση σε 5–10 λεπτά. Ο όγκος αραίωσης για μικρά παιδιά ακολουθεί το πρωτόκολλο του τμήματος.",
@@ -1277,13 +1278,13 @@ GEN.ffa = {
   }
 };
 
-/* ---------- Διακοπή κρίσης: Buccolam (EMA) και διαζεπάμη ορθική (Diazepam Desitin, emc 12/06/2025) ---------- */
+/* ---------- Διακοπή επεισοδίου: Buccolam (EMA) και διαζεπάμη ορθική (Diazepam Desitin, emc 12/06/2025) ---------- */
 GEN.res = {
-  name: "Διακοπή κρίσης",
+  name: "Διακοπή επεισοδίου",
   forms: { x: { label: "—" } }, freqs: [1], noTarget: true,
   range() { return null; },
   render(p) {
-    let h = "<h2>Rescue: διακοπή παρατεταμένης κρίσης</h2>";
+    let h = "<h2>Rescue: διακοπή παρατεταμένου επεισοδίου</h2>";
     /* Buccolam: δόση κατά ηλικία (Πίνακας 4.2) */
     let b, bs = "";
     if (p.ageM < 3) b = '<span class="err">Κάτω των 3 μηνών: εκτός ένδειξης</span>';
@@ -1294,15 +1295,24 @@ GEN.res = {
     else b = "10 mg";
     const col = { "2,5 mg": "κίτρινη ετικέτα", "5 mg": "μπλε ετικέτα", "7,5 mg": "μωβ ετικέτα", "10 mg": "πορτοκαλί ετικέτα" }[b] || "";
     h += phase("Buccolam (midazolam) ουλοπαρειακά", "κατά ηλικία", "εφάπαξ", b, col + (bs ? (col ? "<br>" : "") + bs : ""), b.indexOf("mg") > 0 && b.indexOf("err") < 0 ? "1 προγεμισμένη σύριγγα" : "—", "", "tgt");
-    h += '<p class="dur">Οι γονείς δίνουν <strong>μία μόνο δόση</strong>. Αν η κρίση δεν σταματήσει σε 10 λεπτά, κλήση για επείγουσα βοήθεια (166) και η άδεια σύριγγα δίνεται στο προσωπικό. Δεύτερη δόση σε υποτροπή μόνο με ιατρική οδηγία.</p>';
+    h += '<p class="dur">Δίνεται <strong>μία μόνο δόση</strong>. Δεύτερη δόση σε υποτροπή μόνο με ιατρική οδηγία.</p>';
     h += '<p class="note">Χορήγηση: όλη η ποσότητα αργά στο διάστημα ανάμεσα σε ούλα και παρειά. Σε μεγαλύτερη δόση ή μικρό παιδί, μισή ποσότητα σε κάθε πλευρά. Όχι βελόνα, όχι ενδοφλέβια.</p>';
     /* Διαζεπάμη ορθική */
-    const t5 = p.w < 10 ? 0 : (p.w <= 15 ? 1 : 2);
-    let dz, dzs;
-    if (p.w < 10 || p.ageM < 12) { dz = '<span class="err">Δεν συστήνεται</span>'; dzs = "κάτω των 10 kg (κάτω του 1 έτους)"; }
-    else { dz = t5 * 5 + " mg"; dzs = t5 === 1 ? "1 σωληνάριο 5 mg, εισαγωγή ως τη μέση του ρύγχους" : "10 mg: στην Ελλάδα 2 σωληνάρια των 5 mg"; }
-    h += phase("Διαζεπάμη ορθική", "κατά βάρος (SmPC)", "εφάπαξ", dz, dzs, p.w >= 10 && p.ageM >= 12 ? fmt(t5 * 5 / p.w, 2) + " mg/kg" : "—", "συνήθης 0,25–0,5 mg/kg = " + fmt(0.25 * p.w, 1) + "–" + fmt(0.5 * p.w, 1) + " mg");
-    h += '<p class="dur">Κατά το SmPC, αν δεν υπάρξει αποτέλεσμα σε 10 λεπτά η δόση μπορεί να επαναληφθεί στα παιδιά, με παρακολούθηση της αναπνοής. Επανάληψη κάθε 12 ώρες. Η δόση στρογγυλεύεται προς τα πάνω στο διαθέσιμο σωληνάριο.</p>';
+    /* 0,5 mg/kg (Harriet Lane σ. 900) σε κάθε βάρος από 1 μηνός, έως 10 mg· όγκος από σωληνάριο 5 mg/2,5 ml (2 mg/ml), ανά 0,05 ml */
+    if (p.ageM < 1) h += phase("Διαζεπάμη ορθική", "0,5 mg/kg", "εφάπαξ", '<span class="err">Κάτω του 1 μηνός: καμία δόση από το ορθό</span>', "", "—", "");
+    else {
+      const ml = Math.round(Math.min(0.5 * p.w, 10) / 2 / 0.05) * 0.05, mg = ml * 2, r2 = ml - 2.5;
+      const tb = Math.abs(r2) < 0.01 ? "1 ολόκληρο σωληνάριο 5 mg" : ml > 4.99 ? "2 ολόκληρα σωληνάρια 5 mg" : r2 > 0 ? "1 σωληνάριο 5 mg και " + fmt(r2, 2) + " ml από δεύτερο" : "από σωληνάριο 5 mg (2,5 ml)";
+      h += phase("Διαζεπάμη ορθική", "0,5 mg/kg", "εφάπαξ", fmt(mg, 1) + " mg", fmt(ml, 2) + " ml · " + tb + (0.5 * p.w > 10 ? '<br><span class="warn">Περιορίστηκε στα 10 mg</span>' : ""), fmt(mg / p.w, 2) + " mg/kg", "", "");
+      if (p.w >= 10 && p.ageM >= 12) {
+        const young = p.ageM < 36, t5 = p.w <= 15 || young ? 1 : 2, k = t5 * 5 / p.w;
+        if (Math.abs(t5 * 5 - mg) > 0.05) h += phase("Διαζεπάμη ορθική, ολόκληρα σωληνάρια", young ? "έως 3 ετών" : "κατά βάρος", "εφάπαξ", t5 * 5 + " mg", t5 === 1 ? "1 σωληνάριο 5 mg" + (p.w <= 15 ? ", εισαγωγή ως τη μέση του ρύγχους" : "") : "2 σωληνάρια των 5 mg", fmt(k, 2) + " mg/kg",
+          k < 0.25 ? '<span class="warn">Κάτω από 0,25 mg/kg</span>' : "");
+      }
+      const ml2 = Math.max(1, Math.round(Math.min(0.25 * p.w, 5) / 2 / 0.05)) * 0.05;
+      h += '<p class="dur">Αν χρειαστεί, δεύτερη δόση μετά από 10 λεπτά: 0,25 mg/kg = <strong>' + fmt(ml2 * 2, 1) + " mg, " + fmt(ml2, 2) + ' ml</strong>, με παρακολούθηση της αναπνοής.</p><p class="note">Μέρος σωληναρίου μετριέται με σύριγγα.</p>';
+      h += '<p class="note src">Διαζεπάμη ορθική: 0,5 mg/kg, και 0,25 mg/kg μετά από 10 λεπτά αν χρειαστεί: Harriet Lane, σ. 900 (δόση για τη μορφή IV από το ορθό, χωρίς κατώτερο όριο ηλικίας). SmPC Diazepam Desitin (emc 2997): 0,25–0,5 mg/kg, 10–15 kg (1–3 ετών) 5 mg, πάνω από 15 kg (πάνω από 3 ετών) 10 mg, κάτω των 10 kg (κάτω του 1 έτους) δεν συνιστάται. Περιεκτικότητα σωληναρίου 5 mg/2,5 ml. Επανάληψη μετά από 10 λεπτά αν δεν υπάρξει αποτέλεσμα.</p>';
+    }
     h += '<p class="note">Χορήγηση: πλάγια ή πρηνής θέση, εισαγωγή του ρύγχους στο ορθό (κάτω των 15 kg μόνο ως τη μέση), άδειασμα με σταθερή πίεση, απόσυρση χωρίς να αφεθεί η πίεση, σύσφιξη των γλουτών για λίγο.</p>';
     h += det("Ανεπιθύμητες ενέργειες", [
       "Συχνές με midazolam: καταστολή, υπνηλία, μειωμένο επίπεδο συνείδησης, αναπνευστική καταστολή, ναυτία, έμετος.",
@@ -1310,12 +1320,12 @@ GEN.res = {
     ]);
     h += det("Τι παρακολουθώ", [
       "<strong>Αναπνοή και επίπεδο συνείδησης</strong> μετά τη χορήγηση, ιδίως σε επανάληψη δόσης.",
-      "Σε αυξημένο κίνδυνο αναπνευστικής καταστολής, το SmPC του Buccolam προτείνει πρώτη χορήγηση υπό ιατρική επίβλεψη, ακόμη και εκτός κρίσης."
+      "Σε αυξημένο κίνδυνο αναπνευστικής καταστολής, το SmPC του Buccolam προτείνει πρώτη χορήγηση υπό ιατρική επίβλεψη, ακόμη και εκτός επεισοδίου."
     ]);
     h += det("Προσοχή", [
       "Αντενδείξεις (και τα δύο): μυασθένεια, σοβαρή αναπνευστική ανεπάρκεια, σύνδρομο άπνοιας ύπνου, σοβαρή ηπατική ανεπάρκεια.",
       "Προσοχή σε χρόνια νεφρική ανεπάρκεια, ηπατική ή καρδιακή δυσλειτουργία και σε παιδιά με καρδιαγγειακή αστάθεια.",
-      "Στην εκτύπωση για τους γονείς γράψε πότε δίνεται (π.χ. κρίση &gt; 5 λεπτά) και τι κάνουν μετά."
+      "Στην εκτύπωση για τους γονείς γράψε πότε δίνεται (π.χ. επεισόδιο &gt; 5 λεπτά) και τι κάνουν μετά."
     ]);
     h += detP("Ενήλικες", "Buccolam 10 mg από 10 ετών και στους ενήλικες. Διαζεπάμη ορθική: 2 σωληνάρια των 10 mg (20 mg), με επιπλέον 10 mg μετά από 10 λεπτά αν χρειαστεί.");
     return h;
@@ -1755,7 +1765,7 @@ const PARENT = {
          watch: ["Δύσπνοια, πόνος στο στήθος, κούραση στην προσπάθεια, πρήξιμο στα πόδια: επικοινωνήστε.", "Ταραχή, πυρετός, τρέμουλο, έντονη εφίδρωση, ιδίως με νέο φάρμακο: επικοινωνήστε αμέσως."],
          tests: ["Υπερηχογράφημα καρδιάς πριν από την έναρξη, κάθε 6 μήνες για 2 χρόνια και μετά κάθε χρόνο.", "Βάρος σε κάθε επίσκεψη."] },
   res: { ae: ["Υπνηλία ή βαθύς ύπνος μετά τη χορήγηση, ναυτία, έμετος."],
-         watch: ["Βάλτε το παιδί στο πλάι και παρακολουθήστε την αναπνοή του μέχρι να ξυπνήσει.", "Αν η κρίση δεν σταματήσει σε 10 λεπτά ή η αναπνοή δυσκολεύει: καλέστε το 166.", "Μη δώσετε δεύτερη δόση χωρίς οδηγία γιατρού."],
+         watch: ["Βάλτε το παιδί στο πλάι και παρακολουθήστε την αναπνοή του μέχρι να ξυπνήσει.", "Αν το επεισόδιο δεν σταματήσει σε 10 λεπτά ή η αναπνοή δυσκολεύει: καλέστε το 166.", "Μη δώσετε δεύτερη δόση χωρίς οδηγία γιατρού."],
          tests: [] }
 };
 
@@ -1884,11 +1894,11 @@ function doPrint(noPrint) {
     if (r.off === null && sel.length === 1) r.off = 0;
   });
   const R = isAcute(d);
-  let h = d === "res" ? "<h2>Τι κάνω σε παρατεταμένη κρίση</h2>" : R ? "<h2>Τι δίνω στον πονοκέφαλο (κρίση ημικρανίας)</h2>" : "<h2>Οδηγίες χορήγησης φαρμάκου</h2>";
+  let h = d === "res" ? "<h2>Τι κάνω σε παρατεταμένο επεισόδιο</h2>" : R ? "<h2>Τι δίνω στον πονοκέφαλο (κρίση ημικρανίας)</h2>" : "<h2>Οδηγίες χορήγησης φαρμάκου</h2>";
   h += '<p class="big"><strong>' + esc(drugName) + "</strong>" + (S && S.label ? "<br>" + esc(S.label) : "") + "</p>";
   h += '<p>Όνομα παιδιού: ______________________________ &nbsp;&nbsp; Βάρος: ' + esc($("w").value) + " kg &nbsp;&nbsp; Ημερομηνία: " + ddmmyyyy(new Date()) + "</p>";
   if (sel.length) {
-    if (d === "res") h += "<p>Δίνω το φάρμακο όταν η κρίση κρατά πάνω από ____ λεπτά.</p>";
+    if (d === "res") h += "<p>Δίνω το φάρμακο όταν το επεισόδιο κρατά πάνω από ____ λεπτά.</p>";
     h += '<table><tr><th style="width:42%">' + (R ? "Φάρμακο" : "Από – έως") + "</th><th>Δόση</th></tr>";
     sel.forEach((r, k) => {
       const nxt = sel[k + 1], last = k === sel.length - 1;
@@ -1904,7 +1914,7 @@ function doPrint(noPrint) {
       }
       const ml = r.pl.find(x => / ml$/.test(x)), eq = /\(= ([\d.,]+ mg)\)/.exec(r.perS || "");
       let what;
-      if (ml) what = "<strong>" + esc(ml) + "</strong> (" + esc(eq ? eq[1] : r.pl[0]) + ")";
+      if (ml) what = "<strong>" + esc(ml) + "</strong> (" + esc(eq ? eq[1] : r.pl[0]) + ")" + (d === "res" && r.perS ? "<br><span class=\"s\">" + esc(r.perS) + "</span>" : "");
       else { const tb = (r.perS || "").split(" · ")[0]; what = "<strong>" + esc(r.pl[0] || "") + "</strong>" + (tb && !/^υπολογ/.test(tb) && /×/.test(tb) ? " <span class=\"s\">(" + esc(tb.replace(/(\d+)×/g, "$1 × ")) + ")</span>" : "") + (r.perS && !/×/.test(tb) && d === "res" ? "<br><span class=\"s\">" + esc(r.perS) + "</span>" : ""); }
       h += "<tr><td>" + when + "</td><td>" + what + " · " + esc(timesTxt(r)) + "</td></tr>";
     });
@@ -2202,7 +2212,7 @@ function specRender(p, F, n, s, title) {
   if (s.cite) h += '<p class="note">' + s.cite + "</p>";
   if (s.notes) h += s.notes.filter(Boolean).map(x => '<p class="note">' + x + "</p>").join("");
   if (s.html) return h + s.html;
-  if (s.kg === false && !s.once && p.w < 20 && s.goal) h += '<p class="warn">Η πηγή δίνει σταθερή δόση σε mg, χωρίς βάρος. Για ' + fmt(p.w) + " kg η δόση " + fmt(s.goal, 1) + " mg/ημέρα αντιστοιχεί σε " + fmt(s.goal / p.w, 2) + " mg/kg/ημέρα.</p>";
+  if (s.kg === false && !s.once && !s.hard && p.w < 20 && s.goal) h += '<p class="warn">Η πηγή δίνει σταθερή δόση σε mg, χωρίς βάρος. Για ' + fmt(p.w) + " kg η δόση " + fmt(s.goal, 1) + " mg/ημέρα αντιστοιχεί σε " + fmt(s.goal / p.w, 2) + " mg/kg/ημέρα.</p>";
   if (s.once) return h + onceHtml(p, F, s);
   const row = trow(F, p.w), cap = s.cap || s.maxMg || Infinity;
   const HG = hardGoal(s, p.tgt && !s.tgtDone ? p.tgt : s.goal, p), goal = HG.goal; h += HG.msg;
@@ -2245,7 +2255,11 @@ GEN.acz = mkGen({ name: "Acetazolamide (Diamox)", title: "Acetazolamide",
 function prmMaint(p) { return p.ageM < 24 ? [250, 500] : p.y < 6 ? [500, 750] : p.y < 9 ? [750, 1000] : [750, 1500]; }
 GEN.prm = mkGen({ name: "Primidone (Mysoline)", title: "Primidone",
   forms: { tab: { label: "Δισκία 50 / 250 mg", units: [50, 250], mode: "near" } }, freqs: [1, 2, 3], defFreq: 2,
-  spec: p => { const m = prmMaint(p); return { kg: false, start: 125, step: 125, every: 3, goal: m[0], lo: m[0], hi: m[1], max: m[1], cite: SMPC("Enodama 250 mg (primidone)", 14779), t1: ", το βράδυ", n1: 1,
+  /* κάτω των 2 ετών: όριο 25 mg/kg/ημέρα (Pellock σ. 758, Wyllie κεφ. 57, Swaiman κεφ. 98)· έναρξη και βήμα το μισό του στόχου, όπως στο SmPC (125 προς 250 mg) */
+  spec: p => { const m = prmMaint(p), inf = p.ageM < 24, lim = inf ? 25 * p.w : Infinity, lo = Math.min(m[0], lim), hi = Math.min(m[1], lim), st = Math.min(125, lo / 2);
+    return { kg: false, start: st, step: st, every: 3, goal: lo, lo: lo, hi: hi, max: hi, hard: inf ? hi : 0, hardTxt: inf && hi < m[1] ? "Είναι 25 mg/kg/ημέρα (Pellock, Wyllie, Swaiman)." : "",
+    notes: inf && hi < m[1] ? ["Κάτω των 2 ετών το SmPC δίνει 250–500 mg/ημέρα χωρίς βάρος. Εδώ ισχύει όριο 25 mg/kg/ημέρα: Pellock (σ. 758), Wyllie (κεφ. 57), Swaiman (κεφ. 98)." + (lo < 250 ? " Έναρξη και βήμα το μισό του στόχου: προεπιλογή της σελίδας." : "")] : [],
+    cite: SMPC("Enodama 250 mg (primidone)", 14779), t1: ", το βράδυ", n1: 1,
     tsrc: "SmPC: έναρξη 125 mg το βράδυ, αύξηση 125 mg ανά 3 ημέρες έως 500 mg/ημέρα, μετά ανά 3 ημέρες +250 mg (άνω των 9 ετών) ή +125 mg (κάτω των 9 ετών), σε 2 λήψεις. Συντήρηση: έως 2 ετών 250–500, 2–5 ετών 500–750, 6–9 ετών 750–1000, άνω των 9 ετών 750–1500 mg/ημέρα. Η σελίδα κρατά βήμα 125 mg." }; },
   ae: ["Στην αρχή: υπνηλία, ζάλη, αταξία (συχνά υποχωρούν). Ιδιοσυγκρασιακή αντίδραση με διαταραχές όρασης, ναυτία, έμετο, νυσταγμό.", "Απάθεια, νυσταγμός, διαταραχές όρασης, ναυτία.", "Σπάνια: μεγαλοβλαστική αναιμία (φυλλικό), λευκοπενία, θρομβοπενία, ψυχωσικές αντιδράσεις, αποφολιδωτική δερματίτιδα, οστεομαλακία.", "Μεταβολίζεται σε φαινοβαρβιτάλη: ίδιο προφίλ με εκείνη."],
   mon: ["<strong>Γενική αίματος, φυλλικό</strong> (μεγαλοβλαστική αναιμία).", "<strong>Ηπατικά</strong> σε κλινική ένδειξη.", "<strong>Επίπεδα</strong> primidone και φαινοβαρβιτάλης μόνο σε ειδικές περιπτώσεις (Pellock: μικρό όφελος)."],
@@ -2978,7 +2992,7 @@ function render() {
   $("tgtLabel").textContent = "Δόση-στόχος (" + unit + "), προαιρετικά";
   if (p.empty) { out.innerHTML = '<p class="note">Συμπλήρωσε ηλικία και βάρος.</p>'; after(); return; }
   if (p.err) { out.innerHTML = '<p class="err">' + esc(p.err) + "</p>"; after(); return; }
-  if (chk) { out.innerHTML = checkDose(p); after(); return; }
+  if (chk) { out.innerHTML = checkDose(p); foldSources(out); after(); return; }
   if (p.tgt !== null && !(p.tgt > 0 && p.tgt < 5000)) { out.innerHTML = '<p class="err">Η δόση-στόχος πρέπει να είναι θετικός αριθμός.</p>'; return; }
   const D = GEN[state.drug];
   TITR = null; BOOKR = null;
@@ -2988,10 +3002,32 @@ function render() {
   const bk = bookSpec(state.drug, p);
   if (bk !== undefined) { const R = bookRender(state.drug, p, html, bk); html = R.html; lab = bk && !bk.same ? R.lab : R.lab + lab; noSum = !!R.noSum; }
   out.innerHTML = html.replace("</h2>", "</h2>" + lab + (noSum ? "" : drugSummary(state.drug, p)));
+  foldSources(out);
   $("titrBox").classList.toggle("hidden", !TITR);
   after();
 }
 function after() { supply(); prList(); }
+
+/* Οι παραπομπές και τα κείμενά τους μαζεύονται σε ένα κλειστό «Πηγές» στο τέλος. Μένουν στη θέση τους όσα χρειάζονται για τη χορήγηση ή την ασφάλεια (SRC_KEEP), και κάθε κόκκινη ή πορτοκαλί ένδειξη. */
+const SRC_ANY = /SmPC|Pellock|Wyllie|Nelson|Fenichel|Swaiman|Harriet Lane|FDA|EMA|DailyMed|PMID|emc \d|κεφ\. |σ\. \d/;
+const SRC_KEEP = /αντένδειξ|αντενδείκν|θνησιμ|κίνδυν|δεν πρέπει|προσοχή|κύησης|περιορισμένα|κατάλληλα|εναλλάξιμες|προτιμάται|μόνο 5 mg|φόρτιση|UKISS|ACTH|πρεδνιζ|ενδοφλέβια|επανάληψη|ώρες|επίπεδα|διακοπή|παρακολούθηση|γενική αίματος|σύριγγα|τεστ|παρενέργειες|έλεγξε|κελί|διάρκεια τιτλοποίησης/i;
+const SRC_PAR = / ?\((?:κατά (?:το )?)?(?:SmPC|Pellock|Wyllie|Nelson|Fenichel|Swaiman|FDA|Harriet Lane|emc)(?![^()]*:)[^()]*\)/g;
+function foldSources(out) {
+  const items = [], add = x => { if (items.indexOf(x) < 0) items.push(x); };
+  out.querySelectorAll("p").forEach(e => {
+    if (e.closest("details")) return;
+    const t = e.textContent;
+    if (!SRC_ANY.test(t)) return;
+    const c = e.classList, tag = e.querySelector(".warn");
+    if (c.contains("src") || /^(Δοσολογία βιβλίου|Πηγή:)/.test(t) || ((c.contains("note") || c.contains("dur")) && !e.querySelector(".bad, .err") && !SRC_KEEP.test(t))) {
+      add(e.innerHTML);
+      if (tag && /off-label/.test(tag.textContent)) { e.textContent = ""; e.appendChild(tag); } else e.remove();
+    } else if (/\d/.test((t.match(SRC_PAR) || []).join(""))) add(e.innerHTML);
+  });
+  const w = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const n = w.currentNode; if (!n.parentElement.closest("details, h2")) { const v = n.nodeValue.replace(SRC_PAR, ""); if (v !== n.nodeValue) n.nodeValue = v; } }
+  if (items.length) out.insertAdjacentHTML("beforeend", "<details><summary>Πηγές</summary>" + items.map(x => '<p class="note">' + x + "</p>").join("") + "</details>");
+}
 
 state.mode = "new"; state.gFreq = 2; state.src = "smpc";
 segInit("srcSeg", "src");
