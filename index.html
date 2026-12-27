@@ -73,6 +73,13 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:5px;max-width:78ch}
 .err{background:#fdecee;color:var(--bad);border-radius:12px;padding:12px 14px;margin:14px 0 0;font-weight:500}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:14px}nav{display:none}#pick{display:block;margin-bottom:16px;width:100%;min-height:48px;border:1.5px solid #c3cadd;border-radius:12px;padding:8px 10px;font-size:16px;background:#fff}}
 @media(max-width:600px){.big{grid-template-columns:1fr}.big>div{padding:20px 0}.big>div+div{border-left:0;border-top:1px solid var(--line)}.src{grid-template-columns:24px minmax(0,1fr)}.src .body,.tx{grid-column:1/-1}.lst>div{grid-template-columns:1fr 1fr}.lst>div>:first-child{grid-column:1/-1}.lst .hr>:first-child{display:none}.val{font-size:14px}}
+.top{max-width:1320px;margin:auto}
+nav details,nav details:last-child{border:0;margin-top:4px}
+nav summary{color:var(--cat);background:var(--cat2);border-radius:9px;padding:9px 12px;min-height:42px;font-size:15px;line-height:1.35;padding-left:28px;text-indent:-16px}
+nav summary:hover,nav summary.on{background:var(--cat3)}
+nav details[open]{padding-bottom:8px}
+#pick optgroup{color:var(--cat)}#pick option{color:var(--ink)}
+:root{--cat:#00696f;--cat2:#e6f6f6;--cat3:#c8ecec}
 .hidden{display:none!important}
 #eng{position:absolute;left:-12000px;top:0;width:600px;height:1px;overflow:hidden}
 #gRegBox{display:none}
@@ -299,7 +306,7 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:5px;max-width:78ch}
     </details>
   </section>
 
-  <p class="foot"><strong>Μη πιστοποιημένο εργαλείο</strong>, όχι ιατροτεχνολογικό προϊόν· δεν αντικαθιστά το SmPC και την κλινική κρίση. Τα σχήματα εκτός SmPC και από βιβλία σημειώνονται με την πηγή τους· επιβεβαίωσέ τα στο βιβλίο. Δεν καλύπτει νεογνά, νοσοκομειακή αντιμετώπιση status epilepticus ούτε όλες τις αλληλεπιδράσεις. Δεν αποθηκεύεται και δεν αποστέλλεται κανένα δεδομένο· η συσκευή κρατά μόνο αντίγραφο της σελίδας για χρήση χωρίς σήμα. Έκδοση 6.2, 27/12/2026.</p>
+  <p class="foot"><strong>Πολυξένη Πελεκούδα</strong><br>Έκδοση 6.3, 27/12/2026<br>Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο.</p>
 </div>
 </main>
 <!-- ο υπολογιστής γράφει εδώ· η κάρτα διαβάζει από εδώ -->
@@ -3997,7 +4004,7 @@ function card(p) {
 }
 function menu() {
   const q = el("q").value.trim().toLowerCase(), gs = [...new Set(D.map(d => d.g))], hit = d => (d.n + " " + d.fm.join(" ")).toLowerCase().includes(q);
-  el("list").innerHTML = gs.map(g => { const a = D.map((d, i) => [d, i]).filter(([d]) => d.g === g && hit(d)); return a.length ? `<h2>${he(g)}</h2>` + a.map(([d, i]) => `<button type="button" data-i="${i}" aria-current="${i === cur}">${he(d.n)}</button>`).join("") : ""; }).join("") || "<p>Δεν βρέθηκε φάρμακο.</p>";
+  el("list").innerHTML = gs.map(g => { const a = D.map((d, i) => [d, i]).filter(([d]) => d.g === g && hit(d)); return a.length ? `<details name="${q ? "" : "grp"}"${q ? " open" : ""}><summary${D[cur].g === g ? ' class="on"' : ""}>${he(g)}</summary>` + a.map(([d, i]) => `<button type="button" data-i="${i}" aria-current="${i === cur}">${he(d.n)}</button>`).join("") + "</details>" : ""; }).join("") || "<p>Δεν βρέθηκε φάρμακο.</p>";
   el("pick").innerHTML = gs.map(g => `<optgroup label="${he(g)}">` + D.map((d, i) => d.g === g ? `<option value="${i}"${i === cur ? " selected" : ""}>${he(d.n)}</option>` : "").join("") + "</optgroup>").join("");
 }
 /* καλείται στο τέλος κάθε υπολογισμού */
@@ -4024,7 +4031,7 @@ function apply() {
   if (state.mode === "chk" && el("more").classList.contains("hidden")) { state.mode = "new"; setSeg("modeSeg", "new"); }
   BUSY = false; render();
 }
-const go = i => { cur = i; try { localStorage.setItem("aeds-cur", D[cur].id); } catch (e) {} el("tgt").value = ""; menu(); apply(); scrollTo({ top: 0 }); };
+const go = i => { cur = i; try { localStorage.setItem("aeds-cur", D[cur].id); } catch (e) {} el("tgt").value = ""; el("q").value = ""; menu(); apply(); scrollTo({ top: 0 }); };
 document.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const t = b.dataset;
   if (t.i) go(+t.i); else if (t.reg !== undefined) { REG[D[cur].id] = t.reg; apply(); } else if (t.mode) { mode = t.mode; VIEW.paint(); }
   else if (t.do && VIEW.sheet()) { if (t.do === "pdf") doPdf(); else window.print(); } });
