@@ -77,17 +77,17 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:5px;max-width:78ch}
 .panel{background:#f4f6fc;border-radius:18px;padding:16px 18px 6px;margin-bottom:24px}
 .panel label{display:block;font-weight:600;font-size:15px;margin:12px 0 5px}
 .panel .row label,#more label{margin-top:0}
-.panel{padding-bottom:16px;margin-bottom:14px}#more .panel{margin:0 0 14px}#more h4{margin:0 0 8px;font-size:17px;color:var(--co)}#more label{font-size:14px}
+.panel{padding-bottom:16px;margin-bottom:14px}#more .panel{margin:0 0 22px}#more h4{margin:0 0 12px;font-size:17px;color:var(--co)}#more label{font-size:14px}
 #newBox,#titrBox,#chkBox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}#tgtBox,#titrBox{grid-column:1/-1}#titrBox .note{grid-column:1/-1;margin:0}#noTgt{margin:0}
-#curMlBox{grid-column:1/-1}#curMlBox~#curMgBox{align-self:end}
-#chkOut .chkout{border-top:1px solid #d5dbec;margin-top:14px;padding-top:4px;font-size:15px}#chkOut p{margin:8px 0 0}
+#chkBox{grid-template-columns:1.3fr 1fr 1fr!important}#chkBox:has(#curUBox.hidden){grid-template-columns:1.3fr 1fr!important}
+#chkOut{font-size:15px}#chkOut .chkout{padding-top:16px}#chkOut p{margin:0}#chkOut .vd{font-weight:600;font-size:16px;margin-bottom:12px}#chkOut dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0}#chkOut dt{color:var(--mute)}#chkOut dd{margin:0}#chkOut .note,#chkOut .sr{margin-top:12px}
 #pA{display:flex;flex-wrap:wrap;gap:10px 12px}#pA .row,#pB,#pB>div{display:contents}#pA .row>div{flex:1 1 84px}#pB .fd,#gFormBox{flex:1 1 230px}#gFreqBox{flex:0 0 auto}#gFormBox .fd,#gFreqBox .fd{display:block}#pA label{margin-top:0}#pB .note{margin:4px 0 0;flex-basis:100%}
-#pA .chk label{margin:0}
-.lst>div{padding:5px 0;line-height:1.3;gap:16px}.lst .hr{padding:4px 0 6px;font-size:15px}.lst b+em{margin-top:1px}.lst h4{margin:12px 0 4px;font-size:16px}
-.big{margin-top:0}.big>div{padding:10px 14px 12px!important;gap:2px}.big>div:first-child{padding-left:0!important}.big>div>span:first-child{font-size:17px;margin-bottom:2px}.big span{font-size:15px}.sr{margin:4px 0 0}
-#sch .sec{margin-top:14px;position:relative}#sch .seg.sm{position:absolute;right:0;top:-4px;margin:0}#sch .seg.sm button{min-height:30px;padding:3px 10px;font-size:14px}#sch .sec>h3{margin-bottom:6px;line-height:30px}
+#pA .chk label{margin:0}#pA input[type=number],#pA select,#more input,#more select{height:44px;min-height:44px;padding-top:6px;padding-bottom:6px}
+.lst>div{padding:11px 0;line-height:1.3;gap:16px}.lst .hr{padding:8px 0 10px;font-size:15px}.lst b+em{margin-top:1px}.lst h4{margin:12px 0 4px;font-size:16px}
+.big{margin-top:0}.big>div{padding:16px 18px 18px!important;gap:5px}.big>div:first-child{padding-left:0!important}.big>div>span:first-child{font-size:17px;margin-bottom:2px}.big span{font-size:15px}.sr{margin:4px 0 0}
+#sch details{margin-top:14px;border:0!important}#sch summary{color:var(--co)}#sch .sec{margin-top:26px;position:relative}#sch .seg.sm{position:absolute;right:0;top:-4px;margin:0}#sch .seg.sm button{min-height:30px;padding:3px 10px;font-size:14px}#sch .sec>h3{margin-bottom:10px;line-height:30px}
 #dose .err{margin:0 0 12px}.wait{margin:4px 0}
-#dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}#dh .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}#dh .hd h2{margin:0;font-size:clamp(28px,2.6vw,36px)!important}.panel{padding-top:12px!important;padding-bottom:12px!important}#dh .regs,#dh .rq{margin-top:0!important}
+#dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}#dh .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}#dh .hd h2{margin:0;font-size:clamp(28px,2.6vw,36px)!important}.panel{padding-top:16px!important;padding-bottom:18px!important}#dh .regs,#dh .rq{margin-top:0!important}
 #renBox select{width:100%;border:1.5px solid #c3cadd;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff;min-height:46px}#renBox label{font-weight:500}#renBox details{border-bottom:0}
 .rn{background:#fff6d6;border-radius:10px;padding:10px 14px;font-weight:600;margin:0 0 14px}
 .panel input,.panel select,#side input,#side textarea,#supCard input{width:100%;border:1.5px solid #c3cadd;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff;min-height:42px}
@@ -146,11 +146,11 @@ body:not(.open) #card{display:none}
 .gn{margin:14px 0 0}
 dialog{border:0;border-radius:18px;padding:24px 28px;max-width:min(860px,94vw);width:100%;max-height:86vh;overflow:auto;box-shadow:0 20px 60px rgba(18,26,51,.3);color:inherit}dialog::backdrop{background:rgba(18,26,51,.45)}
 dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}dialog h2{margin:0;font-size:22px}
-@media(min-width:760px){.acc{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}.acc details{border:0;border-bottom:1px solid var(--line)}.acc details[open]{grid-column:1/-1}.acc summary{padding:8px 0;min-height:40px}}
-@media(min-width:1100px){.cols{display:grid;grid-template:"g c" auto "t c" auto "s c" 1fr/minmax(0,1.08fr) minmax(0,1fr);gap:0 44px;align-items:start}#gen{grid-area:g}#calc{grid-area:c}#side{grid-area:s}#tools{grid-area:t}#gen,#calc{margin-top:16px!important}#tools{margin-top:22px}#side>.sec{margin-top:18px!important}#side>.sec>h3,#gen>h3,#calc>h3{font-size:20px!important;margin-bottom:8px!important}
-#card{padding-top:14px!important}.open nav{padding-top:12px!important}#side li{margin-bottom:2px}
-.gt{font-size:15px}.gt th,.gt td{padding:8px 12px 8px 0}.gn{margin-top:10px}}
-@media(min-width:1600px){.cols{grid-template:"g c t" auto "s c t" 1fr/minmax(0,1.02fr) minmax(0,1.08fr) minmax(0,.62fr)}#tools{margin-top:52px}}
+@media(min-width:760px){.acc{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}.acc details details{grid-column:auto}.acc details{border:0;border-bottom:1px solid var(--line)}.acc details[open]{grid-column:1/-1}.acc summary{padding:8px 0;min-height:40px}}
+@media(min-width:1100px){.cols{display:grid;grid-template:"g c" auto "t c" auto "s c" 1fr/minmax(0,1.08fr) minmax(0,1fr);gap:0 44px;align-items:start}#gen{grid-area:g}#calc{grid-area:c}#side{grid-area:s}#tools{grid-area:t}#gen,#calc{margin-top:24px!important}#pA{margin-bottom:20px}#tools{margin-top:22px}#side>.sec{margin-top:32px!important}#side>.sec>h3,#gen>h3,#calc>h3{font-size:20px!important;margin-bottom:8px!important}
+#card{padding-top:14px!important}.open nav{padding-top:12px!important}#side li{margin-bottom:6px}
+.gt{font-size:15px}.gt th,.gt td{padding:13px 14px 13px 0}.gt thead th{padding-top:4px}.gn{margin-top:16px}.gn li{margin-bottom:6px}}
+@media(min-width:1600px){.cols{grid-template:"g c t" auto "s c t" 1fr/minmax(0,1.02fr) minmax(0,1.02fr) minmax(0,.62fr);column-gap:60px}#tools{margin-top:60px}}
 @media(max-width:1100px){#cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){
 #cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#cats button{padding:14px;min-height:76px;font-size:16px}#q{max-width:none}
@@ -162,7 +162,7 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:16p
 </style>
 </head>
 <body>
-<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 6.7, 27/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
+<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 6.8, 27/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
 <div class="tb"><button type="button" data-dlg="dMeth">Μέθοδος</button><button type="button" data-dlg="dBib">Βιβλιογραφία</button></div></header>
 <nav aria-label="Φάρμακα"><input type="search" id="q" placeholder="Αναζήτηση φαρμάκου" aria-label="Αναζήτηση φαρμάκου" autocomplete="off"><div id="cats"></div><div id="list"></div><select id="pick" aria-label="Φάρμακο"></select></nav>
 <main id="card">
@@ -262,7 +262,7 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:16p
 <section id="tools">
   <div id="more">
   <div class="panel" id="pT"><h4>Δόση-στόχος</h4><div id="newBox"><div id="tgtBox"><label for="tgt" id="tgtLabel">Στόχος (mg/kg/day)</label><input type="number" id="tgt" min="0" max="4000" step="0.1" inputmode="decimal" placeholder="προαιρετικά"></div><div id="titrBox" class="hidden"><div><label for="tStep">Αύξηση (<span id="tUnit"></span>)</label><input type="number" id="tStep" min="0" step="0.05" inputmode="decimal"></div><div><label for="tEvery">Κάθε (ημέρες)</label><input type="number" id="tEvery" min="1" step="1" inputmode="numeric"></div><p class="hidden" id="tSrc"></p></div></div><p class="note hidden" id="noTgt">Σε αυτό το φάρμακο η δόση-στόχος δεν ρυθμίζεται.</p></div>
-  <div class="panel" id="pC"><h4>Έλεγχος τρέχουσας δόσης</h4><div id="chkBox"><div id="curMlBox"><label for="curMl">ml ανά δόση</label><input type="number" id="curMl" min="0" step="0.05" inputmode="decimal" placeholder="π.χ. 2,5"></div><div id="curMgBox"><label for="curMg">mg ανά δόση</label><input type="number" id="curMg" min="0" step="0.1" inputmode="decimal" placeholder="π.χ. 250"></div><div><label for="curN">Δόσεις την ημέρα</label><select id="curN"><option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option></select></div></div><div id="chkOut" aria-live="polite"></div></div>
+  <div class="panel" id="pC"><h4>Έλεγχος τρέχουσας δόσης</h4><div id="chkBox"><div id="curMlBox"><label for="curMl">Ανά δόση</label><input type="number" id="curMl" min="0" step="0.05" inputmode="decimal" placeholder="π.χ. 2,5"></div><div id="curMgBox"><label for="curMg">Ανά δόση</label><input type="number" id="curMg" min="0" step="0.1" inputmode="decimal" placeholder="π.χ. 250"></div><div id="curUBox"><label for="curU">Μονάδα</label><select id="curU"><option>ml</option><option>mg</option></select></div><div><label for="curN">Την ημέρα</label><select id="curN"><option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option></select></div></div><div id="chkOut" aria-live="polite"></div></div>
   </div>
   <section class="hidden" id="supCard">
     <details><summary>Πόσα κουτιά χρειάζονται</summary>
@@ -2999,8 +2999,8 @@ function checkDose(p) {
   const top = r.max != null ? r.max : r.hi;
   let verdict, cls;
   if (r.max != null && val > r.max * (r.tol || 1) + 1e-9) { verdict = "Πάνω από το μέγιστο κατά " + SRC; cls = "bad"; }
-  else if (r.hi != null && val > r.hi * (r.tol || 1) + 1e-9) { verdict = "Πάνω από τη συνήθη συντήρηση"; cls = "warn"; }
-  else if (r.lo != null && val < r.lo - 1e-9) { verdict = "Κάτω από τη συνήθη δόση συντήρησης"; cls = "warn"; }
+  else if (r.hi != null && val > r.hi * 1.1 + 1e-9) { verdict = "Πάνω από τη συνήθη συντήρηση"; cls = "warn"; }
+  else if (r.lo != null && val < r.lo * 0.9 - 1e-9) { verdict = "Κάτω από τη συνήθη δόση συντήρησης"; cls = "warn"; }
   else if (r.lo == null && r.hi == null) { verdict = "Καμία εκτίμηση: η πηγή δεν δίνει συνήθη δόση συντήρησης" + (r.max != null || r.maxMg ? ", μόνο ανώτατο όριο" : ""); cls = "warn"; }
   else { verdict = "Εντός της συνήθους δόσης συντήρησης"; cls = "okc"; }
   if (r.maxMg && day > r.maxMg * (r.tol || 1) + 1e-9) { verdict = "Πάνω από το μέγιστο " + r.maxMg + " mg/ημέρα"; cls = "bad"; }
@@ -3060,7 +3060,6 @@ function render() {
   $("optLtg").classList.toggle("hidden", state.drug !== "ltg");
   setupGen(state.drug);
   $("tgtBox").classList.toggle("hidden", chk);
-  $("curMlBox").classList.toggle("hidden", !liquidConc(state.drug));
   const p = readInputs(), out = $("out");
   SUP = null; if (!p.empty && !p.err) pickSrc(state.drug, p);
   $("tgtBox").classList.toggle("hidden", chk || state.drug === "res" || !!(GEN[state.drug] && GEN[state.drug].noTarget));
@@ -3996,6 +3995,9 @@ function tight(h) {
     c.innerHTML = `<b>${m[1]} mg/day</b><em>${mg / W < 0.1 ? String(+(mg / W).toFixed(3)).replace(".", ",") : f(mg / W)} mg/kg/day</em>` + rest.map(x => `<em>${he(x)}</em>`).join("");
     if (a) a.innerHTML = a.innerHTML.split("<br>").filter(x => !/^[\d.,]+ mg\/kg\/day$/.test(x.trim())).join("<br>");
   }
+  const x4 = [...t.querySelectorAll(".lst>h4")].find(e => /Αν δεν αρκεί/.test(e.textContent));
+  if (x4) { const d = document.createElement("details"), sm = document.createElement("summary"), l = x4.parentElement; sm.textContent = x4.textContent; d.dataset.k = "ext"; if (OPEN.has("ext")) d.setAttribute("open", "");
+    const b = document.createElement("div"); b.className = "lst"; while (x4.nextSibling) b.append(x4.nextSibling); x4.remove(); d.append(sm, b); l.after(d); }
   /* mg και ml ποτέ στην ίδια γραμμή */
   return t.innerHTML.replace(/([\d.,]+ ml) \(= ([\d.,]+ mg)\) έως ([\d.,]+ ml) \(= ([\d.,]+ mg)\)/g, "$1 έως $3<br>($2 έως $4)");
 }
@@ -4050,10 +4052,14 @@ const printHtml = () => A.sh.length < 2 ? `<p class="h">${he(A.sh[0])}</p>` : `<
 /* γενικές οδηγίες του φαρμάκου, από τις πηγές, πριν από τη δόση του παιδιού */
 function general() {
   const d = D[cur], G = ST.gen[d.id + (reg() ? "|" + reg() : "")] || ST.gen[d.id]; if (!G) return "";
+  /* ό,τι είναι ίδιο σε όλες τις γραμμές γράφεται μία φορά κάτω από τον πίνακα */
+  let H = G.h, Q = G.r, N = G.n; const li0 = H.length - 1, sm = i => Q.every(x => x[i] && x[i] === Q[0][i]);
+  if (H[li0] === "Δόσεις την ημέρα" && sm(li0 + 2)) { const v = Q[0][li0 + 2]; H = H.slice(0, -1); Q = Q.map(x => x.slice(0, -1)); N = [v === "1" ? "Μία δόση την ημέρα." : `Σε ${v} δόσεις την ημέρα.`, ...N]; }
+  const S1 = Q.length > 1 && sm(1) ? Q[0][1] : "";
   const cell = (t, h) => t ? `<td data-h="${he(h)}">${he(t)}</td>` : "<td></td>";
-  return '<h3>Γενικές οδηγίες</h3><table class="gt"><thead><tr><th></th>' + G.h.map(h => `<th scope="col">${he(h)}</th>`).join("") + "</tr></thead><tbody>"
-    + G.r.map(([b, src, ...c]) => `<tr><th scope="row">${he(b)}${src ? `<small>${he(src)}</small>` : ""}</th>${c.slice(1).some(Boolean) || c.length < 2 ? c.map((t, i) => cell(t, G.h[i])).join("") : `<td colspan="${c.length}">${he(c[0])}</td>`}</tr>`).join("") + "</tbody></table>"
-    + (G.n.length ? '<ul class="gn">' + G.n.map(t => `<li>${he(t)}</li>`).join("") + "</ul>" : "") + G.o.map(t => `<p class="fw">Δεν έχει ελεγχθεί. ${he(t)}</p>`).join("");
+  return '<h3>Γενικές οδηγίες</h3><table class="gt"><thead><tr><th></th>' + H.map(h => `<th scope="col">${he(h)}</th>`).join("") + "</tr></thead><tbody>"
+    + Q.map(([b, src, ...c]) => `<tr><th scope="row">${he(b)}${src && !S1 ? `<small>${he(src)}</small>` : ""}</th>${c.slice(1).some(Boolean) || c.length < 2 ? c.map((t, i) => cell(t, H[i])).join("") : `<td colspan="${c.length}">${he(c[0])}</td>`}</tr>`).join("") + "</tbody></table>"
+    + (S1 ? `<p class="sr">Πηγή: ${he(S1)}</p>` : "") + (N.length ? '<ul class="gn">' + N.map(t => `<li>${he(t)}</li>`).join("") + "</ul>" : "") + G.o.map(t => `<p class="fw">Δεν έχει ελεγχθεί. ${he(t)}</p>`).join("");
 }
 const head = off => { const d = D[cur], m = d.n.match(/^(.*?)(?: \((.*)\))?$/); return `<div class="hd"><h2>${he(m[1])}</h2><small>${he([m[2], d.g, off ? "εκτός ένδειξης" : ""].filter(Boolean).join(" · "))}</small></div>` + (d.rq ? `<p class="rq">${he(d.rq)}</p>` : "") + (d.regs.length > 1 ? `<div class="seg regs">${d.regs.map(r => `<button type="button" data-reg="${he(r[0])}" aria-pressed="${r[0] === reg()}">${he(r[1])}</button>`).join("")}</div>` : ""); };
 function card(p) {
@@ -4066,8 +4072,8 @@ function card(p) {
   return { dh: head(off), dose: (no ? `<p class="err">${no === A.ph.length ? "Η δόση δεν βγαίνει" : "Δεν βγαίνουν όλα τα βήματα"} με αυτή τη μορφή. Διάλεξε άλλη μορφή.</p>` : "") + (A.err ? `<p class="err">${he(A.err)}</p>` : "") + warn.map(t => `<p class="err">${he(t)}</p>`).join("") + (no ? "" : dose()),
     sch: show(A.endo || d.id === "mte" || VIEW.isNew(d.id) && d.id !== "pyr" && !A.tt || A.ph.length < 2 ? "Σχήμα" : "Τιτλοποίηση", no === A.ph.length && no ? "" : (A.own || []).map(t => `<p class="fw">${he(t)}</p>`).join("") + steps())
     + (A.endo ? `<section class="sec"><h3>Ενδοκρινολογική εκτίμηση</h3><ul class="en">${A.endo.map(t => "<li>" + he(t) + "</li>").join("")}</ul>${doc("why", "Γιατί", lis(A.why))}</section>` : "")
-    , side: fm + '<div class="sec acc">' + doc("srcs", "Σύγκριση πηγών", sources()) + doc("par", "Εκτύπωση για τους γονείς", printHtml()) + doc("sum", "Περίληψη σε κείμενο", sums(A.sum)) + doc("notes", "Σημειώσεις σχήματος", lis(A.notes))
-    + doc("ind", "Ενδείξεις", lis(A.det.ind)) + doc("ae", "Ανεπιθύμητες ενέργειες", lis(A.det.ae)) + doc("mon", "Παρακολούθηση", lis(A.det.mon)) + doc("care", "Προσοχή", lis(A.det.care)) + doc("refs", "Πηγές", lis(A.det.refs)) + "</div>" };
+    , side: fm + '<div class="sec acc">' + doc("par", "Εκτύπωση για τους γονείς", printHtml()) + doc("srcs", "Σύγκριση πηγών", sources()) + doc("all", "Περισσότερα", doc("sum", "Περίληψη σε κείμενο", sums(A.sum)) + doc("notes", "Σημειώσεις σχήματος", lis(A.notes))
+    + doc("ind", "Ενδείξεις", lis(A.det.ind)) + doc("ae", "Ανεπιθύμητες ενέργειες", lis(A.det.ae)) + doc("mon", "Παρακολούθηση", lis(A.det.mon)) + doc("care", "Προσοχή", lis(A.det.care)) + doc("refs", "Πηγές", lis(A.det.refs))) + "</div>" };
 }
 /* κατηγορίες σε κουτιά· τα φάρμακα φαίνονται μόνο για την κατηγορία που πατήθηκε ή για την αναζήτηση */
 const CATS = [...new Set(D.map(d => d.g))], short = g => g.replace(/^.* · /, "").replace(/^./, c => c.toUpperCase());
@@ -4081,12 +4087,16 @@ function menu() {
 }
 const put = P => { for (const k of ["dh", "gen", "dose", "sch", "side"]) { const h = P[k] ?? ""; if (h !== LAST[k] || h && !el(k).firstChild) el(k).innerHTML = LAST[k] = h; } };
 function check(d, p) {
-  const src = state.src, sup = SUP, rg = el("gReg").value; let h; state.mode = "chk";
-  try { pickSrc(state.drug, p); h = checkDose(p); } finally { state.mode = "new"; state.src = src; SUP = sup; el("gReg").value = rg; }
-  const t = document.createElement("div"); t.innerHTML = VIEW.fx(d.id, h).replace(/<small>([\d.,]+ mg ×\d)( ·)? ([\d.,]+ ml)<\/small>/, "<b class=\"cm\">$3 ×" + el("curN").value + "</b><small>($1)</small>").replace(/\.\./g, ".");
-  t.querySelector("h2").remove(); for (const e of t.querySelectorAll(".note")) if (/δεν μπορεί να πει αν/.test(e.textContent)) e.remove();
-  for (const e of t.querySelectorAll(".v")) if (/^[\d.,]+ mg$/.test(e.textContent)) e.textContent += "/day";
-  return '<div class="chkout">' + t.innerHTML + "</div>";
+  const src = state.src, sup = SUP, rg = el("gReg").value; let h;
+  try { h = checkDose(p); } finally { state.src = src; SUP = sup; el("gReg").value = rg; }
+  const t = document.createElement("div"); t.innerHTML = VIEW.fx(d.id, h); t.querySelector("h2").remove();
+  const v = [...t.querySelectorAll(".v")].map(e => e.textContent), row = {}, rest = []; if (!v.length) return '<div class="chkout">' + t.innerHTML + "</div>";
+  const mg = parseFloat(v[0].replace(/\./g, "").replace(",", ".")), vd = t.querySelector(".ph .bad,.ph .warn,.ph .okc"), W0 = p.w, per = (/([\d.,]+ mg) ×\d/.exec(t.querySelector(".phl small")?.textContent || "") || [])[0];
+  for (const e of t.querySelectorAll("p.dur")) { const k = e.querySelector("strong")?.textContent || "", x = e.textContent.slice(k.length).trim().replace(/\.$/, "");
+    if (/^Συνήθης/.test(k)) row["Συνήθης δόση"] = x.replace(/ \([\d.,–]+ mg\/day για [^)]*\)/, ""); else if (/^Περιθώριο/.test(k)) { const m = /^έως ([\d.,]+ mg\/day).* ως το (μέγιστο|ανώτερο)/.exec(x); if (m) row[m[2] === "μέγιστο" ? "Μέγιστο" : "Ανώτερη συνήθης"] = m[1]; else row["Περιθώριο αύξησης"] = x; } else if (/^Αν χρειάζεται/.test(k)) row["Αύξηση"] = x; else rest.push(e.innerHTML); }
+  for (const e of t.querySelectorAll(".note,.err,p.warn")) if (e !== vd && !/δεν μπορεί να πει αν/.test(e.textContent)) rest.push(e.innerHTML);
+  const src0 = src && src !== "smpc" ? SRC_NAME[src] : A ? own() : "SmPC";
+  return `<div class="chkout"><p class="vd ${vd ? vd.className : ""}">${vd ? vd.innerHTML.replace(/ κατά SmPC/, "") : ""}</p><dl><dt>Παίρνει</dt><dd><b>${v[0].replace(/ mg.*/, "")} mg/day</b><br>${f(mg / W0)} mg/kg/day${per && el("curMl").value ? `<br><small>(${per})</small>` : ""}</dd>` + Object.entries(row).map(([k, x]) => `<dt>${k}</dt><dd>${he(x)}</dd>`).join("") + "</dl>" + rest.map(x => `<p class="note">${x}</p>`).join("") + `<p class="sr">Πηγή: ${he(src0)}</p></div>`;
 }
 /* καλείται στο τέλος κάθε υπολογισμού */
 VIEW.paint = () => {
@@ -4101,6 +4111,8 @@ VIEW.paint = () => {
     const okp = !p.empty && !p.err, lv = state.drug === "lev", gr = !lv && !!(GEN[state.drug] && GEN[state.drug].renal) && !VIEW.isNew(d.id) && !/^(acz|hor|mdz|dzr|mte)$/.test(d.id), on = lv ? el("renal").value !== "0" : gr && el("gRenal").checked;
     el("renalDet").classList.toggle("hidden", !lv); el("gRenalBox").classList.toggle("hidden", !gr); el("renBox").classList.toggle("hidden", !(okp && (lv || gr)));
     if (on && okp) P.dose = `<p class="rn">Υπολογισμός για νεφρική ανεπάρκεια: ${lv ? he(el("renal").selectedOptions[0].textContent) : el("gRenalLabel").innerHTML}</p>` + P.dose;
+    /* ένα πεδίο, με μονάδα ml ή mg */
+    const liq = !!liquidConc(state.drug), u = liq ? el("curU").value : "mg"; el("curUBox").classList.toggle("hidden", !liq); el("curMlBox").classList.toggle("hidden", u !== "ml"); el("curMgBox").classList.toggle("hidden", u !== "mg");
     el("noTgt").classList.toggle("hidden", !el("tgtBox").classList.contains("hidden"));
     /* ο έλεγχος της τρέχουσας δόσης προστίθεται, δεν κρύβει ποτέ τη δόση */
     el("chkOut").innerHTML = okd && (el("curMg").value || el("curMl").value) && !state.drug.startsWith("res") && !isAcute(state.drug) && !/^(acz|hor)$/.test(d.id) ? sym(check(d, p)) : "";
@@ -4127,6 +4139,8 @@ document.addEventListener("click", e => { const b = e.target.closest("button"); 
   else if (t.do && VIEW.sheet()) { if (t.do === "pdf") doPdf(); else window.print(); } });
 document.addEventListener("toggle", e => { const k = e.target.dataset?.k; if (k) e.target.open ? OPEN.add(k) : OPEN.delete(k); }, true);
 el("card").addEventListener("input", e => { if (e.target.id === "day0") day0 = e.target.value; else if (e.target.id === "pnote") pnote = e.target.value; else return; const x = document.querySelector("#card .a4"); if (x) x.innerHTML = sheet(); });
+el("curU").onchange = () => { el("curMg").value = el("curMl").value = ""; VIEW.paint(); };
+el("optVpa").append(el("vpaFreqHint"));
 el("pick").onchange = e => go(+e.target.value); el("q").oninput = menu;
 try { localStorage.removeItem("aeds-cur"); } catch (e) {}
 for (const g of document.querySelectorAll("dialog")) g.addEventListener("click", e => { if (e.target === g) g.close(); });
