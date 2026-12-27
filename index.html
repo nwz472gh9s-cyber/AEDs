@@ -4134,6 +4134,8 @@ VIEW.paint = () => {
     /* τα κουτιά υπολογίζονται μόνο από τη δόση που γράφει ο γιατρός, ποτέ από τη δόση της κάρτας */
     VIEW.noSup = VIEW.isNew(d.id) || /^(hor|mdz|dzr|mte|btx)$/.test(d.id) || isAcute(state.drug);
     el("supUBox").classList.toggle("hidden", !liq);
+    document.querySelector('label[for="supD"]').textContent = "Δόση ασθενούς" + (liq ? "" : " (mg)");
+    document.querySelector('label[for="curMg"]').textContent = "Ανά δόση" + (liq ? "" : " (mg)");
     const sv = num("supD"), sc = liquidConc(state.drug);
     SUP = !VIEW.noSup && sv > 0 ? { mg: liq && el("supU").value === "ml" ? sv * sc : sv, n: +el("supN").value } : null;
     for (const e of document.querySelectorAll("#f .note, #tools .note")) { const h = sym(VIEW.fx(d.id, e.innerHTML)); if (h !== e.innerHTML) e.innerHTML = h; }
@@ -4144,7 +4146,7 @@ VIEW.paint = () => {
 };
 function apply() {
   const d = D[cur], e = eng(d.id), k = reg(); BUSY = true;
-  if (el("drug").value !== e) { el("drug").value = e; el("tgt").value = ""; el("supD").value = ""; el("curMg").value = ""; el("curMl").value = ""; el("renal").value = "0"; el("renalDet").open = el("gRenalBox").open = false; render(); }
+  if (el("drug").value !== e) { el("drug").value = e; el("tgt").value = ""; el("supD").value = ""; el("supN").value = "2"; el("curMg").value = ""; el("curMl").value = ""; el("renal").value = "0"; el("renalDet").open = el("gRenalBox").open = false; render(); }
   if (d.id === "ltg") el("ltgReg").value = k || "vpa"; else if (k && !VIEW.isNew(d.id)) el("gReg").value = k;
   BUSY = false; render();
 }
