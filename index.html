@@ -110,6 +110,19 @@ nav details[open]{padding-bottom:8px}
 #sheet table{width:100%;border-collapse:collapse;margin:8px 0 12px}#sheet td,#sheet th{border:1px solid #999;padding:5px 10px;text-align:left;vertical-align:top}#sheet th{background:#eef3fb;font-size:10.5pt}
 #sheet td strong{font-size:11.5pt}#sheet h2{font-size:15pt;margin:0 0 8px}#sheet h3{font-size:11.5pt;margin:10px 0 2px}#sheet p{margin:6px 0}#sheet ul{margin:4px 0 0;padding-left:20px}#sheet li{margin-bottom:2px}#sheet .big{display:block;border:0;font-size:11.5pt;margin:6px 0}#sheet .big strong{display:inline;font-size:11.5pt;font-weight:700}#sheet .s{color:#444;font-size:9.5pt}}
 @media(max-width:600px){.src{grid-template-columns:1fr}.src .tx{grid-column:1}.two{flex-direction:column}.panel{padding:14px 14px 4px}}
+nav details,nav details:last-child{margin-top:8px}
+/* μεγάλη οθόνη: όλο το πλάτος, δόση αριστερά, σκευάσματα και πληροφορίες δεξιά */
+@media(min-width:1400px){
+nav details,nav details:last-child{margin-top:10px}
+.top,.wrap{max-width:2200px;padding-left:3.5vw;padding-right:3.5vw}.top{padding-top:34px;padding-bottom:24px}
+.wrap{grid-template-columns:clamp(300px,19vw,380px) minmax(0,1fr);gap:clamp(48px,4vw,80px)}
+nav summary{font-size:16px;min-height:50px;padding:13px 16px 13px 34px}nav button{font-size:16px;min-height:44px;padding:9px 16px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,3vw,60px);padding:24px 28px 16px;margin-bottom:40px;align-items:start}
+.panel>#more{grid-column:1/-1}.panel>#pB{margin-top:-12px}
+#card:has(>.cB){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(48px,4vw,80px);align-items:start}
+.cB>.sec:first-child{margin-top:0}
+.end{margin-top:40px}
+}
 </style>
 </head>
 <body>
@@ -306,7 +319,7 @@ nav details[open]{padding-bottom:8px}
     </details>
   </section>
 
-  <p class="foot"><strong>Πολυξένη Πελεκούδα</strong><br>Έκδοση 6.3, 27/12/2026<br>Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο.</p>
+  <p class="foot"><strong>Πολυξένη Πελεκούδα</strong><br>Έκδοση 6.4, 27/12/2026<br>Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο.</p>
 </div>
 </main>
 <!-- ο υπολογιστής γράφει εδώ· η κάρτα διαβάζει από εδώ -->
@@ -3991,16 +4004,16 @@ const printHtml = () => A.sh.length < 2 ? `<p class="h">${he(A.sh[0])}</p>` : `<
 const head = off => { const d = D[cur], m = d.n.match(/^(.*?)(?: \((.*)\))?$/); return `<div class="hd"><h2>${he(m[1])}</h2><small>${he([m[2], d.g, off ? "εκτός ένδειξης" : ""].filter(Boolean).join(" · "))}</small></div>` + (d.rq ? `<p class="rq">${he(d.rq)}</p>` : "") + (d.regs.length > 1 ? `<div class="seg regs">${d.regs.map(r => `<button type="button" data-reg="${he(r[0])}" aria-pressed="${r[0] === reg()}">${he(r[1])}</button>`).join("")}</div>` : ""); };
 function card(p) {
   const d = D[cur], fm = show("Σκευάσματα στην Ελλάδα", fmHtml(d));
-  if (p.empty || p.err) { A = null; return head(d.off) + (p.err ? `<p class="err">${he(p.err)}</p>` : '<p class="h wait">Συμπλήρωσε ηλικία και βάρος για τη δόση.</p>') + fm; }
+  if (p.empty || p.err) { A = null; return '<div class="cA">' + head(d.off) + (p.err ? `<p class="err">${he(p.err)}</p>` : '<p class="h wait">Συμπλήρωσε ηλικία και βάρος για τη δόση.</p>') + '</div><div class="cB">' + fm + "</div>"; }
   W = p.w; A = VIEW.build(d.id, reg());
   const off = d.off || A.notes.some(t => /off-label/.test(t)), warn = A.bad.filter(t => t !== A.err && !/^Δεν βγαίνει/.test(t));
   const no = A.ph.filter(x => x.c?.some(c => /^Δεν βγαίνει/.test(c.v))).length;
   if (no) A.err = "";
-  return head(off) + (no ? `<p class="err">${no === A.ph.length ? "Η δόση δεν βγαίνει" : "Δεν βγαίνουν όλα τα βήματα"} με αυτή τη μορφή. Διάλεξε άλλη μορφή.</p>` : "") + (A.err ? `<p class="err">${he(A.err)}</p>` : "") + warn.map(t => `<p class="err">${he(t)}</p>`).join("") + (no ? "" : dose())
+  return '<div class="cA">' + head(off) + (no ? `<p class="err">${no === A.ph.length ? "Η δόση δεν βγαίνει" : "Δεν βγαίνουν όλα τα βήματα"} με αυτή τη μορφή. Διάλεξε άλλη μορφή.</p>` : "") + (A.err ? `<p class="err">${he(A.err)}</p>` : "") + warn.map(t => `<p class="err">${he(t)}</p>`).join("") + (no ? "" : dose())
     + show(A.endo || d.id === "mte" || VIEW.isNew(d.id) && d.id !== "pyr" && !A.tt || A.ph.length < 2 ? "Σχήμα" : "Τιτλοποίηση", no === A.ph.length && no ? "" : (A.own || []).map(t => `<p class="fw">${he(t)}</p>`).join("") + steps())
     + (A.endo ? `<section class="sec"><h3>Ενδοκρινολογική εκτίμηση</h3><ul class="en">${A.endo.map(t => "<li>" + he(t) + "</li>").join("")}</ul>${doc("why", "Γιατί", lis(A.why))}</section>` : "")
-    + fm + '<div class="sec">' + doc("srcs", "Σύγκριση πηγών", sources()) + doc("par", "Εκτύπωση για τους γονείς", printHtml()) + doc("sum", "Περίληψη σε κείμενο", sums(A.sum)) + doc("notes", "Σημειώσεις σχήματος", lis(A.notes))
-    + doc("ind", "Ενδείξεις", lis(A.det.ind)) + doc("ae", "Ανεπιθύμητες ενέργειες", lis(A.det.ae)) + doc("mon", "Παρακολούθηση", lis(A.det.mon)) + doc("care", "Προσοχή", lis(A.det.care)) + doc("refs", "Πηγές", lis(A.det.refs)) + "</div>";
+    + '</div><div class="cB">' + fm + '<div class="sec">' + doc("srcs", "Σύγκριση πηγών", sources()) + doc("par", "Εκτύπωση για τους γονείς", printHtml()) + doc("sum", "Περίληψη σε κείμενο", sums(A.sum)) + doc("notes", "Σημειώσεις σχήματος", lis(A.notes))
+    + doc("ind", "Ενδείξεις", lis(A.det.ind)) + doc("ae", "Ανεπιθύμητες ενέργειες", lis(A.det.ae)) + doc("mon", "Παρακολούθηση", lis(A.det.mon)) + doc("care", "Προσοχή", lis(A.det.care)) + doc("refs", "Πηγές", lis(A.det.refs)) + "</div></div>";
 }
 function menu() {
   const q = el("q").value.trim().toLowerCase(), gs = [...new Set(D.map(d => d.g))], hit = d => (d.n + " " + d.fm.join(" ")).toLowerCase().includes(q);
