@@ -110,6 +110,8 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:5px;max-width:78ch}
 .foot{font-size:14px;color:var(--mute);margin-top:18px}
 #sheet{display:none}
 @page{size:A4;margin:0}
+#alarm{background:#fff;border-bottom:4px solid #c00000;color:#c00000;text-align:center;padding:12px 16px}#alarm strong{display:block;font-size:clamp(24px,3vw,40px);line-height:1.15;font-weight:800}#alarm span{font-size:18px;font-weight:700}
+.nok{color:#c00000;font-size:20px;font-weight:800;margin:4px 0 0}.okd{color:#0a6b4f;font-size:15px;font-weight:700;margin:4px 0 0}.shw{color:#c00000;font-size:16pt;font-weight:800;border:3px solid #c00000;padding:6px 10px;margin:0 0 10px;text-align:center}
 @media print{body{background:#fff}body>*:not(#sheet){display:none!important}#sheet{display:block;font-size:11pt;line-height:1.4;color:#000;padding:14mm 16mm}
 #sheet table{width:100%;border-collapse:collapse;margin:8px 0 12px}#sheet td,#sheet th{border:1px solid #999;padding:5px 10px;text-align:left;vertical-align:top}#sheet th{background:#eef3fb;font-size:10.5pt}
 #sheet td strong{font-size:11.5pt}#sheet h2{font-size:15pt;margin:0 0 8px}#sheet h3{font-size:11.5pt;margin:10px 0 2px}#sheet p{margin:6px 0}#sheet ul{margin:4px 0 0;padding-left:20px}#sheet li{margin-bottom:2px}#sheet .big{display:block;border:0;font-size:11.5pt;margin:6px 0}#sheet .big strong{display:inline;font-size:11.5pt;font-weight:700}#sheet .s{color:#444;font-size:9.5pt}}
@@ -162,7 +164,8 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:16p
 </style>
 </head>
 <body>
-<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 7.1, 27/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
+<div id="alarm" role="alert"><strong>ΠΡΟΣΟΧΗ: ΠΙΘΑΝΟΤΑΤΑ ΕΧΕΙ ΛΑΘΗ</strong><span>Μην τη χρησιμοποιείτε για συνταγογράφηση.</span></div>
+<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 7.2, 27/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
 <div class="tb"><button type="button" data-dlg="dMeth">Μέθοδος</button><button type="button" data-dlg="dBib">Βιβλιογραφία</button></div></header>
 <nav aria-label="Φάρμακα"><input type="search" id="q" placeholder="Αναζήτηση φαρμάκου" aria-label="Αναζήτηση φαρμάκου" autocomplete="off"><div id="cats"></div><div id="list"></div><select id="pick" aria-label="Φάρμακο"></select></nav>
 <main id="card">
@@ -1972,7 +1975,7 @@ function doPrint(noPrint) {
 /* ---------- PDF χωρίς βιβλιοθήκη: το φύλλο σχεδιάζεται σε canvas (A4) και μπαίνει ως εικόνα σε PDF ---------- */
 function sheetToPdf() {
   const W = 1240, H = 1754, M = 100, FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
-  const pages = []; let cv, cx, y;
+  const pages = []; let cv, cx, y, ink = "#000";
   function newPage() { cv = document.createElement("canvas"); cv.width = W; cv.height = H; cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, W, H); cx.textBaseline = "alphabetic"; pages.push(cv); y = M; }
   function runs(node, bold, out) {
     for (const n of node.childNodes) {
@@ -1994,7 +1997,7 @@ function sheetToPdf() {
         const ww = cx.measureText(word).width;
         if (cxp + ww > w && cxp > 0 && /\S/.test(word)) { cxp = 0; yy += lh; lines++; }
         if (cxp === 0 && !/\S/.test(word)) continue;
-        if (draw) { cx.fillStyle = r.s ? "#444" : "#000"; cx.fillText(word, x + cxp, yy); }
+        if (draw) { cx.fillStyle = r.s ? "#444" : ink; cx.fillText(word, x + cxp, yy); }
         cxp += ww;
       }
     }
@@ -2009,7 +2012,7 @@ function sheetToPdf() {
   }
   newPage();
   for (const el of $("sheet").children) {
-    if (el.nodeName === "H2") block(el, 32, 10, 0, true);
+    if (el.className === "shw") { ink = "#c00000"; block(el, 30, 16, 0, true); ink = "#000"; } else if (el.nodeName === "H2") block(el, 32, 10, 0, true);
     else if (el.nodeName === "H3") { y += 6; block(el, 23, 2, 0, true); }
     else if (el.nodeName === "P") block(el, 22, 8);
     else if (el.nodeName === "UL") for (const li of el.children) {
@@ -4050,7 +4053,7 @@ function dose() {
 }
 const lis = a => !a?.length ? "" : li(a.map((_, i) => i), a), sums = a => !a?.length ? "" : sumHtml(a.map((_, i) => i), a);
 /* φύλλο των γονέων με ημερομηνίες και σημείωση */
-function sheet() { return A?.sh.length > 1 ? dates(A.sh[0]) + (pnote.trim() ? "<p>" + he(pnote.trim()).replace(/\n/g, "<br>") + "</p>" : "") + dates(A.sh[1]) : ""; }
+function sheet() { return A?.sh.length > 1 ? (OKD[D[cur].id] ? "" : '<p class="shw">ΔΕΝ ΕΧΕΙ ΕΛΕΓΧΘΕΙ. ΠΙΘΑΝΟΤΑΤΑ ΕΧΕΙ ΛΑΘΗ. ΝΑ ΜΗ ΔΟΘΕΙ.</p>') + dates(A.sh[0]) + (pnote.trim() ? "<p>" + he(pnote.trim()).replace(/\n/g, "<br>") + "</p>" : "") + dates(A.sh[1]) : ""; }
 VIEW.sheet = () => { const h = sheet(); el("sheet").innerHTML = h; return !!h; };
 const printHtml = () => A.sh.length < 2 ? `<p class="h">${he(A.sh[0])}</p>` : `<div class="two"><div><label for="day0">Ημερομηνία έναρξης</label><input type="text" id="day0" inputmode="numeric" placeholder="ηη/μμ/εεεε" maxlength="10" value="${he(day0)}" autocomplete="off"></div><div><label for="pnote">Σημείωση για τους γονείς</label><textarea id="pnote" rows="2">${he(pnote)}</textarea></div></div><div class="bts"><button type="button" class="bt p" data-do="pdf">PDF</button><button type="button" class="bt" data-do="print">Εκτύπωση</button></div><div class="a4">${sheet()}</div>`;
 /* γενικές οδηγίες του φαρμάκου, από τις πηγές, πριν από τη δόση του παιδιού */
@@ -4065,7 +4068,10 @@ function general() {
     + Q.map(([b, src, ...c]) => `<tr><th scope="row">${he(b)}${src && !S1 ? `<small>${he(src)}</small>` : ""}</th>${c.slice(1).some(Boolean) || c.length < 2 ? c.map((t, i) => cell(t, H[i])).join("") : `<td colspan="${c.length}">${he(c[0])}</td>`}</tr>`).join("") + "</tbody></table>"
     + (S1 ? `<p class="sr">Πηγή: ${he(S1)}</p>` : "") + (N.length ? '<ul class="gn">' + N.map(t => `<li>${he(t)}</li>`).join("") + "</ul>" : "") + G.o.map(t => `<p class="fw">Δεν έχει ελεγχθεί. ${he(t)}</p>`).join("");
 }
-const head = off => { const d = D[cur], m = d.n.match(/^(.*?)(?: \((.*)\))?$/); return `<div class="hd"><h2>${he(m[1])}</h2><small>${he([m[2], d.g, off ? "εκτός ένδειξης" : ""].filter(Boolean).join(" · "))}</small></div>` + (d.rq ? `<p class="rq">${he(d.rq)}</p>` : "") + (d.regs.length > 1 ? `<div class="seg regs">${d.regs.map(r => `<button type="button" data-reg="${he(r[0])}" aria-pressed="${r[0] === reg()}">${he(r[1])}</button>`).join("")}</div>` : ""); };
+/* Φάρμακα που έλεγξε και ενέκρινε η Ξένια: id: "ηη/μμ/εεεε". Μπαίνει μόνο με δικό της οκ για το συγκεκριμένο φάρμακο. */
+const OKD = {};
+const okLine = () => { const d = OKD[D[cur].id]; return d ? `<p class="okd">Ελέγχθηκε ${he(d)}</p>` : '<p class="nok">ΔΕΝ ΕΧΕΙ ΕΛΕΓΧΘΕΙ</p>'; };
+const head = off => { const d = D[cur], m = d.n.match(/^(.*?)(?: \((.*)\))?$/); return `<div class="hd"><h2>${he(m[1])}</h2><small>${he([m[2], d.g, off ? "εκτός ένδειξης" : ""].filter(Boolean).join(" · "))}</small></div>` + okLine() + (d.rq ? `<p class="rq">${he(d.rq)}</p>` : "") + (d.regs.length > 1 ? `<div class="seg regs">${d.regs.map(r => `<button type="button" data-reg="${he(r[0])}" aria-pressed="${r[0] === reg()}">${he(r[1])}</button>`).join("")}</div>` : ""); };
 function card(p) {
   const d = D[cur], fm = show("Σκευάσματα στην Ελλάδα", fmHtml(d));
   if (p.empty || p.err) { A = null; return { dh: head(d.off), dose: p.err ? `<p class="err">${he(p.err)}</p>` : '<p class="h wait">Συμπλήρωσε ηλικία και βάρος.</p>', side: fm }; }
