@@ -110,6 +110,8 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:5px;max-width:78ch}
 .foot{font-size:14px;color:var(--mute);margin-top:18px}
 #sheet{display:none}
 @page{size:A4;margin:0}
+#supCard label{display:block;margin-bottom:6px;font-size:14px;font-weight:600}#supBox{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;align-items:end;margin-bottom:12px}#supBox:has(#supUBox.hidden){grid-template-columns:1.3fr 1fr}#supBox select,#supBox input{width:100%;border:1.5px solid #c3cadd;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff;min-height:42px}
+.lst>div:not(.hr){padding-top:20px!important;padding-bottom:20px!important}.lst>div:not(.hr) em{margin-top:7px}.lst em:empty{display:none}
 #alarm{background:#fff;border-bottom:4px solid #c00000;color:#c00000;text-align:center;padding:12px 16px}#alarm strong{display:block;font-size:clamp(24px,3vw,40px);line-height:1.15;font-weight:800}#alarm span{font-size:18px;font-weight:700}
 .nok{color:#c00000;font-size:20px;font-weight:800;margin:4px 0 0}.okd{color:#0a6b4f;font-size:15px;font-weight:700;margin:4px 0 0}.shw{color:#c00000;font-size:16pt;font-weight:800;border:3px solid #c00000;padding:6px 10px;margin:0 0 10px;text-align:center}
 @media print{body{background:#fff}body>*:not(#sheet){display:none!important}#sheet{display:block;font-size:11pt;line-height:1.4;color:#000;padding:14mm 16mm}
@@ -165,7 +167,7 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:16p
 </head>
 <body>
 <div id="alarm" role="alert"><strong>ΠΡΟΣΟΧΗ: ΠΙΘΑΝΟΤΑΤΑ ΕΧΕΙ ΛΑΘΗ</strong><span>Μην τη χρησιμοποιείτε για συνταγογράφηση.</span></div>
-<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 7.2, 27/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
+<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 7.3, 27/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
 <div class="tb"><button type="button" data-dlg="dMeth">Μέθοδος</button><button type="button" data-dlg="dBib">Βιβλιογραφία</button></div></header>
 <nav aria-label="Φάρμακα"><input type="search" id="q" placeholder="Αναζήτηση φαρμάκου" aria-label="Αναζήτηση φαρμάκου" autocomplete="off"><div id="cats"></div><div id="list"></div><select id="pick" aria-label="Φάρμακο"></select></nav>
 <main id="card">
@@ -269,6 +271,7 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:16p
   </div>
   <section class="hidden" id="supCard">
     <details><summary>Πόσα κουτιά χρειάζονται</summary>
+    <div id="supBox"><div><label for="supD">Δόση ασθενούς</label><input type="number" id="supD" min="0" step="any" inputmode="decimal"></div><div id="supUBox"><label for="supU">Μονάδα</label><select id="supU"><option>ml</option><option>mg</option></select></div><div><label for="supN">Την ημέρα</label><select id="supN"><option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option><option value="4">×4</option></select></div></div>
     <div class="row">
       <div id="packNBox"><label for="packN">Τεμάχια ή ml ανά κουτί</label><input type="number" id="packN" min="1" step="1" inputmode="numeric" placeholder="π.χ. 60"></div>
       <div><label for="packDays">Για ημέρες</label><input type="number" id="packDays" min="1" step="1" inputmode="numeric" value="30"></div>
@@ -1817,12 +1820,13 @@ function supplyForm(d) {
 function supply() {
   const box = $("supCard"), d = state.drug;
   const S = d === "pb" ? { units: [100], mode: "near", label: "Gardenal δισκία 100 mg" } : supplyForm(d);
-  if (!SUP || !S || d === "res") { box.classList.add("hidden"); return; }
+  if (!S || VIEW.noSup || d === "res") { box.classList.add("hidden"); return; }
   box.classList.remove("hidden");
   const K = packsFor(d), days = num("packDays") || 30, own = num("packN");
   const known = K && (S.liq ? Array.isArray(K) : !Array.isArray(K));
   $("packNBox").classList.toggle("hidden", !!known);
-  let h = '<p class="note">Για ' + fmt(SUP.mg, 1) + " mg ×" + SUP.n + " την ημέρα · " + esc(S.label) + "</p>";
+  if (!SUP) { $("supOut").innerHTML = ""; return; }
+  let h = '<p class="note">Για ' + fmt(SUP.mg, 2) + " mg ×" + SUP.n + " την ημέρα · " + esc(S.label) + "</p>";
   if (S.liq) {
     const mlDay = SUP.mg / S.conc * SUP.n, tot = mlDay * days;
     const bot = known ? K.map(v => plural(Math.ceil(tot / v - 1e-9), "φιάλη", "φιάλες") + " των " + v + " ml").join("<br>ή ") : (own ? plural(Math.ceil(tot / own - 1e-9), "φιάλη", "φιάλες") : "");
@@ -3396,7 +3400,7 @@ segInit("vpaCoSeg", "vpaCo");
 segInit("vpaFreqSeg", "vpaFreq");
 segInit("ltgFreqSeg", "ltgFreq");
 segInit("gFreqSeg", "gFreq");
-for (const id of ["packN", "packDays"]) $(id).addEventListener("input", supply);
+for (const id of ["packN", "packDays", "supD", "supN"]) $(id).addEventListener("input", () => VIEW.paint());
 for (const id of ["drug", "ay", "am", "w", "renal", "levForm", "levGentle", "vpaForm", "ltgReg", "tgt", "gReg", "gForm", "gRenal", "tStep", "tEvery", "curMg", "curMl", "curN"]) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); }
 $("ltgTabs").addEventListener("change", render);
 /* ================= Παρουσίαση (v6.0) =================
@@ -4127,9 +4131,11 @@ VIEW.paint = () => {
     /* ο έλεγχος της τρέχουσας δόσης προστίθεται, δεν κρύβει ποτέ τη δόση */
     el("chkOut").innerHTML = okd && (el("curMg").value || el("curMl").value) && !state.drug.startsWith("res") && !isAcute(state.drug) && !/^(acz|hor)$/.test(d.id) ? sym(check(d, p)) : "";
     put(P);
-    /* τα κουτιά υπολογίζονται από τη δόση που φαίνεται στην κάρτα */
-    const L = A && A.ph.length && A.ph[A.ph.length - 1], m = L && L.c && L.c[0] && /^([\d.,]+) mg ×(\d)/.exec(L.c[0].v);
-    SUP = m && !VIEW.isNew(d.id) && !/^(hor|mdz|dzr|mte|btx)$/.test(d.id) && !isAcute(state.drug) ? { mg: parseFloat(m[1].replace(/\./g, "").replace(",", ".")), n: +m[2] } : null;
+    /* τα κουτιά υπολογίζονται μόνο από τη δόση που γράφει ο γιατρός, ποτέ από τη δόση της κάρτας */
+    VIEW.noSup = VIEW.isNew(d.id) || /^(hor|mdz|dzr|mte|btx)$/.test(d.id) || isAcute(state.drug);
+    el("supUBox").classList.toggle("hidden", !liq);
+    const sv = num("supD"), sc = liquidConc(state.drug);
+    SUP = !VIEW.noSup && sv > 0 ? { mg: liq && el("supU").value === "ml" ? sv * sc : sv, n: +el("supN").value } : null;
     for (const e of document.querySelectorAll("#f .note, #tools .note")) { const h = sym(VIEW.fx(d.id, e.innerHTML)); if (h !== e.innerHTML) e.innerHTML = h; }
     supply(); el("supOut").innerHTML = VIEW.fx(d.id, el("supOut").innerHTML);
     el("more").classList.toggle("hidden", state.drug === "res" || isAcute(state.drug) || /^(acz|hor)$/.test(d.id)); el("pB").classList.toggle("hidden", VIEW.isNew(d.id) || /^(acz|hor|mdz|dzr|mte)$/.test(d.id));
@@ -4138,7 +4144,7 @@ VIEW.paint = () => {
 };
 function apply() {
   const d = D[cur], e = eng(d.id), k = reg(); BUSY = true;
-  if (el("drug").value !== e) { el("drug").value = e; el("tgt").value = ""; el("curMg").value = ""; el("curMl").value = ""; el("renal").value = "0"; el("renalDet").open = el("gRenalBox").open = false; render(); }
+  if (el("drug").value !== e) { el("drug").value = e; el("tgt").value = ""; el("supD").value = ""; el("curMg").value = ""; el("curMl").value = ""; el("renal").value = "0"; el("renalDet").open = el("gRenalBox").open = false; render(); }
   if (d.id === "ltg") el("ltgReg").value = k || "vpa"; else if (k && !VIEW.isNew(d.id)) el("gReg").value = k;
   BUSY = false; render();
 }
@@ -4149,6 +4155,7 @@ document.addEventListener("click", e => { const b = e.target.closest("button"); 
   else if (t.do && VIEW.sheet()) { if (t.do === "pdf") doPdf(); else window.print(); } });
 document.addEventListener("toggle", e => { const k = e.target.dataset?.k; if (k) e.target.open ? OPEN.add(k) : OPEN.delete(k); }, true);
 el("card").addEventListener("input", e => { if (e.target.id === "day0") day0 = e.target.value; else if (e.target.id === "pnote") pnote = e.target.value; else return; const x = document.querySelector("#card .a4"); if (x) x.innerHTML = sheet(); });
+el("supU").onchange = () => { el("supD").value = ""; VIEW.paint(); };
 el("curU").onchange = () => { el("curMg").value = el("curMl").value = ""; VIEW.paint(); };
 el("optVpa").append(el("vpaFreqHint"));
 el("pick").onchange = e => go(+e.target.value); el("q").oninput = menu;
