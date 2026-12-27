@@ -162,7 +162,7 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:16p
 </style>
 </head>
 <body>
-<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 6.8, 27/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
+<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 6.9, 27/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
 <div class="tb"><button type="button" data-dlg="dMeth">Μέθοδος</button><button type="button" data-dlg="dBib">Βιβλιογραφία</button></div></header>
 <nav aria-label="Φάρμακα"><input type="search" id="q" placeholder="Αναζήτηση φαρμάκου" aria-label="Αναζήτηση φαρμάκου" autocomplete="off"><div id="cats"></div><div id="list"></div><select id="pick" aria-label="Φάρμακο"></select></nav>
 <main id="card">
@@ -849,14 +849,16 @@ function fmtMg(x) { return fmt(x, x < 2.5 ? 2 : 1); }
 /* απόκλιση των ml από τα υπολογισμένα mg που πρέπει να φαίνεται */
 function mlOff(mgv, mg) { return Math.abs(mgv - mg) > Math.max(mg * 0.005, Math.min(0.5, mg * 0.05)); }
 const SACH_S = "sachets από θρυμματισμένα δισκία ή καψάκια (φαρμακείο)";
+let DCAP = Infinity;
+function doseCap(p) { let g = null; try { const b = bookSpec(state.drug, p); g = bookRange(b) || (GEN[state.drug] ? GEN[state.drug].range(p) : rangeCore(state.drug, p)); } catch (e) {} return !g ? Infinity : Math.min(g.max != null ? (g.unit === "mg" ? g.max : g.max * p.w) : Infinity, g.maxMg || Infinity, g.hard || Infinity); }
 function doseRow(title, sub, daily, n, F, w, cls, extra) {
-  const per = daily / n;
+  const per = daily / n, over = x => daily <= DCAP * 1.0001 && x * n > DCAP * 1.01;
   if (cls === "tgt") SUP = { mg: per, n: n };
   let pv, ps, dv, ds = "";
   if (!F || (!F.liq && !F.units)) { pv = fmtMg(per) + " mg"; ps = ""; dv = fmtMg(daily) + " mg"; }
   else if (F.liq) {
     const st = typeof F.step === "function" ? F.step(per / F.conc) : F.step;
-    const v = roundTo(per / F.conc, st), mgv = v * F.conc;
+    let v = roundTo(per / F.conc, st); while (v > 0 && over(v * F.conc)) v = roundTo(v - st, st); const mgv = v * F.conc;
     if (v > 0) {
       pv = fmtMg(per) + " mg";
       ps = fmt(v, 2) + " ml" + (mlOff(mgv, per) ? " (= " + fmtMg(mgv) + " mg)" : "");
@@ -865,7 +867,7 @@ function doseRow(title, sub, daily, n, F, w, cls, extra) {
   } else {
     const c = combo(per, F.units, F.mode || "near");
     if ((!c || Math.abs(c.sum - per) > per * 0.1) && !F.noSplit && per > 0) {
-      const sm = sachetMg(per); pv = "Sachets " + fmtMg(sm) + " mg"; ps = SACH_S + " · υπολογ. " + fmtMg(per) + " mg"; dv = fmtMg(sm * n) + " mg"; ds = "= " + fmt(sm * n / w, 2) + " mg/kg/ημέρα";
+      let sm = sachetMg(per); if (over(sm)) sm = per >= 10 ? Math.floor(per) : Math.floor(per * 10) / 10; pv = "Sachets " + fmtMg(sm) + " mg"; ps = SACH_S + " · υπολογ. " + fmtMg(per) + " mg"; dv = fmtMg(sm * n) + " mg"; ds = "= " + fmt(sm * n / w, 2) + " mg/kg/ημέρα";
       if (cls === "tgt") SUP = null;
     }
     else if (!c || (F.strict && Math.abs(c.sum - per) > per * 0.1)) { pv = '<span class="err">Δεν βγαίνει με ολόκληρες μονάδες</span>'; ps = "υπολογ. " + fmtMg(per) + " mg" + (F.strict ? " · " + F.strict : ""); dv = "—"; if (cls === "tgt") SUP = null; }
@@ -3077,7 +3079,7 @@ function render() {
   if (chk) { out.innerHTML = checkDose(p); foldSources(out); after(); return; }
   if (p.tgt !== null && !(p.tgt > 0 && p.tgt < 5000)) { out.innerHTML = '<p class="err">Η δόση-στόχος πρέπει να είναι θετικός αριθμός.</p>'; after(); return; }
   const D = GEN[state.drug];
-  TITR = null; BOOKR = null;
+  TITR = null; BOOKR = null; DCAP = doseCap(p);
   let html, lab = "", noSum = false;
   if (D) { const F0 = curForm(state.drug); html = D.render(p, F0, state.gFreq, $("gRenal").checked); lab = F0 && state.drug !== "res" ? '<p class="note"><strong>' + F0.label + "</strong></p>" : ""; }
   else html = state.drug === "lev" ? lev(p) : state.drug === "vpa" ? vpa(p) : ltg(p);
