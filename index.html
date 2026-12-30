@@ -165,11 +165,11 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:16p
 }
 .dbt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.dbo{margin:0 0 10px;padding-left:10px;border-left:3px solid #b45309;color:#8a3f06}.dbo b,.dbo span{display:block}
 .dbt span{border:1px solid #b45309;color:#8a3f06;border-radius:6px;padding:2px 10px;font-weight:600}
+.dis{padding:14px 24px 20px;color:#5b6475;font-size:14px;text-align:center}@media print{.dis{display:none}}
 </style>
 </head>
 <body>
-<div id="alarm" role="alert"><strong>ΠΡΟΣΟΧΗ: ΠΙΘΑΝΟΤΑΤΑ ΕΧΕΙ ΛΑΘΗ</strong><span>Μην τη χρησιμοποιείτε για συνταγογράφηση.</span></div>
-<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 8.0, 30/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
+<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 8.1, 30/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
 <div class="tb"><button type="button" data-dlg="dMeth">Μέθοδος</button><button type="button" data-dlg="dBib">Βιβλιογραφία</button></div></header>
 <nav aria-label="Φάρμακα"><input type="search" id="q" placeholder="Αναζήτηση φαρμάκου" aria-label="Αναζήτηση φαρμάκου" autocomplete="off"><div id="cats"></div><div id="list"></div><select id="pick" aria-label="Φάρμακο"></select></nav>
 <main id="card">
@@ -293,6 +293,7 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:16p
       </details><details class="minor" id="gRenalBox"><summary>Νεφρική λειτουργία</summary><div class="chk" style="margin-top:8px"><label><input type="checkbox" id="gRenal"> <span id="gRenalLabel">Νεφρική ανεπάρκεια</span></label></div></details></section></section>
 <aside id="side"></aside></div>
 </main>
+<footer class="dis">Προσωπικό βοήθημα, υπό έλεγχο: μπορεί να έχει λάθη. Δεν αντικαθιστά την ΠΧΠ και την κρίση του γιατρού. Δεν προορίζεται για γονείς.</footer>
 <dialog id="dMeth" aria-label="Μέθοδος"><div class="dh"><h2>Μέθοδος</h2><button type="button" class="x" data-close>Κλείσιμο</button></div>    <ul>
       <li>Από 30/12/2026, σε 24 αντιεπιληπτικά και στο topiramate για την ημικρανία πρώτη πηγή είναι η βάση v8.61. Μπήκαν και οι 22 αποφάσεις της 30/12/2026, που ισχύουν όπου διαφέρουν από αυτήν.</li>
       <li>Κάθε φάρμακο έχει μία δόση. Πρώτη πηγή είναι το Oxford «Paediatric Neurology» 2024. Όπου δεν δίνει δόση, ακολουθεί το SmPC ή το FDA, και μετά τα Pellock, Wyllie, Nelson ή Fenichel.</li>
