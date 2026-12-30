@@ -169,7 +169,7 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:16p
 </style>
 </head>
 <body>
-<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 8.5, 30/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
+<header class="top"><div><h1>Παιδονευρολογικά φάρμακα</h1><p>Πολυξένη Πελεκούδα · έκδοση 8.6, 30/12/2026 · Δεν είναι ολοκληρωμένο ούτε πλήρως ελεγμένο</p></div>
 <div class="tb"><button type="button" data-dlg="dMeth">Μέθοδος</button><button type="button" data-dlg="dBib">Βιβλιογραφία</button></div></header>
 <nav aria-label="Φάρμακα"><input type="search" id="q" placeholder="Αναζήτηση φαρμάκου" aria-label="Αναζήτηση φαρμάκου" autocomplete="off"><div id="cats"></div><div id="list"></div><select id="pick" aria-label="Φάρμακο"></select></nav>
 <main id="card">
@@ -4193,9 +4193,9 @@ function general() {
     + (S1 ? `<p class="sr">Πηγή: ${he(S1)}</p>` : "") + (N.length ? '<ul class="gn">' + N.map(t => `<li>${he(t)}</li>`).join("") + "</ul>" : "") + G.o.map(t => `<p class="fw">Δεν έχει ελεγχθεί. ${he(t)}</p>`).join("");
 }
 /* Φάρμακα που έλεγξε και ενέκρινε η Ξένια: id: "ηη/μμ/εεεε". Μπαίνει μόνο με δικό της οκ για το συγκεκριμένο φάρμακο. */
-const OKD = Object.fromEntries("brv cbd cnb clb czp esm fbm ffa gbp lcm ltg lev oxc per pb pht rfn stp tpm tpmm vpa vgb zns".split(" ").map(k => [k, "30/12/2026"]));
+const OKD = Object.fromEntries("acz brv cbd cnb clb czp dzr esm fbm ffa gbp lcm ltg lev oxc per pb pht rfn stp tiz tpm tpmm vpa vgb zns vit|pde".split(" ").map(k => [k, "30/12/2026"]));
 /* η νεφρική δόση δεν ελέγχθηκε, εκτός από τα νεογνά στο levetiracetam που είναι στη βάση */
-const okd = () => { const id = D[cur].id, G = GEN[state.drug], q = readInputs(); return (id === "lev" ? !q.empty && !q.err && levRen(q) : G && G.renal && el("gRenal").checked) ? "" : OKD[id]; };
+const okd = () => { const id = D[cur].id, G = GEN[state.drug], q = readInputs(); return (id === "lev" ? !q.empty && !q.err && levRen(q) : G && G.renal && el("gRenal").checked) ? "" : OKD[id] || OKD[id + "|" + reg()]; };
 const okLine = () => { const d = okd(); return d ? `<p class="okd">Ελέγχθηκε ${he(d)}</p>` : '<p class="nok">ΔΕΝ ΕΧΕΙ ΕΛΕΓΧΘΕΙ</p>'; };
 const head = off => { const d = D[cur], m = d.n.match(/^(.*?)(?: \((.*)\))?$/); return `<div class="hd"><h2>${he(m[1])}</h2><small>${he([m[2], d.g, off ? "εκτός ένδειξης" : ""].filter(Boolean).join(" · "))}</small></div>` + okLine() + (d.rq ? `<p class="rq">${he(d.rq)}</p>` : "") + (d.regs.length > 1 ? `<div class="seg regs">${d.regs.map(r => `<button type="button" data-reg="${he(r[0])}" aria-pressed="${r[0] === reg()}">${he(r[1])}</button>`).join("")}</div>` : ""); };
 function card(p) {
